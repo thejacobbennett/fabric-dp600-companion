@@ -1,0 +1,1853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fabric Learning Hub</title>
+<link rel="alternate" type="application/rss+xml" title="Fabric Learning Hub: Latest" href="feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: a calm study partner; one point per card, no repetition.
+IDEA: a general Fabric learning hub: guided tracks (DP-600 first), a reference shelf, and a de-duplicated news feed.
+PICTURE: a "Fabric at a glance" map of workloads on Home, each tile wired to steps and news.
+COLOUR and TYPE: mist and deep-ink neutrals, Fabric teal accent, five deep part colours; Sora display, Inter UI, JetBrains Mono for code.
+LAYOUT: one column on phones; on desktop the step page keeps a sticky contents panel.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#F3F7F6,#0D1513);--card:light-dark(#FCFEFD,#141F1C);--soft:light-dark(#E8F1EE,#1A2925);--track:light-dark(#DAE6E2,#22332E);
+--line:light-dark(#D3DFDB,#283934);--ctl:light-dark(#C2D3CE,#365049);--ink:light-dark(#12201D,#E5EFEC);--ink2:light-dark(#33433F,#C1D1CC);
+--muted:light-dark(#566863,#93A7A1);--acc:light-dark(#0B7A66,#4CC9A8);--accInk:light-dark(#FCFEFD,#0D1513);--hi:light-dark(#CDEFE3,#1D4A3E);
+--ok:light-dark(#11734F,#5FD3A0);--bad:light-dark(#A3304A,#F08AA0);--codebg:light-dark(#EEF4F2,#0F1A17);
+--disp:'Sora','Segoe UI Variable Display','Segoe UI',system-ui,sans-serif;--ui:'Inter','Segoe UI',system-ui,sans-serif;--mono:'JetBrains Mono','Cascadia Code',Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--ui);overflow-x:clip;-webkit-text-size-adjust:100%}
+a{color:var(--acc)}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{font-family:var(--disp);line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(28px,4vw,40px);font-weight:700}
+h2{font-size:clamp(21px,2.4vw,26px);font-weight:600}
+h3{font-size:18px;font-weight:600}
+p{margin:0 0 10px}
+.eyebrow{font:700 12.5px/1.2 var(--ui);letter-spacing:.07em;text-transform:uppercase;color:var(--acc);margin-bottom:8px}
+.muted{color:var(--muted)}.meta{font-size:13.5px;color:var(--muted)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:8px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;gap:12px;padding:10px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:none}
+.logo b{font:700 17px/1 var(--disp)}
+.mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#0F6B5F,#2A9D7F 55%,#7CCFAE);color:#fff}
+.tabs{display:inline-flex;background:var(--track);border-radius:999px;padding:4px;gap:2px}
+.tabs a{text-decoration:none;color:var(--ink2);font-weight:600;font-size:15px;padding:8px 18px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.sbox{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--ctl);border-radius:999px;padding:0 14px;min-height:44px}
+.sbox input{flex:1;border:0;background:none;font:16px var(--ui);color:var(--ink);outline:none;min-height:42px;width:100%}
+header .sbox{margin-left:auto;flex:0 1 380px}
+@media(max-width:719px){header .sbox{display:none}.tabs{margin-left:auto}.logo b{font-size:15px}}
+/* shared */
+main{padding:24px 0 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,24px)}
+.soft{background:var(--soft);border-radius:16px;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.stack>*+*{margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;min-height:48px;padding:0 20px;font-weight:700;background:var(--ink);color:var(--bg);text-decoration:none}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--ctl)}
+.btn.acc{background:var(--acc);color:var(--accInk)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ctl);background:var(--card);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:600;min-height:36px;text-decoration:none;color:var(--ink)}
+.chip.sm{min-height:30px;padding:3px 10px;font-size:13px}
+.chip.ok{border-color:var(--ok);color:var(--ok)}
+.dot{width:9px;height:9px;border-radius:50%;flex:none;display:inline-block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--track);border-radius:999px;padding:4px;gap:2px}
+.seg button{border:0;background:none;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.bar{height:6px;background:var(--track);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .4s}
+.icirc{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
+.icirc.sm{width:32px;height:32px}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.icirc.sm svg.i{width:17px;height:17px}
+/* learn */
+.intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:end;margin-bottom:26px}
+@media(max-width:719px){.intro{grid-template-columns:minmax(0,1fr)}}
+.part{margin-top:26px}
+.parthead{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px}
+.parthead .meta{margin-top:2px}
+.steps{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden}
+.steps li+li{border-top:1px solid var(--line)}
+.steps a{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 16px;text-decoration:none;color:inherit;min-height:60px}
+@media(hover:hover){.steps a:hover{background:var(--soft)}}
+.num{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 13px var(--ui);color:#fff}
+.num.todo{background:var(--card)!important;border:2px solid;color:inherit}
+.num svg{width:16px;height:16px;stroke-width:3}
+.steps b{font-family:var(--disp);font-weight:600;font-size:16px;line-height:1.3;display:block}
+.tagb{font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--soft);color:var(--muted);margin-left:6px;white-space:nowrap}
+.chev{color:var(--muted)}
+/* step */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+aside.side{position:sticky;top:80px;max-height:calc(100vh - 100px);overflow:auto}
+@media(max-width:899px){.layout{grid-template-columns:minmax(0,1fr)}aside.side{display:none}}
+.toc{list-style:none;margin:0;padding:0;font-size:14px}
+.toc .ph{font:700 12px var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:12px 0 4px}
+.toc a{display:flex;gap:8px;align-items:center;padding:6px 8px;border-radius:10px;text-decoration:none;color:var(--ink2);min-height:36px}
+.toc a[aria-current=step]{background:var(--soft);color:var(--ink);font-weight:700}
+.toc .num{width:22px;height:22px;font-size:11px}.toc .num.todo{border-width:1.5px}.toc .num svg{width:12px;height:12px}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:10px}
+.band{border-radius:18px 18px 0 0;padding:20px clamp(16px,2.4vw,24px);color:#fff;display:flex;gap:14px;align-items:center}
+.band .icirc{background:rgba(255,255,255,.18)}
+.band .eyebrow{color:rgba(255,255,255,.85);margin-bottom:4px}
+.band h2{color:#fff}
+.stepcard{background:var(--card);border:1px solid var(--line);border-radius:18px}
+.stepbody{padding:clamp(16px,2.4vw,24px)}
+.stepbody>section+section{margin-top:22px}
+.lbl{font:700 12.5px var(--ui);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.point{font-size:19px;line-height:1.45;font-weight:500}
+.callout{background:var(--soft);border-left:4px solid var(--acc);border-radius:12px;padding:14px 16px}
+.warn{background:light-dark(#FBEFD9,#3A2E14);border-radius:12px;padding:12px 14px;font-size:15px}
+.concepts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}
+.concept{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg)}
+.concept b{display:block;font-family:var(--disp);font-weight:600;font-size:15.5px;margin-bottom:3px}
+.concept span{font-size:14.5px;color:var(--ink2)}
+ul.obj{margin:0;padding-left:20px}ul.obj li{margin:4px 0}
+ol.units{margin:6px 0 0;padding-left:22px;color:var(--ink2);font-size:15px}
+pre.code{background:var(--codebg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0;font:13.5px/1.6 var(--mono);overflow-x:auto;white-space:pre}
+.codehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.copy{border:1px solid var(--ctl);background:var(--card);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;min-height:34px}
+details summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
+.stepnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}
+.stepnav .btn{flex:1 1 200px}
+.donebtn[aria-pressed=true]{background:var(--ok);color:#fff}
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg)}
+.q+.q{margin-top:12px}.q p{font-weight:600}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:1px solid var(--ctl);background:var(--card);border-radius:12px;padding:10px 14px;min-height:44px;font-size:15px}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.why{margin-top:8px;font-size:14.5px;color:var(--ink2)}
+/* browse */
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+.tbl th{font-family:var(--disp);font-weight:600;font-size:14.5px;background:var(--soft)}
+.tbl td:first-child{font-weight:600}
+.tbl pre{margin:0;font:13px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+@media(max-width:600px){.stack-t thead{display:none}.stack-t tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack-t td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack-t td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600;color:var(--muted);font-size:13px}.stack-t td:first-child{padding-inline-start:0;font-family:var(--disp);font-size:16px}.stack-t td:first-child::before{display:none}}
+.row{padding:12px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}
+.row b{font-family:var(--disp);font-weight:600}
+.skill{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.skill:last-child{border-bottom:0}
+.tick{width:22px;height:22px;border-radius:50%;border:2px solid var(--ctl);display:grid;place-items:center;margin-top:2px}
+.tick.on{background:var(--ok);border-color:var(--ok);color:#fff}.tick svg{width:12px;height:12px;stroke-width:3}
+.guide{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit}
+.az{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 8px}
+.az a{width:32px;height:32px;display:grid;place-items:center;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px;color:var(--ink2);background:var(--soft)}
+mark{background:var(--hi);color:inherit;border-radius:4px;padding:0 2px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:center}
+footer button{border:0;background:none;color:var(--acc);font-weight:600;padding:0;min-height:44px}
+/* hub */
+@media(max-width:719px){.logo b{display:none}.tabs a{padding:8px 11px;font-size:14px}}
+.hero{padding:6px 0 22px}.hero p.lead{font-size:18px;color:var(--ink2);max-width:60ch;margin-top:12px}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
+.wl{border-radius:16px;padding:14px;color:#fff;display:flex;flex-direction:column;gap:6px;min-height:150px}
+.wl b{font:600 17px/1.2 var(--disp)}.wl p{font-size:14px;opacity:.92;margin:0}
+.wl .links{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}
+.wl .links a{color:#fff;font-size:13px;font-weight:600;background:rgba(255,255,255,.18);border-radius:999px;padding:3px 10px;text-decoration:none;min-height:28px;display:inline-flex;align-items:center}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+@media(max-width:899px){.cols{grid-template-columns:minmax(0,1fr)}}
+/* news */
+.post{scroll-margin-top:84px}
+.post+.post{margin-top:14px}
+.badge{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;letter-spacing:.02em}
+.b-GA{background:color-mix(in srgb,var(--ok) 18%,var(--card));color:var(--ok)}
+.b-Preview{background:light-dark(#FBEFD9,#3A2E14);color:light-dark(#8A5A00,#F2C46B)}
+.b-Sneak{background:var(--soft);color:var(--muted)}
+.postmeta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13.5px;color:var(--muted);margin-bottom:8px}
+.tline{list-style:none;margin:8px 0 0;padding:0 0 0 16px;border-left:2px solid var(--line)}
+.tline li{position:relative;padding:4px 0 8px;font-size:14.5px;color:var(--ink2)}
+.tline li::before{content:"";position:absolute;left:-22px;top:10px;width:10px;height:10px;border-radius:50%;background:var(--acc)}
+.tline b{color:var(--ink);font-weight:600}
+.forl{font-size:15px;border-left:3px solid var(--acc);padding-left:12px;margin:10px 0}
+.ext{font-size:13px}
+.units li a{color:var(--ink2)}.units li a:hover{color:var(--acc)}
+.cl{font-size:12.5px;margin-top:6px;display:inline-block}
+@media(max-width:719px){.chips.scrollx{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}.chips.scrollx .chip{flex:none}}
+.fade{animation:fade .25s ease}@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="hrow">
+ <a class="logo" href="#latest"><span class="mark"><svg class="i" viewBox="0 0 24 24"><path d="M4 7l8-4 8 4-8 4-8-4zM4 12l8 4 8-4M4 17l8 4 8-4"/></svg></span><b>Fabric Learning Hub</b></a>
+ <label class="sbox"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="hsearch" type="search" placeholder="Search concepts, guides, news" aria-label="Search everything"></label>
+ <nav class="tabs" aria-label="Sections"><a href="#latest" data-tab="latest">Latest</a><a href="#learn" data-tab="learn">Learn</a><a href="#browse" data-tab="browse">Browse</a></nav>
+</div></div></header>
+<main><div class="wrap" id="app"></div></main>
+<footer><div class="wrap"><span>Independent learning companion for Microsoft Fabric, linked to Microsoft Learn. Not affiliated with Microsoft.</span><span><a href="#about">About and sources</a> · <button id="copyLink">Copy link to this page</button></span></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const LEARN = 'https://learn.microsoft.com/en-us/training/';
+const COURSE_URL = LEARN + 'courses/dp-600t00';
+const STUDY_URL = 'https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600';
+const CERT_URL = 'https://learn.microsoft.com/en-us/credentials/certifications/fabric-analytics-engineer-associate/';
+
+const PATHS = [
+  {id:'p1', n:1, title:'Explore analytics data stores', short:'Explore', icon:'lake', color:'#0F6B5F', level:'Beginner', slug:'explore-analytics-data-stores',
+   point:'Learn the ground floor: how Fabric unifies storage in OneLake, and what lakehouses, warehouses and eventhouses each do.',
+   desc:'Understand how Microsoft Fabric unifies analytics storage through OneLake, and evaluate when to use lakehouses, warehouses, or eventhouses.',
+   prereqs:['Familiarity with data concepts and terminology'],
+   recap:'You can now find data anywhere in OneLake, land it in a lakehouse, warehouse or eventhouse, and query it with Spark, T-SQL or KQL. Everything else in the course builds on these three stores.'},
+  {id:'p2', n:2, title:'Design and transform analytics data', short:'Transform', icon:'flow', color:'#1F5A99', level:'Intermediate', slug:'design-transform-analytics-data',
+   point:'Turn raw data into a clean star schema, using whichever tool fits: Dataflows Gen2, notebooks or T-SQL.',
+   desc:'Design dimensional models and apply transformations using dataflows, Spark notebooks, and T-SQL to produce consistent, analysis-ready data.',
+   prereqs:['Experience with lakehouses or warehouses','Familiarity with SQL query syntax','Understanding of tables, relationships and keys'],
+   recap:'You can pick the right store, design facts and dimensions at the right grain, handle slowly changing dimensions, and build them with low-code, PySpark or T-SQL. This is the heaviest exam domain (45–50%).'},
+  {id:'p3', n:3, title:'Design and manage semantic models', short:'Model', icon:'sigma', color:'#7A5512', level:'Intermediate', slug:'design-manage-semantic-models-fabric',
+   point:'Serve that star schema to people: DAX logic, storage modes, performance tuning, security and a proper release lifecycle.',
+   desc:'Create semantic models that serve reliable, governed analytics at scale, from DAX logic through performance, access control and lifecycle management.',
+   prereqs:['Experience building reports in Power BI','Familiarity with DAX measures and calculated columns','Understanding of dimensional modeling'],
+   recap:'You can write DAX that scales, choose Import, DirectQuery or Direct Lake, find and fix slow visuals, lock rows and objects down, and ship models through Git and deployment pipelines.'},
+  {id:'p4', n:4, title:'Prepare AI-ready analytics data', short:'AI-ready', icon:'spark', color:'#6A3A8C', level:'Intermediate', slug:'prepare-ai-ready-analytics-data',
+   point:'Make your semantic layer understandable to Copilot and data agents, then lift shared business concepts into a Fabric IQ ontology.',
+   desc:'Add metadata and linguistic context to gold-layer stores and semantic models, then generate ontologies that AI agents use to answer business questions.',
+   prereqs:['Experience designing and publishing semantic models','Familiarity with DAX measures and relationships','Basic understanding of how AI agents consume data'],
+   recap:'You can explain why Copilot gives a wrong answer, fix the model rather than the prompt, and publish an ontology that gives every agent the same definitions.'},
+  {id:'p5', n:5, title:'Secure and govern analytics data', short:'Govern', icon:'shield', color:'#8A2E4A', level:'Intermediate', slug:'secure-govern-analytics-data',
+   point:'Layer access controls from workspace down to row and column, then label, endorse and monitor so people trust what they find.',
+   desc:'Implement layered access controls across workspaces and data stores, then establish governance that helps consumers find certified assets.',
+   prereqs:['Experience administering Fabric workspaces','Familiarity with role-based access control','Understanding of sensitivity classification'],
+   recap:'You can grant least-privilege access at every layer, mask and filter warehouse data, apply sensitivity labels and endorsement, and watch governance posture in the OneLake catalog.'}
+];
+const BRIDGE_COLOR = '#4A5866';
+
+/* Order is chronological: every item's needs[] appear earlier. Bridges (b*) are companion primers. */
+const ITEMS = [
+/* ---------------- PATH 1 ---------------- */
+{id:'m01', est:35, path:'p1', title:'Introduction to end-to-end analytics using Microsoft Fabric', short:'Fabric intro', icon:'fabric', slug:'introduction-end-analytics-use-microsoft-fabric', level:'Beginner',
+ point:'Fabric is one SaaS platform where every analytics workload shares one lake, one security model and one capacity.',
+ why:'Every later module assumes you know the vocabulary here: workspace, item, capacity, OneLake and workload. Exam scenarios start from this picture.',
+ objectives:['Identify the capabilities of Microsoft Fabric.','Implement Microsoft Fabric to meet your enterprise\'s analytics needs.','Describe how Fabric supports AI through Copilot, data agents and Fabric IQ.'],
+ units:['Introduction','Explore end-to-end analytics with Microsoft Fabric','Explore data teams and Microsoft Fabric','Enable and use Microsoft Fabric','Module assessment','Summary'],
+ concepts:[
+  ['Microsoft Fabric','A software-as-a-service analytics platform that brings data integration, engineering, warehousing, real-time analytics, data science and Power BI into one product.'],
+  ['Workload','A set of experiences for one job, such as Data Factory, Data Engineering, Data Warehouse, Real-Time Intelligence, Data Science, Databases or Power BI.'],
+  ['Workspace','A container for Fabric items (lakehouses, notebooks, reports and more). Access and Git integration are set per workspace.'],
+  ['Capacity','The pool of compute (measured in capacity units, F SKUs) that every workload in assigned workspaces shares.'],
+  ['OneLake','The single, tenant-wide data lake behind every Fabric item. Data is stored once in open Delta Parquet format.'],
+  ['Medallion architecture','A layering pattern: bronze holds raw data, silver holds cleaned data, gold holds business-ready models.'],
+  ['Enable Fabric','Admins turn Fabric on in the admin portal tenant settings, for the whole tenant or for specific security groups or capacities.'],
+  ['Copilot and data agents','Generative AI helpers that write code, build reports or answer questions using your Fabric data and its metadata.']],
+ tryThis:'Sketch your own company\'s data flow on one page: sources, bronze, silver, gold, and who consumes each layer.',
+ skills:['2.1d'], needs:[],
+ quiz:[
+  {q:'Where is data for a Fabric lakehouse and warehouse physically stored?',a:['In separate Azure SQL databases','In OneLake, in Delta Parquet format','In the Power BI service cache','In each user\'s OneDrive'],c:1,why:'All Fabric items store tabular data in OneLake as Delta Parquet, so any engine can read it.'},
+  {q:'What do all workloads in a set of workspaces share for compute?',a:['A Fabric capacity','A Spark pool per user','A dedicated SQL pool','A gateway cluster'],c:0,why:'Workspaces are assigned to a capacity, and every workload draws capacity units from it.'},
+  {q:'In a medallion architecture, which layer should a semantic model usually read from?',a:['Bronze','Silver','Gold','Landing'],c:2,why:'Gold holds curated, business-ready tables shaped for reporting.'}]},
+
+{id:'m02', path:'p1', title:'Discover and connect to data in OneLake', short:'OneLake', icon:'lake', slug:'discover-data-onelake', level:'Beginner', mins:45,
+ point:'OneLake lets you find data across the tenant and use it in place through shortcuts, without copying it.',
+ why:'"Discover data by using OneLake catalog and Real-Time hub" and "ingest or access data as needed" are named exam skills. Shortcuts versus copies is a classic exam decision.',
+ objectives:['Describe OneLake architecture and capabilities','Browse and connect to data using OneLake catalog','Discover streaming data in Real-Time hub'],
+ units:['Introduction','Understand OneLake','Browse and connect to data in OneLake','Discover streaming data in Real-Time hub','Exercise – Discover and connect to data in OneLake','Knowledge check','Summary'],
+ concepts:[
+  ['One copy of data','OneLake is one logical lake per tenant, built on ADLS Gen2. Every engine (Spark, T-SQL, KQL, Analysis Services) reads the same files.'],
+  ['Shortcut','A pointer that makes data in another OneLake location, ADLS Gen2, Amazon S3, Google Cloud Storage or Dataverse appear as a folder or table, with no copy.'],
+  ['Mirroring','Continuously replicates an external database (for example Azure SQL, Snowflake or Cosmos DB) into OneLake as Delta tables, in near real time.'],
+  ['OneLake catalog','The central place to browse, filter and open items you can access. Its Explore, Govern and Secure tabs cover discovery, governance insights and access.'],
+  ['Real-Time hub','A catalog of streaming data: Eventstreams, KQL tables, Fabric events and Azure events you can subscribe to.'],
+  ['Domains','Groupings of workspaces by business area (Sales, Finance) that help people browse and let admins delegate settings.'],
+  ['Shortcut vs copy','Use a shortcut when data should stay where it is and stay current. Copy when you must reshape it, isolate it, or the source is too slow.']],
+ tryThis:'Open the OneLake catalog, filter to certified items, and create a shortcut from one lakehouse to a table in another.',
+ skills:['2.1a','2.1b','2.1c'], needs:['m01'],
+ quiz:[
+  {q:'A team wants S3 data visible in their lakehouse without moving it. What should they create?',a:['A mirrored database','A OneLake shortcut','A Dataflow Gen2','A deployment pipeline'],c:1,why:'Shortcuts reference external storage in place; no data is copied.'},
+  {q:'Where do you browse streaming sources such as Eventstreams and Azure events?',a:['OneLake catalog Govern tab','Real-Time hub','Monitoring hub','Admin portal'],c:1,why:'Real-Time hub is the catalog for data in motion.'},
+  {q:'Which feature keeps an Azure SQL Database continuously replicated into OneLake?',a:['Shortcut','Mirroring','COPY INTO','Query folding'],c:1,why:'Mirroring replicates operational databases into OneLake as Delta tables in near real time.'}]},
+
+{id:'m03', path:'p1', title:'Get started with lakehouses in Microsoft Fabric', short:'Lakehouse', icon:'house', slug:'get-started-lakehouses', level:'Beginner', mins:58,
+ point:'A lakehouse stores files and Delta tables together, with Spark for writing and a read-only SQL analytics endpoint for querying.',
+ why:'The lakehouse is the default landing zone in most Fabric designs. Knowing what its SQL endpoint can and cannot do shows up in many exam scenarios.',
+ objectives:['Describe core features and capabilities of lakehouses.','Create a lakehouse.','Ingest and transform data in a lakehouse.','Query and analyze lakehouse data with SQL and Spark.'],
+ units:['Introduction','Describe lakehouse features and capabilities','Ingest and transform data in a lakehouse','Query and analyze lakehouse data','Exercise – Create a Microsoft Fabric lakehouse','Module assessment','Summary'],
+ concepts:[
+  ['Files and Tables','A lakehouse has a Files area for any file format and a Tables area for managed Delta tables.'],
+  ['Delta Lake','An open table format on Parquet that adds ACID transactions, schema enforcement and time travel.'],
+  ['SQL analytics endpoint','Created automatically with every lakehouse. It gives read-only T-SQL access to Delta tables. You can create views, functions and security, but not modify data.'],
+  ['Ingestion options','Upload files, Dataflows Gen2, pipeline Copy activity, notebooks, Eventstream, or shortcuts.'],
+  ['Load to Tables','Converts a CSV or Parquet file in Files into a Delta table in a few clicks.'],
+  ['Spark','The distributed engine used by notebooks and Spark job definitions to read, transform and write lakehouse data.'],
+  ['V-Order','A write-time optimization of Parquet files that makes reads faster for Power BI Direct Lake and SQL.']],
+ code:{lang:'PySpark', text:'df = spark.read.format("csv").option("header", True).load("Files/raw/sales.csv")\ndf.write.format("delta").mode("overwrite").saveAsTable("sales")\n\n-- then, in the SQL analytics endpoint\nSELECT TOP 10 * FROM sales ORDER BY OrderDate DESC;'},
+ tryThis:'Upload a CSV to Files, use Load to Tables, then query the new table in the SQL analytics endpoint.',
+ skills:['2.1c','2.3b'], needs:['m02'],
+ quiz:[
+  {q:'An analyst tries an UPDATE statement in a lakehouse SQL analytics endpoint. What happens?',a:['It succeeds','It fails, because the endpoint is read-only','It succeeds only for Viewers','It converts the table to a warehouse'],c:1,why:'The SQL analytics endpoint is read-only for data. Write with Spark or move to a warehouse.'},
+  {q:'Which format do lakehouse tables use?',a:['CSV','Delta (on Parquet)','ORC','Avro'],c:1,why:'Lakehouse tables are Delta tables stored as Parquet files in OneLake.'},
+  {q:'What creates a SQL analytics endpoint?',a:['You must deploy one manually','It is created automatically with each lakehouse','A pipeline creates it nightly','Only an admin can create it'],c:1,why:'Every lakehouse gets an automatic SQL analytics endpoint.'}]},
+
+{id:'b1', est:10, path:'p1', kind:'bridge', title:'Bridge: facts, dimensions and SQL basics', short:'Facts & SQL', icon:'book',
+ point:'The warehouse module expects you to know what a fact table and a dimension are, and to read a basic SELECT with JOIN and GROUP BY.',
+ why:'The course teaches dimensional design in depth only in Path 2, but the warehouse module (next) lists "basic dimensional modeling" and SQL fundamentals as prerequisites. This primer closes that gap.',
+ concepts:[
+  ['Fact table','Holds measurable events (a sale, a click) with numeric measures and foreign keys to dimensions. Usually tall and narrow.'],
+  ['Dimension table','Holds descriptive attributes used to filter and group (customer, product, date). Usually short and wide.'],
+  ['Grain','What one row of a fact table represents, such as one line on one order. Decide it first.'],
+  ['Star schema','A fact table in the middle, related directly to each dimension. Simple, fast, and what Power BI prefers.'],
+  ['SELECT … JOIN','Combine a fact with its dimensions on matching keys to bring descriptions next to numbers.'],
+  ['GROUP BY','Collapse rows into one per group and aggregate with SUM, COUNT, AVG, MIN or MAX.']],
+ code:{lang:'T-SQL', text:'SELECT p.Category, SUM(f.SalesAmount) AS Sales\nFROM FactSales AS f\nJOIN DimProduct AS p ON f.ProductKey = p.ProductKey\nWHERE f.OrderDate >= \'2026-01-01\'\nGROUP BY p.Category\nORDER BY Sales DESC;'},
+ tryThis:'Read the query above out loud: which table is the fact, which is the dimension, and what is the grain of the result?',
+ needs:['m03'],
+ quiz:[
+  {q:'Which table would hold "Quantity" and "SalesAmount"?',a:['Fact table','Dimension table','Bridge table','Calendar table'],c:0,why:'Numeric, additive measures of events belong in the fact table.'},
+  {q:'What does "grain" describe?',a:['File compression level','What one fact row represents','The number of dimensions','Refresh frequency'],c:1,why:'Grain defines the level of detail of each fact row.'}]},
+
+{id:'m04', path:'p1', title:'Get started with data warehouses in Microsoft Fabric', short:'Warehouse', icon:'warehouse', slug:'get-started-data-warehouse', level:'Beginner', mins:69,
+ point:'A Fabric warehouse is a full read-write T-SQL engine over OneLake, with multi-table transactions, a visual query editor and built-in security.',
+ why:'When a scenario needs T-SQL writes, transactions or SQL-first teams, the answer is a warehouse. The visual query editor is a named exam skill.',
+ objectives:['Describe data warehouse concepts and dimensional modeling fundamentals.','Create tables, load data, and understand ingestion methods.','Query and transform data using T-SQL and the visual query editor.','Model warehouse data for reporting.','Secure and monitor a data warehouse.'],
+ units:['Introduction','Understand data warehouses','Understand data warehouses in Fabric','Query and transform data','Model data in a warehouse','Secure and monitor a warehouse','Exercise – Create and query a warehouse','Module assessment','Summary'],
+ concepts:[
+  ['Full T-SQL','Warehouses support DDL and DML: CREATE TABLE, INSERT, UPDATE, DELETE, CTAS, and multi-statement, multi-table ACID transactions.'],
+  ['Ingestion','COPY INTO from storage, INSERT…SELECT, CREATE TABLE AS SELECT, pipelines and Dataflows Gen2.'],
+  ['Cross-database queries','Use three-part names to join warehouse tables with lakehouse SQL endpoints in the same workspace, without copying.'],
+  ['Visual query editor','A drag-and-drop, Power Query–style canvas that generates SQL. Good for quick filters, joins and aggregations.'],
+  ['Zero-copy clone','CREATE TABLE … AS CLONE OF makes an instant copy that shares the underlying files.'],
+  ['Time travel','Query a table as it was at an earlier point with the FOR TIMESTAMP AS OF option.'],
+  ['Query insights','System views in the queryinsights schema that show query history, long-running and frequent queries.'],
+  ['Security layers','Workspace roles, item sharing, and T-SQL controls such as GRANT, row-level security, column-level security and dynamic data masking.']],
+ code:{lang:'T-SQL', text:'COPY INTO dbo.StageSales\nFROM \'https://<account>.blob.core.windows.net/raw/sales/*.parquet\'\nWITH (FILE_TYPE = \'PARQUET\');\n\nCREATE TABLE dbo.SalesByMonth AS\nSELECT YEAR(OrderDate) AS Yr, MONTH(OrderDate) AS Mo, SUM(Amount) AS Sales\nFROM dbo.StageSales GROUP BY YEAR(OrderDate), MONTH(OrderDate);'},
+ tryThis:'Build the same aggregation twice: once in the visual query editor and once in T-SQL. Compare the generated SQL.',
+ skills:['2.1c','2.3a','2.3b'], needs:['b1'],
+ quiz:[
+  {q:'You need to update three tables in one atomic transaction. Which store fits?',a:['Lakehouse SQL analytics endpoint','Warehouse','Eventhouse','Dataflow Gen2'],c:1,why:'Only the warehouse supports multi-table T-SQL transactions.'},
+  {q:'How do you query a lakehouse table from a warehouse in the same workspace without copying?',a:['Shortcut to a CSV','Three-part naming in a cross-database query','Export and COPY INTO','You cannot'],c:1,why:'Cross-database queries use LakehouseName.schema.table.'},
+  {q:'Which feature gives you a drag-and-drop way to filter and aggregate warehouse data?',a:['KQL queryset','Visual query editor','Performance analyzer','Activator'],c:1,why:'The visual query editor builds SQL from a Power Query–style canvas.'}]},
+
+{id:'m05', est:75, path:'p1', title:'Get started with Real-Time Intelligence in Microsoft Fabric', short:'Real-Time', icon:'bolt', slug:'get-started-kusto-fabric', level:'Beginner',
+ point:'Real-Time Intelligence ingests events with Eventstream, stores them in an eventhouse, queries them with KQL, shows them live and acts on them with Activator.',
+ why:'KQL is one of the four query languages on the exam, and "OneLake integration for Eventhouse" is a named skill.',
+ objectives:['Describe real-time analytics, streams and events.','Understand Real-Time Intelligence components.','Ingest and transform data in motion.','Store and query data in KQL databases.','Visualize streaming data with Real-Time Dashboards.','Automate actions with Activator.'],
+ units:['Introduction','What is real-time data analytics?','Real-Time Intelligence in Microsoft Fabric','Ingest and transform real-time data','Store and query real-time data','Visualize real-time data','Automate actions','Exercise – Get started with Real-Time Intelligence','Module assessment','Summary'],
+ concepts:[
+  ['Eventstream','A no-code way to capture events from sources (Event Hubs, IoT Hub, CDC, custom apps), transform them in flight, and route them to destinations.'],
+  ['Eventhouse','A container of one or more KQL databases, optimized for high-volume, time-series and log data.'],
+  ['KQL database and queryset','Where streaming tables live, and the saved set of KQL queries you run against them.'],
+  ['KQL basics','Queries pipe tables through operators: where, project, extend, summarize, join, top, render.'],
+  ['Real-Time Dashboard','Tiles backed by KQL queries that refresh continuously.'],
+  ['Activator','Watches data for conditions and triggers actions such as email, Teams messages or pipeline runs.'],
+  ['OneLake availability','Exposes KQL tables as Delta in OneLake so lakehouses, warehouses and semantic models can read them.']],
+ code:{lang:'KQL', text:'Telemetry\n| where Timestamp > ago(1h)\n| summarize AvgTemp = avg(Temperature) by bin(Timestamp, 5m), DeviceId\n| render timechart'},
+ tryThis:'Write a KQL query that counts events per 15-minute bin over the last day and render it as a time chart.',
+ skills:['2.1b','2.1c','2.1e','2.3c'], needs:['m02'],
+ quiz:[
+  {q:'Which KQL operator groups and aggregates rows?',a:['project','extend','summarize','take'],c:2,why:'summarize aggregates, optionally by grouping columns and bin().'},
+  {q:'Which item sends a Teams message when a sensor exceeds a threshold?',a:['Eventstream','Activator','KQL queryset','Dataflow Gen2'],c:1,why:'Activator monitors data and triggers actions.'},
+  {q:'How can a semantic model read eventhouse data as Delta tables?',a:['Enable OneLake availability','Export to CSV','Use a gateway','It cannot'],c:0,why:'OneLake availability writes KQL table data to OneLake in Delta format.'}]},
+
+/* ---------------- PATH 2 ---------------- */
+{id:'m06', est:60, path:'p2', title:'Choose data stores in Microsoft Fabric', short:'Choose store', icon:'compass', slug:'choose-data-store-fabric', level:'Intermediate',
+ point:'Pick a store by data shape, query language, write pattern and team skills: lakehouse for Spark and files, warehouse for T-SQL writes, eventhouse for streams.',
+ why:'"Choose between different data stores" is a named skill, and nearly every case study on the exam starts with this decision.',
+ objectives:['Describe analytical data store options in Microsoft Fabric.','Evaluate lakehouse, warehouse, and eventhouse capabilities.','Choose the appropriate data store for a business scenario.'],
+ units:['Introduction','Describe analytical data store options','Evaluate lakehouse capabilities','Evaluate warehouse capabilities','Evaluate eventhouse capabilities','Case study – Choose data stores for an integrated analytics solution','Module assessment','Summary'],
+ concepts:[
+  ['Lakehouse fits when…','Data is mixed (files plus tables), the team writes PySpark or Spark SQL, or you need data science and machine learning on the same data.'],
+  ['Warehouse fits when…','The team is SQL-first, you need T-SQL writes, stored procedures or multi-table transactions.'],
+  ['Eventhouse fits when…','Data arrives as high-volume events, logs or telemetry and needs near real-time KQL queries.'],
+  ['Write engine matters','Lakehouse tables are written by Spark, warehouse tables by T-SQL, eventhouse tables by ingestion and KQL commands.'],
+  ['Mix and match','Many solutions use all three, joined through OneLake: eventhouse for hot data, lakehouse for bronze and silver, warehouse for gold.'],
+  ['See also','The Compare tab in this companion lays the three side by side.']],
+ tryThis:'For a retailer with POS streams, product CSVs and a SQL-skilled BI team, choose a store for each layer and justify it.',
+ skills:['2.1d','2.1e'], needs:['m03','m04','m05'],
+ quiz:[
+  {q:'A SQL-only team needs stored procedures that update dimension tables. Which store?',a:['Lakehouse','Warehouse','Eventhouse','Mirrored database'],c:1,why:'Warehouses support full T-SQL writes and stored procedures.'},
+  {q:'Clickstream events arrive at 50,000 per second and analysts need minute-level dashboards. Which store?',a:['Warehouse','Lakehouse','Eventhouse','Power BI dataflow'],c:2,why:'Eventhouses handle high-volume streaming with fast KQL queries.'},
+  {q:'Data scientists need Python on images and JSON files plus Delta tables. Which store?',a:['Lakehouse','Warehouse','Eventhouse','SQL database'],c:0,why:'Lakehouses hold any file type and are written with Spark.'}]},
+
+{id:'m07', path:'p2', title:'Design dimensional models for analytics in Microsoft Fabric', short:'Dimensional', icon:'cube', slug:'design-dimensional-models-fabric', level:'Intermediate', mins:63,
+ point:'Good analytics starts with a star: a fact table at a declared grain, surrounded by dimensions, with a plan for how dimension history changes.',
+ why:'Star schema, denormalization and slowly changing dimensions appear in both the "Transform data" and "semantic models" exam domains.',
+ objectives:['Describe dimensional schema types for analytics','Design fact tables for business processes','Design dimension tables for descriptive attributes','Implement slowly changing dimension patterns'],
+ units:['Introduction','Describe dimensional schema types','Design fact tables','Design dimension tables','Implement slowly changing dimensions','Exercise: Design and implement a dimensional model','Knowledge check','Summary'],
+ concepts:[
+  ['Star vs snowflake','A star keeps each dimension in one denormalized table. A snowflake normalizes dimensions into sub-tables, which adds joins. Prefer stars for reporting.'],
+  ['Fact table types','Transaction (one row per event), periodic snapshot (state at regular intervals), accumulating snapshot (one row per process, updated as it moves), factless (events with no measures).'],
+  ['Additivity','Additive measures sum across every dimension (sales). Semi-additive sum across some (account balance, not over time). Non-additive never sum (ratios).'],
+  ['Surrogate key','A meaningless integer key owned by the warehouse. It isolates you from source key changes and enables history.'],
+  ['Conformed dimension','One dimension shared by several fact tables, so reports can compare across processes.'],
+  ['Role-playing, junk, degenerate','One date table used for order and ship date; a table of leftover flags; an ID such as order number kept on the fact with no table.'],
+  ['SCD Type 1','Overwrite the old value. No history.'],
+  ['SCD Type 2','Add a new row with a new surrogate key and track ValidFrom, ValidTo and IsCurrent. Full history.']],
+ tryThis:'Pick the grain for an "order line" fact and list its dimensions, measures and one degenerate dimension.',
+ skills:['2.2c','2.2d'], needs:['m06'],
+ quiz:[
+  {q:'A customer moves city and reports must show past sales under the old city. Which SCD type?',a:['Type 0','Type 1','Type 2','Type 3 only'],c:2,why:'Type 2 keeps a new row per version, preserving history.'},
+  {q:'Account balance is an example of which kind of measure?',a:['Additive','Semi-additive','Non-additive','Degenerate'],c:1,why:'Balances add across accounts but not across time.'},
+  {q:'Why use surrogate keys in dimensions?',a:['They compress better than text only','They isolate the model from source key changes and support history','Power BI requires GUIDs','They replace the grain'],c:1,why:'Surrogate keys decouple from sources and allow several versions of one business key.'}]},
+
+{id:'b2', est:10, path:'p2', kind:'bridge', title:'Bridge: Power Query in ten minutes', short:'Power Query', icon:'book',
+ point:'Dataflows Gen2 is Power Query in the browser. Know queries, applied steps and the idea of folding before you start.',
+ why:'The Dataflows Gen2 module lists "Power Query fundamentals" as a prerequisite that the course does not teach.',
+ concepts:[
+  ['Query','A named recipe that connects to a source and outputs one table.'],
+  ['Applied steps','Each transformation is a step written in the M language. Steps run in order and you can edit or reorder them.'],
+  ['Common transforms','Filter rows, remove columns, change type, split column, replace values, fill down, unpivot, group by.'],
+  ['Merge vs append','Merge joins two queries side by side on a key (like SQL JOIN). Append stacks rows (like UNION ALL).'],
+  ['Query folding','Power Query translates steps into the source\'s own language (such as SQL) so the source does the work.']],
+ code:{lang:'M', text:'let\n  Source = Sql.Database("server", "db"),\n  Sales = Source{[Schema="dbo",Item="Sales"]}[Data],\n  Recent = Table.SelectRows(Sales, each [OrderDate] >= #date(2026,1,1)),\n  Typed = Table.TransformColumnTypes(Recent, {{"Amount", type number}})\nin\n  Typed'},
+ tryThis:'In Power BI Desktop, connect to any table and right-click a step: if "View Native Query" is enabled, that step folds.',
+ needs:['m07'],
+ quiz:[
+  {q:'Which operation stacks two tables with the same columns?',a:['Merge','Append','Pivot','Group by'],c:1,why:'Append is the Power Query equivalent of UNION ALL.'},
+  {q:'What is query folding?',a:['Collapsing steps into one','Pushing transformations back to the source system','Caching results','Compressing columns'],c:1,why:'Folding lets the source engine run the work.'}]},
+
+{id:'m08', est:60, path:'p2', title:'Transform data using Dataflows Gen2 in Microsoft Fabric', short:'Dataflows', icon:'flow', slug:'fabric-transform-data-dataflows', level:'Intermediate',
+ point:'Dataflows Gen2 apply low-code Power Query transforms and write the result straight into a lakehouse or warehouse.',
+ why:'Most "Transform data" bullets (merge, nulls, duplicates, types, filters) can be answered with a dataflow, and query folding is a common exam trap.',
+ objectives:['Create and configure Dataflows Gen2','Apply Power Query transformations to prepare data','Optimize dataflow performance with query folding','Load transformed data to lakehouse or warehouse destinations'],
+ units:['Introduction','Understand Dataflows Gen2','Transform data with Power Query','Optimize Dataflows Gen2 performance','Exercise: Transform data with Dataflows Gen2','Knowledge check','Summary'],
+ concepts:[
+  ['Data destination','Each query can load to a lakehouse, warehouse, KQL database or Azure SQL, with an update method of Replace or Append.'],
+  ['Staging','Dataflows can stage data in Fabric storage first, so later steps run on Fabric compute instead of the source. Turn it off for small, folding queries.'],
+  ['Query folding indicators','Step icons show whether each step folds. Put folding steps (filters, column removal) first.'],
+  ['Clean data','Remove duplicates, replace or fill nulls, fill down, trim, and set explicit data types before loading.'],
+  ['Merge queries','Join kinds: left outer, right outer, full outer, inner, left anti, right anti. Anti joins find missing matches.'],
+  ['Parameters and incremental refresh','Parameterize sources and load only new or changed data to save capacity.'],
+  ['Fast Copy','Speeds up large ingestion by using the pipeline copy engine behind the dataflow.']],
+ tryThis:'Build a dataflow that merges Orders with Customers (left outer), removes duplicate orders, replaces null regions with "Unknown", and appends to a lakehouse table.',
+ skills:['2.1a','2.2b','2.2f','2.2g','2.2h','2.2i'], needs:['b2'],
+ quiz:[
+  {q:'Which join kind finds orders with no matching customer?',a:['Inner','Left anti','Full outer','Right outer'],c:1,why:'Left anti returns left rows with no match on the right.'},
+  {q:'A dataflow is slow because a filter step stopped folding. What should you do first?',a:['Add more columns','Move folding steps (filters, removals) before non-folding ones','Disable the destination','Switch to Import mode'],c:1,why:'Order steps so as much work as possible folds to the source.'},
+  {q:'Which update methods can a dataflow destination use?',a:['Merge or Delete','Replace or Append','Insert or Upsert only','Snapshot or Stream'],c:1,why:'Destinations support Replace and Append.'}]},
+
+{id:'b3', est:10, path:'p2', kind:'bridge', title:'Bridge: PySpark and DataFrames primer', short:'PySpark', icon:'book',
+ point:'Notebooks transform data with Spark DataFrames. Learn the handful of ideas that make PySpark readable.',
+ why:'The course audience note says Python is "helpful but not required", yet the notebooks module uses PySpark throughout. This primer covers the minimum.',
+ concepts:[
+  ['DataFrame','A distributed table with named columns. You chain methods to transform it.'],
+  ['Lazy evaluation','Transformations (select, filter, join) build a plan. Nothing runs until an action (show, count, write).'],
+  ['Columns','Refer with col("Name") or df.Name. Use functions from pyspark.sql.functions (F.sum, F.when, F.to_date).'],
+  ['Spark SQL','Register or read a table and run SQL in a %%sql cell. Same engine, different syntax.'],
+  ['display()','In Fabric notebooks, display(df) shows an interactive table and chart.']],
+ code:{lang:'PySpark', text:'from pyspark.sql import functions as F\n\ndf = spark.read.table("orders")\nresult = (df.filter(F.col("Status") == "Shipped")\n            .groupBy("Region")\n            .agg(F.sum("Amount").alias("Sales")))\ndisplay(result)   # the action that runs the plan'},
+ tryThis:'Rewrite the snippet above as a %%sql cell.',
+ needs:['m08'],
+ quiz:[
+  {q:'When does a chain of PySpark transformations actually execute?',a:['Immediately at each line','When an action such as show, count or write runs','Only at notebook save','Only on schedule'],c:1,why:'Spark is lazy; actions trigger execution.'},
+  {q:'Which is an action?',a:['filter','select','count','withColumn'],c:2,why:'count returns a result, so it triggers the job.'}]},
+
+{id:'m09', est:70, path:'p2', title:'Transform data using notebooks in Microsoft Fabric', short:'Notebooks', icon:'notebook', slug:'fabric-transform-data-notebooks', level:'Intermediate',
+ point:'Notebooks shape, clean, join and aggregate data with PySpark or Spark SQL, then write well-sized Delta tables.',
+ why:'Code-first transformation is expected for large data, and Delta table sizing affects Direct Lake performance later.',
+ objectives:['Describe notebooks in Microsoft Fabric','Shape and clean data using Spark SQL and PySpark','Combine and aggregate data using Spark SQL and PySpark','Write and size Delta tables appropriately'],
+ units:['Introduction','Describe notebooks in Fabric','Shape and clean data','Combine and aggregate data','Write and size Delta tables','Exercise: Transform data with notebooks','Knowledge check','Summary'],
+ concepts:[
+  ['Default lakehouse','A notebook attaches to a lakehouse so relative paths like Tables/ and Files/ resolve there.'],
+  ['Shape and clean','dropDuplicates, na.fill / fillna, na.drop, cast for types, withColumn for derived columns, filter for rows.'],
+  ['Combine','join with how = inner, left, right, outer, left_anti or left_semi. union / unionByName to stack.'],
+  ['Aggregate','groupBy().agg() with sum, count, avg, and window functions for running totals and ranking.'],
+  ['Write Delta','saveAsTable with mode overwrite or append, and MERGE INTO for upserts.'],
+  ['Right-size files','Too many small files slow reads. Use optimized write, OPTIMIZE (compaction), V-Order and sensible partitioning on low-cardinality columns only.'],
+  ['VACUUM','Removes files no longer referenced by the Delta log, after the retention period.']],
+ code:{lang:'PySpark', text:'clean = (spark.read.table("bronze_orders")\n  .dropDuplicates(["OrderID"])\n  .fillna({"Region": "Unknown"})\n  .withColumn("Amount", F.col("Amount").cast("decimal(18,2)")))\n\nclean.write.format("delta").mode("overwrite").saveAsTable("silver_orders")\nspark.sql("OPTIMIZE silver_orders VORDER")'},
+ tryThis:'Join silver_orders to a customer table with a left_anti join to find orphan orders, then write the clean result.',
+ skills:['2.2b','2.2d','2.2e','2.2f','2.2g','2.2h','2.2i'], needs:['b3'],
+ quiz:[
+  {q:'A table has 40,000 tiny Parquet files and queries are slow. What helps most?',a:['VACUUM only','OPTIMIZE to compact files','Add more partitions','Switch to CSV'],c:1,why:'OPTIMIZE compacts small files into larger ones.'},
+  {q:'Which method removes duplicate rows by key?',a:['distinct on all columns only','dropDuplicates(["OrderID"])','na.drop()','union()'],c:1,why:'dropDuplicates with a subset dedupes on those columns.'},
+  {q:'Which column is usually a poor partition key?',a:['Year','Region (6 values)','CustomerID (millions of values)','Country'],c:2,why:'High-cardinality partitions create huge numbers of small files.'}]},
+
+{id:'m10', path:'p2', title:'Transform data using T-SQL in Microsoft Fabric', short:'T-SQL', icon:'sql', slug:'fabric-transform-data-tsql', level:'Intermediate', mins:84,
+ point:'In a warehouse, T-SQL transforms data, packages logic in views and stored procedures, and loads dimension and fact tables.',
+ why:'"Create views, functions, and stored procedures" is the first bullet of the Transform data skill area.',
+ objectives:['Transform warehouse data using T-SQL queries','Create views for reusable transformation logic','Build stored procedures for repeatable data processing','Implement dimensional tables in a warehouse'],
+ units:['Introduction','Transform data with T-SQL queries','Create views for reusable logic','Build stored procedures','Implement dimensional tables','Exercise: Transform data with T-SQL','Knowledge check','Summary'],
+ concepts:[
+  ['CTAS','CREATE TABLE … AS SELECT creates and fills a table in one step. Ideal for building transformed tables.'],
+  ['CTEs and window functions','WITH clauses keep logic readable. ROW_NUMBER() OVER (PARTITION BY key ORDER BY date DESC) finds the latest row per key, a common dedup pattern.'],
+  ['Views','Saved SELECT statements that hide complexity and give consumers a stable shape.'],
+  ['Inline table-valued functions','Parameterized views: return a table from a single SELECT.'],
+  ['Stored procedures','Parameterized, repeatable batches, such as a nightly dimension load, called from a pipeline.'],
+  ['Loading SCD Type 2','Expire changed rows (set ValidTo and IsCurrent = 0), then insert new versions with fresh surrogate keys.'],
+  ['Unknown member','Insert a row with key -1 so facts with missing dimension values still join.']],
+ code:{lang:'T-SQL', text:'CREATE PROCEDURE dbo.LoadDimCustomer AS\nBEGIN\n  UPDATE d SET ValidTo = GETDATE(), IsCurrent = 0\n  FROM dbo.DimCustomer d JOIN stg.Customer s ON d.CustomerID = s.CustomerID\n  WHERE d.IsCurrent = 1 AND d.City <> s.City;\n\n  INSERT INTO dbo.DimCustomer (CustomerKey, CustomerID, City, ValidFrom, ValidTo, IsCurrent)\n  SELECT (SELECT ISNULL(MAX(CustomerKey),0) FROM dbo.DimCustomer)\n         + ROW_NUMBER() OVER (ORDER BY s.CustomerID),\n         s.CustomerID, s.City, GETDATE(), NULL, 1\n  FROM stg.Customer s\n  LEFT JOIN dbo.DimCustomer d ON d.CustomerID = s.CustomerID AND d.IsCurrent = 1\n  WHERE d.CustomerID IS NULL;\nEND;'},
+ tryThis:'Write a view vw_LatestOrder that returns one row per customer using ROW_NUMBER().',
+ skills:['2.2a','2.2b','2.2c','2.2e','2.2i','2.3b'], needs:['m09'],
+ quiz:[
+  {q:'Which object is best for a parameterized, repeatable nightly load?',a:['View','Stored procedure','Calculated table','Shortcut'],c:1,why:'Stored procedures run parameterized batches and can be called from pipelines.'},
+  {q:'Which pattern keeps only the latest row per CustomerID?',a:['GROUP BY all columns','ROW_NUMBER() OVER (PARTITION BY CustomerID ORDER BY ModifiedDate DESC) = 1','SELECT DISTINCT','CROSS JOIN'],c:1,why:'ROW_NUMBER partitioned by key and ordered by recency isolates the latest row.'},
+  {q:'Why add an "unknown member" row (key -1) to a dimension?',a:['To speed up compression','So fact rows with missing references still join','Required by Direct Lake','To enable RLS'],c:1,why:'It prevents facts from being dropped or showing blank.'}]},
+
+/* ---------------- PATH 3 ---------------- */
+{id:'b4', est:10, path:'p3', kind:'bridge', title:'Bridge: Power BI semantic models and DAX basics', short:'DAX basics', icon:'book',
+ point:'The DAX module assumes you can already read a measure. Learn row context, filter context and CALCULATE first.',
+ why:'Both the semantic-models path and its first module list Power BI model and DAX experience as prerequisites that the course does not teach.',
+ concepts:[
+  ['Semantic model','Tables, relationships, measures and metadata that reports query. Formerly called a dataset.'],
+  ['Relationship','Links a dimension key to a fact column (usually one-to-many, single direction). Filters flow from the "one" side to the "many" side.'],
+  ['Measure vs calculated column','A measure is evaluated at query time in filter context. A calculated column is computed per row at refresh and stored.'],
+  ['Filter context','The set of filters coming from slicers, visuals and rows of a matrix when a measure is evaluated.'],
+  ['Row context','"Current row" during a calculated column or an iterator such as SUMX.'],
+  ['CALCULATE','Evaluates an expression in a modified filter context. The most important DAX function.']],
+ code:{lang:'DAX', text:'Total Sales = SUM ( Sales[Amount] )\n\nSales West =\nCALCULATE ( [Total Sales], Region[Name] = "West" )'},
+ tryThis:'Explain why [Sales West] shows the same number on every row of a matrix grouped by Region.',
+ needs:['m10'],
+ quiz:[
+  {q:'Which is evaluated at query time in filter context?',a:['Calculated column','Measure','Calculated table','Column property'],c:1,why:'Measures are computed on demand for each filter context.'},
+  {q:'What does CALCULATE do?',a:['Creates a table','Evaluates an expression under modified filters','Refreshes the model','Adds a relationship'],c:1,why:'CALCULATE changes filter context before evaluating.'}]},
+
+{id:'m11', path:'p3', title:'Create DAX calculations in semantic models', short:'DAX', icon:'sigma', slug:'dax-power-bi-create-calculations', level:'Intermediate', mins:85,
+ point:'Use calculated tables and columns sparingly; put business logic in explicit measures, and use iterators when the math must happen row by row.',
+ why:'"Select, filter, and aggregate data by using DAX" and "write calculations that use DAX variables and functions" are both exam skills.',
+ objectives:['Create calculated tables.','Create calculated columns.','Create measures using DAX.'],
+ units:['Introduction','Create calculated tables','Create calculated columns','Understand implicit measures','Create explicit measures','Use iterator functions','Exercise – Create DAX calculations','Check your knowledge','Summary'],
+ concepts:[
+  ['Calculated table','A table built by a DAX expression at refresh, such as a date table from CALENDAR or a role-playing copy of a dimension.'],
+  ['Calculated column','Row-by-row expression stored in the model. It adds size; push it upstream to Power Query or SQL when possible.'],
+  ['Implicit measure','The automatic aggregation when you drag a numeric column into a visual. Limited and not reusable.'],
+  ['Explicit measure','A named DAX formula. Reusable, formattable, and required once calculation groups exist.'],
+  ['Iterators','SUMX, AVERAGEX, COUNTX, MAXX and RANKX evaluate an expression for each row of a table, then aggregate.'],
+  ['Variables','VAR … RETURN stores an intermediate result once, making DAX faster and easier to read.'],
+  ['DAX queries','EVALUATE with SUMMARIZECOLUMNS returns a table; run them in DAX query view to test logic.']],
+ code:{lang:'DAX', text:'Revenue =\nSUMX ( Sales, Sales[Quantity] * Sales[UnitPrice] )\n\nMargin % =\nVAR Rev = [Revenue]\nVAR Cost = SUMX ( Sales, Sales[Quantity] * Sales[UnitCost] )\nRETURN DIVIDE ( Rev - Cost, Rev )\n\n// DAX query view\nEVALUATE\nSUMMARIZECOLUMNS ( Product[Category], "Revenue", [Revenue] )'},
+ tryThis:'Rewrite a calculated column "LineTotal" as an iterator measure and compare model size.',
+ skills:['2.3d','3.1d'], needs:['b4'],
+ quiz:[
+  {q:'You need revenue as quantity × price per row, summed. Which function?',a:['SUM','SUMX','CALCULATE','DISTINCTCOUNT'],c:1,why:'SUMX iterates rows, multiplies, then sums.'},
+  {q:'What is the main benefit of VAR in a measure?',a:['It creates a column','It evaluates an expression once and reuses it','It enables RLS','It forces Import mode'],c:1,why:'Variables avoid repeated evaluation and improve readability.'},
+  {q:'Why prefer explicit measures over implicit ones?',a:['They are stored at refresh','They are reusable, formattable and required with calculation groups','They bypass security','They need no relationships'],c:1,why:'Explicit measures are the foundation of a maintainable model.'}]},
+
+{id:'m12', est:70, path:'p3', title:'Design semantic models for scale in Microsoft Fabric', short:'Scale', icon:'layers', slug:'design-semantic-models-scale', level:'Intermediate',
+ point:'Choose a storage mode, keep relationships simple, centralize calculation patterns and switch on settings built for large, busy models.',
+ why:'This one module covers most of the "Design and build semantic models" skill area, including Direct Lake, composite models and calculation groups.',
+ objectives:['Choose a storage mode based on data freshness, performance, and source location.','Design star schema relationships for clarity and performance.','Design calculations that stay performant and maintainable as data and teams grow.','Configure semantic model settings that support large-scale consumption.'],
+ units:['Introduction','Choose a storage mode','Design star schema for semantic models','Design scalable calculations','Configure settings for scale','Exercise: Design a semantic model for scale in Fabric','Module assessment','Summary'],
+ concepts:[
+  ['Import','Data is copied into the in-memory VertiPaq engine. Fastest queries; fresh only as of the last refresh.'],
+  ['DirectQuery','Queries go to the source each time. Always current, but slower and limited by the source.'],
+  ['Direct Lake','Reads Delta tables in OneLake straight into memory with no import refresh. "Refresh" only reframes metadata to the latest table version.'],
+  ['Direct Lake on OneLake vs on SQL endpoint','On OneLake: reads Delta directly, can combine tables from several Fabric items, and never falls back to DirectQuery. On SQL endpoint: can fall back to DirectQuery (for example when views or SQL-level RLS are involved or guardrails are exceeded).'],
+  ['Composite model','Mixes storage modes in one model; use Dual for shared dimensions so they serve both Import and DirectQuery facts.'],
+  ['Relationships','Prefer one-to-many, single-direction. Resolve many-to-many with a bridge table; use inactive relationships plus USERELATIONSHIP for role-playing dates.'],
+  ['Calculation groups, dynamic format strings, field parameters','Reuse one pattern (such as YTD) across all measures; change number formats by context; let users swap fields in visuals.'],
+  ['Large semantic model storage format','Lets models grow beyond the default size limit and load on demand. Required for very large models; also needed for some XMLA scenarios.'],
+  ['Incremental refresh','RangeStart and RangeEnd parameters partition a table by date so only recent partitions refresh. A hybrid table adds a live DirectQuery partition.']],
+ code:{lang:'DAX', text:'// Calculation item in a "Time Intelligence" calculation group\nYTD =\nCALCULATE ( SELECTEDMEASURE (), DATESYTD ( \'Date\'[Date] ) )\n\n// Role-playing date via an inactive relationship\nSales by Ship Date =\nCALCULATE ( [Total Sales],\n  USERELATIONSHIP ( Sales[ShipDateKey], \'Date\'[DateKey] ) )'},
+ tryThis:'For a 2-billion-row fact in a lakehouse that must be current within minutes, choose a storage mode and say whether fallback is possible.',
+ skills:['2.1e','3.1a','3.1b','3.1c','3.1e','3.1f','3.1g','3.2c','3.2d','3.2e'], needs:['m11','m07'],
+ quiz:[
+  {q:'Which Direct Lake flavor never falls back to DirectQuery?',a:['Direct Lake on SQL analytics endpoint','Direct Lake on OneLake','Both','Neither'],c:1,why:'Direct Lake on OneLake reads Delta directly and has no DirectQuery fallback path.'},
+  {q:'Students and Courses have a many-to-many relationship. What is the preferred design?',a:['Bi-directional on everything','A bridge (enrollment) table between them','Merge them into one table','Use a calculated column'],c:1,why:'A bridge table resolves many-to-many cleanly.'},
+  {q:'You want YTD, QTD and MTD for 40 measures without writing 120 measures. What do you use?',a:['Field parameters','Calculation group','Dynamic format strings','Perspectives'],c:1,why:'Calculation groups apply one pattern to any measure via SELECTEDMEASURE().'},
+  {q:'What does a Direct Lake "refresh" do?',a:['Re-imports all data','Reframes metadata to the latest Delta version','Rebuilds relationships','Runs incremental partitions'],c:1,why:'Framing points the model at the latest Delta commit; no data copy.'}]},
+
+{id:'m13', est:80, path:'p3', title:'Optimize semantic model performance', short:'Optimize', icon:'gauge', slug:'optimize-semantic-model-performance', level:'Advanced',
+ point:'Measure first with Performance analyzer, then fix the biggest cost: slow DAX, high cardinality, heavy visuals, or missing aggregations.',
+ why:'The whole "Optimize enterprise-scale semantic models" skill area lives here: visual and query performance, DAX performance and Direct Lake behavior.',
+ objectives:['Use Performance analyzer to identify bottlenecks','Optimize DAX calculations for better query performance','Reduce cardinality levels to improve model efficiency','Implement aggregations to accelerate queries on large datasets','Apply a systematic approach to troubleshoot common issues'],
+ units:['Introduction','Use Performance analyzer to diagnose issues','Optimize DAX calculations','Reduce cardinality for better performance','Implement aggregations','Troubleshoot common performance issues','Exercise: Diagnose and fix a slow report','Knowledge check','Summary'],
+ concepts:[
+  ['Performance analyzer','Records each visual\'s time split into DAX query, visual display and other. Copy the query into DAX query view to dig in.'],
+  ['DAX fixes','Use variables, filter columns not whole tables in CALCULATE, prefer DIVIDE, and avoid iterating huge tables with complex row logic.'],
+  ['Cardinality','The number of distinct values in a column drives memory. Split datetime into date and time, round decimals, drop unused columns and high-cardinality keys.'],
+  ['Relationships and filters','Avoid bi-directional filtering unless needed; it widens every query.'],
+  ['Aggregations','A smaller summary table (often Import) answers high-level queries while detail stays in DirectQuery or Direct Lake.'],
+  ['Report design','Fewer visuals per page, fewer slicers that cross-filter, and avoiding visuals that return huge tables.'],
+  ['Tooling','Best Practice Analyzer rules and VertiPaq statistics (Tabular Editor, DAX Studio, or semantic link labs in a notebook) show where memory and time go.'],
+  ['Direct Lake health','Write V-Ordered, well-compacted Delta tables and stay within capacity guardrails to avoid fallback or paging.']],
+ code:{lang:'DAX', text:'// Slower: filters the whole Sales table row by row\nBig Sales = CALCULATE ( [Total Sales], FILTER ( Sales, Sales[Amount] > 1000 ) )\n\n// Faster: filters one column\nBig Sales = CALCULATE ( [Total Sales], KEEPFILTERS ( Sales[Amount] > 1000 ) )'},
+ tryThis:'Run Performance analyzer on your slowest page and note whether DAX query or visual display dominates.',
+ skills:['2.3d','3.1d','3.2a','3.2b','3.2c','3.2e'], needs:['m12'],
+ quiz:[
+  {q:'Performance analyzer shows a visual spends 90% of time in "Visual display". Where do you look?',a:['DAX measure logic','The visual itself: too many points, rows or custom visual cost','Gateway','Refresh schedule'],c:1,why:'Visual display time is rendering, not the query.'},
+  {q:'A DateTime column with seconds has 30 million distinct values. What reduces memory most?',a:['Change to text','Split into separate Date and Time columns','Add an index','Mark as date table'],c:1,why:'Splitting slashes cardinality of each column.'},
+  {q:'Which aggregation design is typical?',a:['Detail in Import, summary in DirectQuery','Summary table in Import, detail in DirectQuery or Direct Lake','Both in DirectQuery','Aggregations only work in Excel'],c:1,why:'Small Import summaries answer most queries quickly.'}]},
+
+{id:'m14', est:60, path:'p3', title:'Enforce semantic model security', short:'Model security', icon:'lock', slug:'enforce-semantic-model-security', level:'Advanced',
+ point:'Row-level security filters rows by role or by user identity; object-level security hides whole tables or columns.',
+ why:'Row-level and object-level access control are part of the "Implement security and governance" skill area.',
+ objectives:['Implement row-level security using DAX filter expressions and dynamic patterns.','Apply object-level security to hide tables and columns.','Validate security roles and manage role membership.'],
+ units:['Introduction','Implement row-level security','Apply object-level security','Test security and manage roles','Exercise: Implement RLS for a semantic model','Module assessment','Summary'],
+ concepts:[
+  ['Static RLS','A role with a fixed DAX filter, such as Region[Name] = "West". One role per value.'],
+  ['Dynamic RLS','One role whose filter uses USERPRINCIPALNAME() against a mapping table, so each user sees their own rows.'],
+  ['Filter propagation','RLS on a dimension filters related facts through relationships. Bi-directional security filtering is opt-in and should be rare.'],
+  ['Object-level security','Hides tables or columns from a role entirely; reports referencing them break for that role. Usually set with Tabular Editor or TMDL.'],
+  ['Test with View as','In Desktop and the service, view the model as a role or a specific user before publishing.'],
+  ['Who RLS applies to','RLS restricts workspace Viewers and people with shared access. Admins, Members and Contributors can edit the model and are not restricted.'],
+  ['Membership','Assign Microsoft Entra security groups to roles in the service rather than individual users.']],
+ code:{lang:'DAX', text:'// Dynamic RLS on the SalesRep dimension\n[Email] = USERPRINCIPALNAME ()'},
+ tryThis:'Create a dynamic RLS role and test it with "View as" a specific user.',
+ skills:['1.1c'], needs:['m13'],
+ quiz:[
+  {q:'One role should show each salesperson only their own rows. Which approach?',a:['One static role per person','Dynamic RLS with USERPRINCIPALNAME()','Object-level security','Sensitivity label'],c:1,why:'Dynamic RLS uses the signed-in identity against a mapping column.'},
+  {q:'A workspace Contributor opens the report. Does RLS restrict them?',a:['Yes, always','No, RLS applies to Viewers and shared users, not editors','Only in Direct Lake','Only on mobile'],c:1,why:'Editors can change the model, so RLS does not apply to them.'},
+  {q:'You must hide the Salary column entirely from most users. What do you use?',a:['RLS','Object-level security','Dynamic format string','Hidden column property'],c:1,why:'OLS removes the object from that role\'s view; hiding a column is cosmetic only.'}]},
+
+{id:'b5', est:10, path:'p3', kind:'bridge', title:'Bridge: Git and deployment basics', short:'Git basics', icon:'book',
+ point:'The lifecycle module assumes Git vocabulary. Learn branch, commit, pull request and merge in five minutes.',
+ why:'The lifecycle module lists "foundational Git workflow knowledge (fork, branch, commit, sync, merge, pull request)" as a prerequisite not covered elsewhere in the course.',
+ concepts:[
+  ['Repository','A folder of files whose full change history is tracked. Fabric connects to Azure DevOps or GitHub repos.'],
+  ['Branch','An independent line of work. Developers branch from main, change things, then merge back.'],
+  ['Commit','A saved snapshot of changes with a message.'],
+  ['Pull request','A request to merge a branch, where others review the diff before it is accepted.'],
+  ['Dev, test, prod','Separate environments so changes are verified before end users see them.']],
+ tryThis:'Describe how you would get a measure change from your branch to production users, step by step.',
+ needs:['m14'],
+ quiz:[
+  {q:'What lets a teammate review changes before they reach main?',a:['Commit','Pull request','Fork','Clone'],c:1,why:'Pull requests are the review and merge gate.'},
+  {q:'Why keep dev, test and prod separate?',a:['To triple storage','So changes are validated before users see them','Git requires it','For RLS'],c:1,why:'Stages catch problems before production.'}]},
+
+{id:'m15', est:80, path:'p3', title:'Manage the semantic model development lifecycle', short:'Lifecycle', icon:'branch', slug:'manage-semantic-model-lifecycle', level:'Intermediate',
+ point:'Treat models like code: reusable assets, Power BI projects in Git, XMLA and SemPy for inspection, deployment pipelines for release, and lineage for impact.',
+ why:'This module covers the entire "Maintain the analytics development lifecycle" skill area.',
+ objectives:['Create reusable Power BI assets','Manage Power BI content in version control','Manage semantic models with the XMLA endpoint','Deploy content through stages','Maintain and monitor semantic models'],
+ units:['Introduction','Create reusable Power BI assets','Manage Power BI content in version control','Manage semantic models with the XMLA endpoint','Deploy content through stages','Maintain and monitor semantic models','Exercise: Manage semantic models through their lifecycle','Module assessment','Summary'],
+ concepts:[
+  ['.pbit template','A report and model definition without data. Opening it prompts for parameters.'],
+  ['.pbids file','A data source file that opens Power BI Desktop already connected to a source.'],
+  ['Shared semantic model','One published model many reports connect to (live connection). Users need Build permission.'],
+  ['.pbip project','Saves a report and model as a folder of text files (TMDL for the model, PBIR for the report) that diff cleanly in Git.'],
+  ['Workspace Git integration','Connects a workspace to a branch in Azure DevOps or GitHub; commit from the workspace and update from the repo.'],
+  ['XMLA endpoint','Lets tools such as SSMS and Tabular Editor read and (with read-write enabled on the capacity) deploy and script models.'],
+  ['SemPy (semantic link)','Python library in notebooks to list models, read tables, evaluate measures and run DAX.'],
+  ['Deployment pipelines','Promote content through stages such as Development, Test and Production, compare stages, and use deployment rules to swap data sources or parameters.'],
+  ['Impact analysis and monitoring','Lineage view shows downstream items before you change a lakehouse, warehouse, dataflow or model; monitor refreshes and the capacity metrics app.']],
+ code:{lang:'Python', text:'import sempy.fabric as fabric\n\nfabric.list_datasets()\ndf = fabric.evaluate_dax(\n    dataset="Sales Model",\n    dax_string="EVALUATE SUMMARIZECOLUMNS(\'Date\'[Year], \\"Sales\\", [Total Sales])")\ndisplay(df)'},
+ tryThis:'Save a report as .pbip, commit it, change one measure, and look at the TMDL diff.',
+ skills:['1.2a','1.2b','1.2c','1.2d','1.2e','1.2f'], needs:['b5','m09'],
+ quiz:[
+  {q:'Which file opens Power BI Desktop pre-connected to a data source, with no report?',a:['.pbix','.pbit','.pbids','.pbip'],c:2,why:'.pbids holds only connection info.'},
+  {q:'Test should point at a test database, prod at production, after deployment. What do you configure?',a:['Git branch policies','Deployment rules','Sensitivity labels','RLS roles'],c:1,why:'Deployment rules swap data sources or parameters per stage.'},
+  {q:'Which format makes model changes readable in Git diffs?',a:['.pbix','.pbip with TMDL','.xlsx','.pbids'],c:1,why:'Power BI projects store the model as human-readable TMDL text.'},
+  {q:'You must deploy a model change with Tabular Editor to the service. What must be enabled?',a:['XMLA read-write on the capacity','A gateway','OneLake availability','Large model format only'],c:0,why:'Write operations through XMLA need read-write enabled.'}]},
+
+/* ---------------- PATH 4 ---------------- */
+{id:'m17', est:35, path:'p4', title:'Understand Microsoft Fabric IQ fundamentals', short:'Fabric IQ', icon:'bulb', slug:'understand-fabric-iq-fundamentals', level:'Beginner', reordered:true,
+ point:'Fabric IQ turns tables into shared business concepts, defined once in an ontology and used by people and AI agents alike.',
+ why:'Moved ahead of "Prepare semantic models for AI" in this companion, because that module asks you to decide when to extend a model with Fabric IQ. You need the IQ vocabulary first.',
+ objectives:['Explain what Fabric IQ is and how it fits in the Microsoft IQ intelligence layer','Describe ontology items: entity types, instances, properties, relationships and rules','Distinguish the IQ items: ontology, data agents, Graph, semantic models, operations agents and planning','Compare concept-driven ontology modeling with use-case-driven data modeling'],
+ units:['Introduction','Get started with Fabric IQ','Explore Microsoft Fabric IQ components','Understand the ontology modeling paradigm','Module assessment','Summary'],
+ concepts:[
+  ['Fabric IQ','The Fabric part of Microsoft IQ: an enterprise intelligence layer that lifts data into shared concepts for people and agents.'],
+  ['Ontology item','Defines entity types (Customer, Shipment), their properties, keys, relationships and rules, bound to data in OneLake.'],
+  ['Entity type vs instance','An entity type is the concept; an instance is one real thing of that type, such as customer C-1042.'],
+  ['Data agent','A conversational agent that answers questions over your Fabric data, grounded in models and ontologies.'],
+  ['Graph in Microsoft Fabric','Stores and queries connected data so you can follow relationships across entities.'],
+  ['Operations agents and planning','Agents that monitor and act on operational data, and planning items for forecasts and targets.'],
+  ['Concept-driven modeling','Start from the business\'s nouns and how they relate, not from one report\'s needs, so many use cases share one definition.']],
+ tryThis:'List five entity types in your business and one relationship and rule for each.',
+ skills:[], needs:['m15'],
+ quiz:[
+  {q:'In an ontology, "Customer" is an example of…',a:['An entity instance','An entity type','A property','A rule'],c:1,why:'Entity types are the concepts; instances are specific records.'},
+  {q:'How does ontology modeling differ from typical report modeling?',a:['It starts from one report\'s needs','It starts from business concepts that many use cases share','It needs no data','It replaces OneLake'],c:1,why:'Ontologies are concept-driven rather than use-case-driven.'}]},
+
+{id:'m16', est:75, path:'p4', title:'Prepare semantic models for AI in Power BI and Microsoft Fabric', short:'Prep for AI', icon:'spark', slug:'fabric-prepare-semantic-layer', level:'Advanced',
+ point:'Copilot and data agents answer only as well as the model\'s names, descriptions and structure allow, so fix the model, then validate with real questions.',
+ why:'AI answers built on poorly named or ambiguous models are wrong in ways users trust. This is now part of designing a gold layer.',
+ objectives:['Explain how semantic model context guides Copilot answers.','Design a focused gold layer for AI consumption.','Select the appropriate Prep for AI control for a model failure.','Decide when to use Fabric IQ to share stable entities across teams.','Validate AI readiness by testing priority questions and fixing root causes.'],
+ units:['Introduction','Explain how semantic model context guides Copilot answers','Design a focused gold layer for AI consumption','Select the appropriate prep for AI control','Decide when to extend a semantic model with Fabric IQ','Validate AI readiness','Exercise: Prepare a semantic model for AI','Module assessment','Summary'],
+ concepts:[
+  ['Context Copilot reads','Table, column and measure names, descriptions, synonyms, relationships, data types and sample values.'],
+  ['Focused gold layer','Expose only business-ready tables with clear names; hide keys, technical columns and duplicates that confuse AI.'],
+  ['AI data schema','Choose which fields Copilot may use, simplifying what it reasons over.'],
+  ['Verified answers','Approved visuals linked to trigger phrases, returned when users ask those questions.'],
+  ['AI instructions','Plain-language business context and rules (fiscal year, definitions) that guide answers.'],
+  ['When to use Fabric IQ','When stable entities and definitions must be shared across teams, models and agents, rather than living in one model.'],
+  ['Validate','Test a list of priority questions, find why an answer is wrong (naming, missing measure, ambiguous relationship) and fix the cause, not just the prompt.']],
+ tryThis:'Write ten questions your executives ask. Run them against your model with Copilot and log each wrong answer\'s root cause.',
+ skills:[], needs:['m17'],
+ quiz:[
+  {q:'Copilot keeps picking "Amount" from a staging table instead of the "Revenue" measure. Best first fix?',a:['Add a longer AI instruction','Hide or exclude the staging column from the AI data schema and name measures clearly','Turn off Copilot','Switch to DirectQuery'],c:1,why:'Fix the model\'s exposed schema and names before patching with instructions.'},
+  {q:'Which control returns a pre-approved visual for a specific question?',a:['AI instructions','Verified answers','AI data schema','Synonyms'],c:1,why:'Verified answers map trigger phrases to approved visuals.'}]},
+
+{id:'m18', path:'p4', title:'Create an ontology with Fabric IQ', short:'Ontology', icon:'graph', slug:'create-ontology-with-fabric-iq', level:'Intermediate', mins:143,
+ point:'Build an ontology by hand or generate one from a Power BI semantic model, bind it to data, wire relationships and preview the graph.',
+ why:'An ontology gives every agent and team the same definitions of your business, grounded in governed data.',
+ objectives:['Evaluate two approaches for creating an ontology','Build an ontology manually with entity types, properties, keys and relationships','Generate an ontology from a Power BI semantic model','Connect an ontology to data sources and preview it'],
+ units:['Introduction','Choose an ontology creation approach','Build an ontology manually','Generate an ontology from a Power BI semantic model','Connect an ontology to data','Configure ontology relationships','Preview the ontology','Exercise – Build an ontology manually','Exercise – Generate an ontology from a Power BI semantic model','Module assessment','Summary'],
+ concepts:[
+  ['Two approaches','Generate from a semantic model to reuse a well-built star schema quickly; build manually when concepts span many sources or no model exists.'],
+  ['Entity type key','The property that uniquely identifies each instance, like a primary key.'],
+  ['Properties','Attributes of an entity type, bound to columns in lakehouse, warehouse or eventhouse tables.'],
+  ['Relationships','Named links between entity types (Customer places Order) defined by matching keys.'],
+  ['Data binding','Maps each entity type and property to physical tables so instances come from governed data.'],
+  ['Preview','Explore instances and their connections as a graph to check bindings before agents use it.']],
+ tryThis:'Generate an ontology from your star-schema model and check that each dimension became an entity type with the right key.',
+ skills:[], needs:['m16'],
+ quiz:[
+  {q:'You already have a clean star-schema semantic model. Fastest way to an ontology?',a:['Build every entity manually','Generate the ontology from the semantic model','Export to CSV and import','Use a dataflow'],c:1,why:'Generation reuses the model\'s tables and relationships.'},
+  {q:'What does an entity type key do?',a:['Encrypts the entity','Uniquely identifies each instance','Sets refresh frequency','Grants access'],c:1,why:'Keys identify instances, like a primary key.'}]},
+
+/* ---------------- PATH 5 ---------------- */
+{id:'m19', path:'p5', title:'Secure data access in Microsoft Fabric', short:'Access', icon:'shield', slug:'secure-data-access-in-fabric', level:'Beginner', mins:63,
+ point:'Fabric security is layered: workspace roles, then item permissions, then granular controls in SQL or OneLake security roles.',
+ why:'Workspace-level, item-level and file-level access control are the first bullets of the "Maintain" domain.',
+ objectives:['Describe the Fabric security model and its layers of access control.','Configure workspace roles and item permissions.','Apply granular permissions using T-SQL and OneLake security roles.'],
+ units:['Introduction','Understand the Fabric security model','Configure workspace and item permissions','Apply granular permissions','Exercise: Secure data access in Microsoft Fabric','Module assessment','Summary'],
+ concepts:[
+  ['Workspace roles','Admin (everything, including managing admins), Member (also shares and adds members), Contributor (creates and edits content), Viewer (views and reads, no edits).'],
+  ['Item permissions','Share one item without workspace access: Read, ReadData (query through SQL), ReadAll (read files through OneLake/Spark), Build (build reports on a model), Write, Reshare.'],
+  ['Least privilege','Give report consumers item access or the Viewer role, not Contributor.'],
+  ['Granular SQL permissions','GRANT, DENY and REVOKE on schemas, tables, views and columns in warehouses and SQL analytics endpoints.'],
+  ['OneLake security roles','Data access roles that grant read to specific folders or tables (with row and column rules where supported), enforced across engines.'],
+  ['Layer order','A user must pass every layer: workspace or item access, then any SQL or OneLake rules.']],
+ tryThis:'Share a lakehouse with an analyst so they can query tables with SQL but not read raw files.',
+ skills:['1.1a','1.1b','1.1c'], needs:['m15'],
+ quiz:[
+  {q:'Which role can create and edit items but cannot manage workspace access?',a:['Admin','Member','Contributor','Viewer'],c:2,why:'Contributors edit content; access management needs Member or Admin.'},
+  {q:'A user should query a lakehouse through SQL only, without reading files in OneLake. Which permission?',a:['ReadAll','ReadData','Build','Write'],c:1,why:'ReadData grants SQL endpoint access; ReadAll grants OneLake file access.'},
+  {q:'Which grants a data scientist read on only the Tables/Finance folder of a lakehouse across engines?',a:['Workspace Viewer','OneLake security role','Sensitivity label','Endorsement'],c:1,why:'OneLake security roles scope access to folders and tables.'}]},
+
+{id:'m20', path:'p5', title:'Secure a Microsoft Fabric data warehouse', short:'Warehouse sec.', icon:'mask', slug:'secure-data-warehouse-in-microsoft-fabric', level:'Beginner', mins:74,
+ point:'Inside a warehouse, mask sensitive values, filter rows with security policies, restrict columns with GRANT, and grant object permissions in T-SQL.',
+ why:'Row-level, column-level and object-level access control in the warehouse are tested directly, often with T-SQL syntax.',
+ objectives:['Identify the security layers in a Fabric warehouse.','Describe how dynamic data masking obscures values.','Explain how row-level security restricts rows by user.','Describe how column-level security controls access to columns.','Explain how SQL granular permissions control access to objects.'],
+ units:['Introduction','Explore dynamic data masking','Implement row-level security','Implement column-level security','Configure SQL granular permissions using T-SQL','Exercise: Secure a warehouse in Microsoft Fabric','Module assessment','Summary'],
+ concepts:[
+  ['Dynamic data masking','Masks query results with default(), email(), partial() or random() functions. Users with UNMASK see real values. It obscures, it does not encrypt.'],
+  ['Row-level security','An inline table-valued function returns 1 for allowed rows; CREATE SECURITY POLICY attaches it as a filter predicate.'],
+  ['Column-level security','GRANT SELECT on specific columns only; queries touching other columns fail.'],
+  ['Object permissions','GRANT, DENY and REVOKE on schemas, tables, views and procedures. DENY wins over GRANT.'],
+  ['Masking is not a boundary','Determined users can infer masked values through filters; use CLS for true restriction.']],
+ code:{lang:'T-SQL', text:'CREATE FUNCTION sec.fn_region(@Rep AS varchar(100))\nRETURNS TABLE WITH SCHEMABINDING AS\nRETURN SELECT 1 AS ok WHERE @Rep = USER_NAME();\nGO\nCREATE SECURITY POLICY sec.RegionFilter\nADD FILTER PREDICATE sec.fn_region(SalesRep) ON dbo.Sales\nWITH (STATE = ON);\n\nALTER TABLE dbo.Customer\nALTER COLUMN Email ADD MASKED WITH (FUNCTION = \'email()\');\n\nGRANT SELECT ON dbo.Customer (CustomerID, City) TO [analyst@contoso.com];'},
+ tryThis:'Mask a phone column with partial(0,"XXX-XXX-",4) and test as a user without UNMASK.',
+ skills:['1.1c'], needs:['m19','m10'],
+ quiz:[
+  {q:'Which statement attaches a row filter function to a table?',a:['GRANT SELECT','CREATE SECURITY POLICY … ADD FILTER PREDICATE','ALTER COLUMN … MASKED','DENY UNMASK'],c:1,why:'Security policies bind the predicate function to the table.'},
+  {q:'Auditors must never see SSN values at all. Masking or CLS?',a:['Dynamic data masking','Column-level security','Either is equivalent','Sensitivity label only'],c:1,why:'CLS blocks access; masking can be inferred around.'},
+  {q:'A user has GRANT SELECT on a table and DENY SELECT on the schema. Result?',a:['Allowed','Denied','Allowed for views only','Depends on role order'],c:1,why:'DENY takes precedence.'}]},
+
+{id:'m21', est:60, path:'p5', title:'Govern analytics data in Microsoft Fabric', short:'Governance', icon:'tag', slug:'fabric-govern-analytics-data', level:'Intermediate',
+ point:'Label sensitive items, endorse trusted ones, document everything, and watch governance posture from the OneLake catalog.',
+ why:'"Apply sensitivity labels to items" and "Endorse items" are named exam skills, and governance makes certified data discoverable.',
+ objectives:['Apply sensitivity labels to classify and protect Fabric items.','Use endorsement, tags, and documentation to signal trust.','Monitor governance posture using the OneLake catalog Govern section.','Understand how the Secure section centralizes access management.'],
+ units:['Introduction','Classify and protect data in Microsoft Fabric','Endorse and document data assets','Monitor and manage governance','Exercise – Govern analytics data in Microsoft Fabric','Knowledge check','Summary'],
+ concepts:[
+  ['Sensitivity labels','Microsoft Purview Information Protection labels (Public, General, Confidential…) applied to items. They can flow downstream to dependent items and travel with exported files.'],
+  ['Endorsement: Promoted','Any item owner or contributor can promote an item as ready to share.'],
+  ['Endorsement: Certified','Only reviewers an admin authorizes can certify an item as meeting quality standards.'],
+  ['Endorsement: Master data','Marks an item as the authoritative source for core data, also limited to authorized people.'],
+  ['Tags and descriptions','Tags add searchable context; descriptions help people and AI understand an item.'],
+  ['OneLake catalog Govern','Insights on your estate: unlabeled items, endorsement coverage, stale items, with recommended actions.'],
+  ['OneLake catalog Secure','A central view of who can access what, including workspace roles and OneLake security roles.'],
+  ['Lineage','See upstream sources and downstream consumers, the basis of impact analysis.']],
+ tryThis:'Certify your gold semantic model (or request certification), label it Confidential, and confirm it in the Govern tab.',
+ skills:['1.1d','1.1e','1.2d'], needs:['m19'],
+ quiz:[
+  {q:'Who can mark an item Certified?',a:['Any viewer','Any contributor','Only reviewers authorized by an admin','Only the item owner'],c:2,why:'Certification is restricted to authorized reviewers.'},
+  {q:'Where do you see how many items in your domain have no sensitivity label?',a:['Monitoring hub','OneLake catalog Govern tab','Deployment pipeline','Performance analyzer'],c:1,why:'The Govern tab surfaces governance insights.'},
+  {q:'A label is applied to a lakehouse. What can happen to a semantic model built on it?',a:['Nothing, labels never move','It can inherit the label downstream','It is deleted','It becomes Certified'],c:1,why:'Labels can be inherited by downstream items.'}]}
+];
+
+
+const UNIT_SLUGS={"m01": ["1-introduction", "2-explore-analytics-fabric", "3-data-team", "4-use-fabric", "5-knowledge-check", "6-summary"], "m02": ["1-introduction", "2-understand-onelake", "3-browse-connect-onelake", "4-discover-streaming-data", "5-exercise", "6-knowledge-check", "7-summary"], "m03": ["1-introduction", "2-fabric-lakehouse", "3-work-lakehouse", "4-explore-data-lakehouse", "5-exercise-lakehouse", "6-knowledge-check", "7-summary"], "m04": ["1-introduction", "2-understand-data-warehouse", "3-understand-data-warehouse-fabric", "4-query-transform-data", "5-model-data", "6-security-monitor", "7-exercise", "8-knowledge-check", "9-summary"], "m05": ["1-introduction", "2-define-real-time-analytics", "3-describe-kusto-databases-tables", "3a-define-real-time-hub", "4-write-queries-kusto-query-language", "4b-visualize-data", "4c-activator", "5-exercise-use-kusto-query-data-onelake", "6-knowledge-check", "7-summary"], "m06": ["1-introduction", "2-describe-options", "3-evaluate-lakehouse", "4-evaluate-warehouse", "5-evaluate-eventhouse", "6-exercise", "7-knowledge-check", "8-summary"], "m07": ["1-introduction", "2-describe-schema-types", "3-design-fact-tables", "4-design-dimension-tables", "5-implement-slowly-changing-dimensions", "6-exercise", "7-knowledge-check", "8-summary"], "m08": ["1-introduction", "2-understand-dataflows", "3-transform-power-query", "4-optimize-performance", "5-exercise", "6-knowledge-check", "7-summary"], "m09": ["1-introduction", "2-describe-notebooks", "3-shape-clean-data", "4-combine-aggregate", "5-write-delta-tables", "6-exercise", "7-knowledge-check", "8-summary"], "m10": ["1-introduction", "2-transform-queries", "3-create-views", "4-build-stored-procedures", "5-implement-dimensional-tables", "6-exercise", "7-knowledge-check", "8-summary"], "m11": ["1-introduction", "2-calculated-tables", "3-calculated-columns", "4-implicit-measures", "5-explicit-measures", "6-iterator-functions", "7-lab", "8-check", "9-summary"], "m12": ["1-introduction", "2-storage-modes", "3-implement-star-schema", "4-calculation-patterns", "5-enterprise-settings", "6-exercise", "7-knowledge-check", "8-summary"], "m13": ["1-introduction", "2-performance-analyzer", "3-optimize-dax", "4-reduce-cardinality", "5-implement-aggregations", "6-troubleshoot", "7-exercise", "8-knowledge-check", "9-summary"], "m14": ["1-introduction", "2-row-level-security", "3-object-level-security", "4-test-manage-roles", "5-exercise", "6-knowledge-check", "7-summary"], "m15": ["1-introduction", "2-reusable-assets", "3-power-bi-projects", "4-manage-models-xmla", "5-deploy-stages", "6-maintain-monitor", "7-exercise", "8-knowledge-check", "9-summary"], "m16": ["1-introduction", "2-understand-ai-needs", "3-design-gold-layers", "4-prepare-semantic-model", "5-enterprise-ontology", "6-validate-readiness", "7-exercise", "8-knowledge-check", "9-summary"], "m17": ["1-introduction", "2-get-started-with-fabric-iq", "3-explore-fabric-iq-components", "4-understand-ontology-modeling-paradigm", "5-knowledge-check", "6-summary"], "m18": ["1-introduction", "2-evaluate-ontology-creation-approaches", "3-build-ontology-components-manually", "4-generate-ontology-from-semantic-model", "5-connect-ontology-to-data", "6-configure-relationships", "7-preview-ontology", "8-exercise-build-ontology-manually", "9-exercise-build-ontology-semantic-model", "10-knowledge-check", "11-summary"], "m19": ["1-introduction", "2-understand-fabric-security-model", "3-configure-workspace-and-item-permissions", "4-apply-granular-permissions", "5-exercise-secure-data-access", "6-knowledge-check", "7-summary"], "m20": ["1-introduction", "2-explore-dynamic-data-masking", "3-implement-row-level-security", "4-implement-column-level-security", "5-configure-sql-granular-permissions", "6-exercise-secure-data-warehouse", "7-knowledge-check", "8-summary"], "m21": ["1-introduction", "2-classify-protect", "3-endorse-document", "4-govern-ai", "5-exercise", "6-knowledge-check", "7-summary"]};
+/* Official course order (for the "reordered" note) */
+const COURSE_ORDER = ['m01','m02','m03','m04','m05','m06','m07','m08','m09','m10','m11','m12','m13','m14','m15','m16','m17','m18','m19','m20','m21'];
+
+const DOMAINS = [
+ {id:'d1', title:'Maintain a data analytics solution', weight:'25–30%', w:27.5, color:'#8A2E4A', groups:[
+  {title:'Implement security and governance', skills:[
+   ['1.1a','Implement workspace-level access controls'],['1.1b','Implement item-level access controls'],
+   ['1.1c','Implement row-level, column-level, object-level, and file-level access control'],['1.1d','Apply sensitivity labels to items'],['1.1e','Endorse items']]},
+  {title:'Maintain the analytics development lifecycle', skills:[
+   ['1.2a','Configure version control for a workspace'],['1.2b','Create and manage a Power BI Desktop project (.pbip)'],
+   ['1.2c','Create and configure deployment pipelines'],['1.2d','Perform impact analysis of downstream dependencies from lakehouses, warehouses, dataflows, and semantic models'],
+   ['1.2e','Deploy and manage semantic models by using the XMLA endpoint'],['1.2f','Create and update reusable assets, including .pbit, .pbids and shared semantic models']]}]},
+ {id:'d2', title:'Prepare data', weight:'45–50%', w:47.5, color:'#1F5A99', groups:[
+  {title:'Get data', skills:[
+   ['2.1a','Create a data connection'],['2.1b','Discover data by using OneLake catalog and Real-Time hub'],['2.1c','Ingest or access data as needed'],
+   ['2.1d','Choose between different data stores'],['2.1e','Implement OneLake integration for Eventhouse and semantic models']]},
+  {title:'Transform data', skills:[
+   ['2.2a','Create views, functions, and stored procedures'],['2.2b','Enrich data by adding new columns or tables'],['2.2c','Implement a star schema for a lakehouse or warehouse'],
+   ['2.2d','Denormalize data'],['2.2e','Aggregate data'],['2.2f','Merge or join data'],['2.2g','Identify and resolve duplicate data, missing data, or null values'],
+   ['2.2h','Convert column data types'],['2.2i','Filter data']]},
+  {title:'Query and analyze data', skills:[
+   ['2.3a','Select, filter, and aggregate data by using the Visual query editor'],['2.3b','Select, filter, and aggregate data by using SQL'],
+   ['2.3c','Select, filter, and aggregate data by using KQL'],['2.3d','Select, filter, and aggregate data by using DAX']]}]},
+ {id:'d3', title:'Implement and manage semantic models', weight:'25–30%', w:27.5, color:'#7A5512', groups:[
+  {title:'Design and build semantic models', skills:[
+   ['3.1a','Choose a storage mode'],['3.1b','Implement a star schema for a semantic model'],['3.1c','Implement relationships, such as bridge tables and many-to-many relationships'],
+   ['3.1d','Write calculations that use DAX variables and functions, such as iterators, table filtering, windowing, and information functions'],
+   ['3.1e','Implement calculation groups, dynamic format strings, and field parameters'],['3.1f','Identify use cases for and configure large semantic model storage format'],['3.1g','Design and build composite models']]},
+  {title:'Optimize enterprise-scale semantic models', skills:[
+   ['3.2a','Implement performance improvements in queries and report visuals'],['3.2b','Improve DAX performance'],
+   ['3.2c','Configure Direct Lake, including default fallback and refresh behavior'],['3.2d','Choose between Direct Lake on OneLake and Direct Lake on SQL analytics endpoint'],
+   ['3.2e','Implement incremental refresh for semantic models']]}]}
+];
+
+const COMPARE = {
+ stores:{learn:['m06','m03','m04','m05'],title:'Lakehouse, warehouse or eventhouse?', lead:'Choose by who writes the data and in what language. All three store data in OneLake.',
+  cols:['Lakehouse','Warehouse','Eventhouse'],
+  rows:[
+   ['Best for','Mixed files and tables, data engineering, data science','SQL-first analytics, gold-layer star schemas','Streams, logs, telemetry, time series'],
+   ['Data shape','Structured, semi-structured, unstructured','Structured, relational','Semi-structured events, high volume'],
+   ['Write with','Spark (PySpark, Spark SQL), dataflows, pipelines','T-SQL (full DML/DDL), dataflows, pipelines','Eventstream, ingestion, KQL commands'],
+   ['Read with','Spark, plus read-only T-SQL via SQL analytics endpoint','T-SQL, visual query editor','KQL (and limited SQL)'],
+   ['Transactions','Delta per-table ACID','Multi-table ACID transactions','Append-oriented ingestion'],
+   ['Typical team','Data engineers, data scientists','SQL developers, BI engineers','Ops, IoT and observability teams'],
+   ['Shares via OneLake','Delta tables natively','Delta tables natively','Turn on OneLake availability']]},
+ modes:{learn:['m12','m13'],title:'Which storage mode?', lead:'Trade freshness against speed. Direct Lake gives near-Import speed on OneLake data without import refreshes.',
+  cols:['Import','DirectQuery','Direct Lake (OneLake)','Direct Lake (SQL endpoint)'],
+  rows:[
+   ['Where data lives','Copied into the model','Stays in the source','Delta tables in OneLake','Delta tables via SQL endpoint'],
+   ['Freshness','As of last refresh','Live','Latest framed Delta version','Latest framed Delta version'],
+   ['Query speed','Fastest','Depends on source','Near Import','Near Import'],
+   ['Fallback','—','—','None','Can fall back to DirectQuery'],
+   ['Spans several items','Yes (via import)','Per source','Yes','One SQL endpoint'],
+   ['Watch out for','Refresh time and model size','Source load, limited DAX speed','Capacity guardrails, V-Order','Views or SQL RLS cause fallback']]},
+ tools:{learn:['m08','m09','m10'],title:'Dataflows, notebooks or T-SQL?', lead:'All three can build the same star schema. Pick by skills, scale and where the result lands.',
+  cols:['Dataflows Gen2','Notebooks','T-SQL'],
+  rows:[
+   ['Interface','Low-code Power Query','Code cells (PySpark, Spark SQL, Scala, R)','SQL scripts, views, procedures'],
+   ['Best for','Analysts, many sources, simple to moderate logic','Big data, complex logic, ML, file formats','Warehouse-centric SQL teams'],
+   ['Runs on','Mashup engine (with staging and Fast Copy)','Spark','Warehouse SQL engine'],
+   ['Writes to','Lakehouse, warehouse, KQL DB, Azure SQL','Lakehouse Delta tables (and warehouse via connector)','Warehouse tables'],
+   ['Performance lever','Query folding, staging','Partitioning, OPTIMIZE, V-Order','Set-based SQL, CTAS']]},
+ languages:{learn:['m10','m05','m11','m04'],title:'One question, four languages', lead:'"Total sales by category, top 5." The exam expects you to read all four.',
+  cols:['Language','Where','Query'],
+  code:true,
+  rows:[
+   ['SQL','Warehouse, SQL analytics endpoint','SELECT TOP 5 Category, SUM(Amount) AS Sales\nFROM Sales GROUP BY Category\nORDER BY Sales DESC;'],
+   ['KQL','KQL database, eventhouse','Sales\n| summarize Sales = sum(Amount) by Category\n| top 5 by Sales desc'],
+   ['DAX','Semantic model (DAX query view)','EVALUATE\nTOPN ( 5,\n  SUMMARIZECOLUMNS ( Product[Category], "Sales", [Total Sales] ),\n  [Sales], DESC )'],
+   ['PySpark','Notebook','(spark.table("sales").groupBy("Category")\n  .agg(F.sum("Amount").alias("Sales"))\n  .orderBy(F.desc("Sales")).limit(5))'],
+   ['Visual query editor','Warehouse, SQL endpoint','Drag Sales → Group by Category (Sum of Amount) → Sort descending → Keep top 5 rows']]},
+ security:{learn:['m19','m20','m14','m21'],title:'Which security control?', lead:'Layers stack from outside in. A user must pass each one.',
+  cols:['Control','Scope','Set in','Use when'],
+  rows:[
+   ['Workspace role','Every item in a workspace','Workspace access','People build or consume most items there'],
+   ['Item permission','One item (Read, ReadData, ReadAll, Build…)','Share item','Grant one model or lakehouse without the workspace'],
+   ['OneLake security role','Folders and tables (rows/columns where supported)','Lakehouse data access roles','Same rule should apply to Spark, SQL and Direct Lake'],
+   ['T-SQL GRANT/DENY','Schemas, tables, views, columns','Warehouse or SQL endpoint','Object- or column-level SQL access'],
+   ['SQL row-level security','Rows per user','Security policy + predicate function','Filter warehouse rows by identity'],
+   ['Dynamic data masking','Column values in results','ALTER COLUMN … MASKED','Obscure, not block, sensitive values'],
+   ['Semantic model RLS','Rows in the model','Model roles (DAX filter)','Report consumers see only their rows'],
+   ['Object-level security','Tables or columns in the model','Model roles (TMDL / Tabular Editor)','Hide whole objects from a role'],
+   ['Sensitivity label','Classification that travels','Item settings (Purview)','Protect and flag confidential content']]},
+ roles:{learn:['m19'],title:'Workspace roles at a glance', lead:'Give the lowest role that does the job.',
+  cols:['Capability','Admin','Member','Contributor','Viewer'],
+  rows:[
+   ['View content and read data','✓','✓','✓','✓'],
+   ['Create, edit, delete items','✓','✓','✓','—'],
+   ['Share items, add Members or lower','✓','✓','—','—'],
+   ['Manage Admins, update or delete workspace','✓','—','—','—'],
+   ['Subject to semantic model RLS','—','—','—','✓']]}
+};
+
+const FEED_SEED={
+ "updated": "2026-11-28",
+ "rules": "One post per feature (id). New news about an existing feature is added to that post's timeline and the post's date moves up; it is never posted twice. Multifaceted topics (Claude integration, Fabric apps) are split into separate features. Sources: Microsoft (news.microsoft.com, Fabric and Power BI blogs, Microsoft Learn) are authoritative for status and dates. Community blogs and public LinkedIn posts can surface news and add detail, are tagged k='community', and never set status alone.",
+ "posts": [
+  {
+   "id": "claude-fabric-iq-connector",
+   "title": "Fabric IQ connector for Claude",
+   "cat": "Claude & agents",
+   "status": "Preview",
+   "date": "2026-11-17",
+   "summary": "A new Fabric IQ connector brings Power BI semantic model insights straight into Claude, so people can ask business questions without opening a report.",
+   "why": "Answers use the measures your analysts already maintain, so the numbers should match your reports. Well-named, well-described models (Prepare semantic models for AI) matter more than ever.",
+   "timeline": [
+    {
+     "date": "2026-11-17",
+     "status": "Preview",
+     "text": "Announced at Ignite 2026 alongside a matching ChatGPT connector. No GA date given."
+    }
+   ],
+   "links": [
+    {
+     "t": "Ignite 2026 Book of News",
+     "u": "https://news.microsoft.com/events/ignite/2026/book-of-news/"
+    },
+    {
+     "t": "Collectiv: Ignite 2026 for data teams",
+     "u": "https://gocollectiv.com/blog/microsoft-ignite-2026-announcements/",
+     "k": "community"
+    }
+   ],
+   "steps": [
+    "m16",
+    "m11"
+   ]
+  },
+  {
+   "id": "claude-fabric-iq-mcp",
+   "title": "Chat with semantic models from Claude today: Fabric IQ MCP server",
+   "cat": "Claude & agents",
+   "status": "GA",
+   "date": "2026-09-29",
+   "summary": "Microsoft's hosted Fabric IQ MCP server lets Claude find reports and models, read schemas, search values and run DAX, read-only. You add it to Claude as a custom connector.",
+   "why": "This is the route that works now, before the one-click connector ships. Microsoft recommends Fabric IQ MCP for asking questions and the Authoring server only for changing models. Setup needs an admin to register a Microsoft Entra app, because Claude can't register itself.",
+   "timeline": [
+    {
+     "date": "2026-09-29",
+     "status": "GA",
+     "text": "Fabric IQ MCP endpoint generally available, announced at FabCon Europe in Barcelona."
+    }
+   ],
+   "links": [
+    {
+     "t": "Fabric IQ MCP (Microsoft Learn)",
+     "u": "https://learn.microsoft.com/en-us/fabric/iq/connectors/fabric-iq-mcp"
+    },
+    {
+     "t": "Power BI MCP servers overview",
+     "u": "https://learn.microsoft.com/en-us/power-bi/developer/mcp/mcp-servers-overview"
+    },
+    {
+     "t": "Use with external clients",
+     "u": "https://learn.microsoft.com/en-us/power-bi/developer/mcp/remote-mcp-server-external-clients"
+    }
+   ],
+   "steps": [
+    "m16",
+    "m14"
+   ]
+  },
+  {
+   "id": "claude-powerbi-authoring",
+   "title": "Build and edit semantic models with Claude: Power BI Authoring MCP and Skills for Fabric",
+   "cat": "Claude & agents",
+   "status": "GA",
+   "date": "2026-09-29",
+   "summary": "Agents such as Claude Code can now create and change tables, measures, relationships and roles in semantic models, using Microsoft's Power BI Authoring MCP server and the powerbi-authoring plugin from the Skills for Fabric marketplace.",
+   "why": "Pairs naturally with PBIP and Git (Manage the semantic model lifecycle): let the agent edit TMDL, then review the diff. Microsoft's own advice is to back up a model before giving an agent write access.",
+   "timeline": [
+    {
+     "date": "2026-06-02",
+     "status": "Preview",
+     "text": "Agent Skills for Power BI previewed at Build 2026."
+    },
+    {
+     "date": "2026-09-29",
+     "status": "GA",
+     "text": "Local Authoring MCP server (Power BI Desktop, PBIP and TMDL files; Windows only) generally available; hosted server for Fabric workspaces in preview."
+    }
+   ],
+   "links": [
+    {
+     "t": "Power BI agentic overview",
+     "u": "https://learn.microsoft.com/en-us/power-bi/developer/agentic/power-bi-agentic-overview"
+    },
+    {
+     "t": "Power BI Authoring MCP",
+     "u": "https://learn.microsoft.com/en-us/power-bi/developer/mcp/power-bi-authoring-mcp"
+    },
+    {
+     "t": "Skills for Fabric on GitHub",
+     "u": "https://github.com/microsoft/skills-for-fabric"
+    },
+    {
+     "t": "powerbi-modeling-mcp on GitHub",
+     "u": "https://github.com/microsoft/powerbi-modeling-mcp"
+    }
+   ],
+   "steps": [
+    "m15",
+    "m11",
+    "m12"
+   ]
+  },
+  {
+   "id": "fabric-apps",
+   "title": "Fabric apps and Rayfin are generally available",
+   "cat": "Apps",
+   "status": "GA",
+   "date": "2026-11-17",
+   "summary": "Fabric apps let developers and AI agents build and deploy business web apps with Fabric as the governed backend. Rayfin is the open-source SDK and CLI behind them.",
+   "why": "Apps can sit on the same semantic models, warehouses and lakehouses you learn to build, so your gold layer becomes an app backend, not just a report source.",
+   "timeline": [
+    {
+     "date": "2026-06-02",
+     "status": "Preview",
+     "text": "Rayfin and Fabric Apps launched in preview at Build 2026."
+    },
+    {
+     "date": "2026-09-29",
+     "status": "Preview",
+     "text": "FabCon Europe added data, functions, storage and hosting with Entra identity."
+    },
+    {
+     "date": "2026-11-17",
+     "status": "GA",
+     "text": "Generally available at Ignite: choose SQL database or Fabric HorizonDB as backend, govern apps in the OneLake Governance hub. Microsoft reports over 100,000 apps built with Rayfin."
+    }
+   ],
+   "links": [
+    {
+     "t": "What's new in Fabric Apps (FabCon)",
+     "u": "https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/from-prompt-to-production-whats-new-in-fabric-apps/5369134"
+    },
+    {
+     "t": "Ignite 2026 Book of News",
+     "u": "https://news.microsoft.com/events/ignite/2026/book-of-news/"
+    },
+    {
+     "t": "Azure blog: FabCon and SQLCon 2026",
+     "u": "https://azure.microsoft.com/en-us/blog/fabcon-and-sqlcon-2026-in-barcelona-building-the-data-foundation-for-microsoft-copilot-and-agents/"
+    }
+   ],
+   "steps": [
+    "m01",
+    "m21"
+   ]
+  },
+  {
+   "id": "powerbi-data-apps",
+   "title": "Power BI data apps (the “Modern Report Builder”)",
+   "cat": "Power BI",
+   "status": "Preview",
+   "date": "2026-11-17",
+   "summary": "Describe an app in natural language in Power BI Desktop and get an interactive app on a semantic model that can take input, update records and write back to the source.",
+   "why": "Reports start to become applications. Not to be confused with Power BI Report Builder for paginated reports.",
+   "timeline": [
+    {
+     "date": "2026-09-29",
+     "status": "Sneak peek",
+     "text": "Shown at FabCon Europe as Modern Report Builder, built on Fabric Apps with inputs and writeback."
+    },
+    {
+     "date": "2026-11-17",
+     "status": "Preview",
+     "text": "Ignite announced Power BI custom data apps in preview for Pro customers in Power BI Desktop. This appears to be the same capability under its product name."
+    }
+   ],
+   "links": [
+    {
+     "t": "Power BI's next chapter (FabCon)",
+     "u": "https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/power-bi%E2%80%99s-next-chapter-the-evolution-of-business-intelligence/5369131"
+    },
+    {
+     "t": "Ignite 2026 Book of News",
+     "u": "https://news.microsoft.com/events/ignite/2026/book-of-news/"
+    }
+   ],
+   "steps": [
+    "m12",
+    "m15"
+   ]
+  },
+  {
+   "id": "fabric-horizondb",
+   "title": "Fabric HorizonDB: serverless PostgreSQL in Fabric",
+   "cat": "Databases",
+   "status": "Preview",
+   "date": "2026-11-17",
+   "summary": "A PostgreSQL database that provisions in seconds, scales with demand and pauses when idle. It can back Fabric apps and mirror its tables into Fabric for analytics.",
+   "why": "One query can mix live HorizonDB rows with OneLake data, and enriched warehouse data can flow back for apps (reverse ETL).",
+   "timeline": [
+    {
+     "date": "2026-11-17",
+     "status": "Preview",
+     "text": "Announced at Ignite. Azure HorizonDB is GA, and its mirroring into Fabric is in preview."
+    }
+   ],
+   "links": [
+    {
+     "t": "Ignite 2026 Book of News",
+     "u": "https://news.microsoft.com/events/ignite/2026/book-of-news/"
+    }
+   ],
+   "steps": [
+    "m06",
+    "m02"
+   ]
+  },
+  {
+   "id": "database-hub",
+   "title": "Database Hub and database agents",
+   "cat": "Databases",
+   "status": "GA",
+   "date": "2026-11-17",
+   "summary": "One place to discover, monitor and manage databases across Azure, Fabric, on-premises and other clouds, with agents that explain issues and recommend or apply approved fixes.",
+   "why": "Operational databases are becoming part of the Fabric estate you secure and govern.",
+   "timeline": [
+    {
+     "date": "2026-09-29",
+     "status": "Preview",
+     "text": "Database Hub and SQL/PostgreSQL database agents previewed at FabCon Europe."
+    },
+    {
+     "date": "2026-11-17",
+     "status": "GA",
+     "text": "Database Hub generally available at Ignite; database agents remain in preview."
+    }
+   ],
+   "links": [
+    {
+     "t": "SQLCon announcements (Fabric blog)",
+     "u": "https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/connecting-apps-databases-and-ai-on-one-foundation-new-innovations-at-sqlcon-and/5369538"
+    },
+    {
+     "t": "Ignite 2026 Book of News",
+     "u": "https://news.microsoft.com/events/ignite/2026/book-of-news/"
+    }
+   ],
+   "steps": [
+    "m19"
+   ]
+  },
+  {
+   "id": "fabric-iq-ga",
+   "title": "Fabric IQ workload generally available",
+   "cat": "Fabric IQ",
+   "status": "GA",
+   "date": "2026-11-17",
+   "summary": "Fabric IQ, the shared business-context layer for people and AI agents, is GA. Graph and operations agents are GA, Planning is GA, and the ontology item is still in preview.",
+   "why": "Part 4 of the DP-600 track teaches this workload. Know which parts are production-ready before you design on them.",
+   "timeline": [
+    {
+     "date": "2025-11-18",
+     "status": "Preview",
+     "text": "Introduced at Ignite 2025 with the ontology item in public preview."
+    },
+    {
+     "date": "2026-06-02",
+     "status": "GA",
+     "text": "Declared GA at Build 2026, with Graph and operations agents GA and ontology still in preview."
+    },
+    {
+     "date": "2026-11-17",
+     "status": "GA",
+     "text": "Microsoft IQ (Work IQ, Fabric IQ, Foundry IQ, Web IQ) became generally available as an umbrella, with no standalone subscription."
+    }
+   ],
+   "links": [
+    {
+     "t": "Fabric IQ ontology overview",
+     "u": "https://learn.microsoft.com/en-us/fabric/iq/ontology/overview"
+    },
+    {
+     "t": "Graph in Microsoft Fabric",
+     "u": "https://learn.microsoft.com/en-us/fabric/graph/overview"
+    },
+    {
+     "t": "Ignite 2026 Book of News",
+     "u": "https://news.microsoft.com/events/ignite/2026/book-of-news/"
+    }
+   ],
+   "steps": [
+    "m17",
+    "m18"
+   ]
+  },
+  {
+   "id": "fabric-iq-ontology",
+   "title": "Fabric IQ ontology: still preview, getting richer",
+   "cat": "Fabric IQ",
+   "status": "Preview",
+   "date": "2026-11-17",
+   "summary": "Ontologies can now reuse Power BI measures and be drafted with AI in a proposal-first flow, and ontology context reaches GitHub Copilot in preview.",
+   "why": "Generating an ontology from a semantic model (Create an ontology) gets more valuable as measures carry over.",
+   "timeline": [
+    {
+     "date": "2026-03-16",
+     "status": "Preview",
+     "text": "FabCon Atlanta previewed more expressive ontologies, including rules."
+    },
+    {
+     "date": "2026-09-29",
+     "status": "Preview",
+     "text": "FabCon Europe: unified semantic modeling that reuses Power BI measures, with AI-assisted creation."
+    },
+    {
+     "date": "2026-11-17",
+     "status": "Preview",
+     "text": "Ignite brought ontology context to GitHub Copilot (preview). No GA announced for ontologies."
+    }
+   ],
+   "links": [
+    {
+     "t": "Ontology overview (Microsoft Learn)",
+     "u": "https://learn.microsoft.com/en-us/fabric/iq/ontology/overview"
+    },
+    {
+     "t": "What's next for Fabric IQ Ontology",
+     "u": "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/What-s-next-for-Fabric-IQ-Ontology-The-operational-context-that/ba-p/5172145"
+    }
+   ],
+   "steps": [
+    "m18",
+    "m17"
+   ]
+  },
+  {
+   "id": "fabric-iq-copilot",
+   "title": "Fabric IQ in Microsoft Copilot, Cowork and Excel",
+   "cat": "Fabric IQ",
+   "status": "GA",
+   "date": "2026-11-17",
+   "summary": "Copilot Chat and Cowork answer business questions from Power BI reports and semantic models, and Excel can build live, Fabric-connected PivotTables in preview.",
+   "why": "Queries run as the signed-in user, so item permissions and row-level security (Enforce semantic model security) still apply to AI answers.",
+   "timeline": [
+    {
+     "date": "2026-09-29",
+     "status": "GA",
+     "text": "Fabric IQ in Copilot Chat and the Cowork plugin generally available, on by default for Power BI customers."
+    },
+    {
+     "date": "2026-11-17",
+     "status": "GA",
+     "text": "Ignite: Copilot integration and semantic models in Copilot GA; Fabric IQ in Excel (Edit with Copilot) in preview."
+    }
+   ],
+   "links": [
+    {
+     "t": "Fabric IQ plugin in Cowork",
+     "u": "https://learn.microsoft.com/en-us/fabric/iq/connectors/cowork-overview"
+    },
+    {
+     "t": "Ignite 2026 Book of News",
+     "u": "https://news.microsoft.com/events/ignite/2026/book-of-news/"
+    }
+   ],
+   "steps": [
+    "m16",
+    "m14"
+   ]
+  },
+  {
+   "id": "fabric-data-agents",
+   "title": "Fabric data agents: Copilot Studio, visuals and bigger answers",
+   "cat": "Claude & agents",
+   "status": "GA",
+   "date": "2026-11-17",
+   "summary": "Data agents built in Fabric now publish to Copilot Studio and return interactive visuals, with ontology grounding and larger tabular answers in preview.",
+   "why": "A data agent is only as good as the model and ontology under it, the core of Part 4.",
+   "timeline": [
+    {
+     "date": "2026-09-29",
+     "status": "GA",
+     "text": "Data agents in Copilot Studio and interactive visualizations GA; ontology integration and deep thinking in preview."
+    },
+    {
+     "date": "2026-11-17",
+     "status": "Preview",
+     "text": "Answers up to 1,000 rows on the standard runtime in preview; data agents in Copilot listed as coming soon."
+    }
+   ],
+   "links": [
+    {
+     "t": "Fabric Analytics at FabCon Europe",
+     "u": "https://aka.ms/Analytics-EU26"
+    }
+   ],
+   "steps": [
+    "m16",
+    "m17"
+   ]
+  },
+  {
+   "id": "planning",
+   "title": "Planning in Fabric",
+   "cat": "Fabric IQ",
+   "status": "GA",
+   "date": "2026-09-29",
+   "summary": "Budgets, forecasts and scenarios live in Fabric's shared business context, with writeback to semantic models.",
+   "why": "Writeback turns models from read-only into planning surfaces. Design them with that in mind.",
+   "timeline": [
+    {
+     "date": "2026-07-15",
+     "status": "GA",
+     "text": "Core Planning product became generally available."
+    },
+    {
+     "date": "2026-09-29",
+     "status": "Preview",
+     "text": "FabCon Europe previewed a native planning engine, signed-in-identity connections and Planning sheets in org apps."
+    }
+   ],
+   "links": [
+    {
+     "t": "Planning in Microsoft Fabric",
+     "u": "https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/planning-in-microsoft-fabric-from-insight-to-action/5369552"
+    }
+   ],
+   "steps": [
+    "m17",
+    "m12"
+   ]
+  },
+  {
+   "id": "powerbi-modern-visuals",
+   "title": "Modern visual defaults for Power BI reports",
+   "cat": "Power BI",
+   "status": "Preview",
+   "date": "2026-04-21",
+   "summary": "New reports start with a Fluent 2 base theme: subtitles, uniform padding, style presets and a 1920×1080 grey canvas by default.",
+   "why": "Less formatting work per report. Older custom themes can switch back with the base theme switcher until updated.",
+   "timeline": [
+    {
+     "date": "2026-03-16",
+     "status": "Preview",
+     "text": "Modern visual defaults previewed in Power BI Desktop (turn on under Options › Preview features)."
+    },
+    {
+     "date": "2026-04-21",
+     "status": "Preview",
+     "text": "April update added a base theme switcher and fixed-size layouts for card, button slicer and list slicer visuals."
+    }
+   ],
+   "links": [
+    {
+     "t": "Deep dive: modern visual defaults",
+     "u": "https://powerbi.microsoft.com/blog/deep-dive-into-modern-visual-defaults-and-customizing-theme-improvements-preview"
+    },
+    {
+     "t": "Power BI April 2026 feature summary",
+     "u": "https://powerbi.microsoft.com/blog/power-bi-april-2026-feature-summary/"
+    }
+   ],
+   "steps": [
+    "m13"
+   ]
+  },
+  {
+   "id": "powerbi-pbir",
+   "title": "PBIR is the default report format; developer mode GA",
+   "cat": "Power BI",
+   "status": "GA",
+   "date": "2026-09-29",
+   "summary": "Reports are saved in the source-control-friendly PBIR format by default, and Power BI developer mode and project formats are generally available.",
+   "why": "The lifecycle step relies on this: PBIP plus PBIR and TMDL give clean Git diffs for both reports and models.",
+   "timeline": [
+    {
+     "date": "2026-01-15",
+     "status": "GA",
+     "text": "New reports in Desktop and the service use PBIR by default; existing reports convert when edited and saved."
+    },
+    {
+     "date": "2026-09-29",
+     "status": "GA",
+     "text": "Developer mode, the authoring plugin and project formats announced GA at FabCon Europe."
+    }
+   ],
+   "links": [
+    {
+     "t": "Power BI project reports (PBIR)",
+     "u": "https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-report"
+    }
+   ],
+   "steps": [
+    "m15"
+   ]
+  },
+  {
+   "id": "powerbi-writeback",
+   "title": "Write back from reports: translytical task flows and input slicer",
+   "cat": "Power BI",
+   "status": "GA",
+   "date": "2026-02-20",
+   "summary": "Report users can update records, add annotations and trigger actions in other systems without leaving the report; the input slicer collects typed input.",
+   "why": "Reports become two-way. Plan security and auditing for any write path.",
+   "timeline": [
+    {
+     "date": "2026-02-20",
+     "status": "GA",
+     "text": "Input slicer generally available in the February update. Translytical task flows also reached GA during 2026."
+    }
+   ],
+   "links": [
+    {
+     "t": "Power BI February 2026 feature summary",
+     "u": "https://powerbi.microsoft.com/blog/power-bi-february-2026-feature-summary"
+    }
+   ],
+   "steps": [
+    "m14"
+   ]
+  },
+  {
+   "id": "runtime-2",
+   "title": "Fabric Runtime 2.0: Spark 4.1 and Delta Lake 4.2",
+   "cat": "Data engineering",
+   "status": "GA",
+   "date": "2026-09-29",
+   "summary": "The new Spark runtime brings Spark 4.1, Delta Lake 4.2, Python 3.13 and an enhanced native engine. Workspaces must opt in.",
+   "why": "Test notebooks (Transform data using notebooks) on the new runtime before switching a production workspace.",
+   "timeline": [
+    {
+     "date": "2026-09-29",
+     "status": "GA",
+     "text": "Generally available at FabCon Europe, alongside GA of materialized lake views."
+    }
+   ],
+   "links": [
+    {
+     "t": "Runtime 2.0 (Microsoft Learn)",
+     "u": "https://learn.microsoft.com/en-us/fabric/data-engineering/runtime-2-0"
+    }
+   ],
+   "steps": [
+    "m09",
+    "m03"
+   ]
+  },
+  {
+   "id": "warehouse-speed",
+   "title": "Faster warehouses: result-set caching and GPU acceleration",
+   "cat": "Data warehouse",
+   "status": "GA",
+   "date": "2026-09-29",
+   "summary": "Repeated eligible SELECT queries reuse cached results automatically, and a one-click GPU-accelerated warehouse is in preview for high-concurrency workloads.",
+   "why": "Caching is on by default and invalidates when data changes, so dashboards on a warehouse get faster with no code change.",
+   "timeline": [
+    {
+     "date": "2026-06-02",
+     "status": "Preview",
+     "text": "GPU-accelerated Fabric Data Warehouse in early access at Build."
+    },
+    {
+     "date": "2026-09-29",
+     "status": "GA",
+     "text": "Result-set caching GA; GPU acceleration moved to public preview; SQL query editor productivity improvements GA."
+    }
+   ],
+   "links": [
+    {
+     "t": "Result-set caching",
+     "u": "https://learn.microsoft.com/en-us/fabric/data-warehouse/result-set-caching"
+    },
+    {
+     "t": "SQL query editor",
+     "u": "https://learn.microsoft.com/en-us/fabric/data-warehouse/sql-query-editor"
+    }
+   ],
+   "steps": [
+    "m04",
+    "m10"
+   ]
+  },
+  {
+   "id": "data-factory-fabcon",
+   "title": "Data Factory: dbt jobs, BigQuery mirroring and a modern Power Query editor",
+   "cat": "Data integration",
+   "status": "GA",
+   "date": "2026-09-29",
+   "summary": "Run dbt inside Fabric, mirror Google BigQuery into OneLake, and try a new Power Query editor and a one-way Dataflow Gen1-to-Gen2 upgrade wizard in preview.",
+   "why": "More ingestion choices to weigh when choosing between shortcuts, mirroring and copies (Discover and connect to data in OneLake).",
+   "timeline": [
+    {
+     "date": "2026-09-29",
+     "status": "GA",
+     "text": "dbt jobs, BigQuery mirroring, change data feeds and Copy job enhancements GA; modern Power Query editor and upgrade wizard in preview."
+    }
+   ],
+   "links": [
+    {
+     "t": "What's new in Data Factory (FabCon)",
+     "u": "https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/fabconsqlcon-barcelona-2026-what%E2%80%99s-new-in-fabric-data-factory/5369551"
+    },
+    {
+     "t": "Mirroring Google BigQuery",
+     "u": "https://learn.microsoft.com/en-us/fabric/mirroring/google-bigquery"
+    },
+    {
+     "t": "Dataflow Gen2 upgrade wizard",
+     "u": "https://learn.microsoft.com/en-us/fabric/data-factory/migrate-to-dataflow-gen2-using-upgrade-wizard"
+    }
+   ],
+   "steps": [
+    "m08",
+    "m02"
+   ]
+  },
+  {
+   "id": "rti-fabcon",
+   "title": "Real-Time Intelligence: business events and an Eventhouse MCP server",
+   "cat": "Real-Time",
+   "status": "GA",
+   "date": "2026-09-29",
+   "summary": "Business events in Real-Time hub, faster eventhouse shortcuts and self-tuning are GA; a hosted Eventhouse MCP server and Copilot in RTI are in preview.",
+   "why": "Agents can now query eventhouse data in natural language, which makes clean KQL tables (Real-Time Intelligence) matter more.",
+   "timeline": [
+    {
+     "date": "2026-09-29",
+     "status": "GA",
+     "text": "Announced at FabCon Europe with mixed GA and preview components."
+    }
+   ],
+   "links": [
+    {
+     "t": "Eventhouse remote MCP",
+     "u": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/mcp-remote-eventhouse"
+    },
+    {
+     "t": "RTI and IQ at FabCon",
+     "u": "https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/trusted-ai-starts-with-microsoft-fabric-real-time-intelligence-and-iq/5369528"
+    }
+   ],
+   "steps": [
+    "m05"
+   ]
+  },
+  {
+   "id": "capacity-controls",
+   "title": "Capacity overage, bigger SKUs and surge protection",
+   "cat": "Platform",
+   "status": "GA",
+   "date": "2026-09-29",
+   "summary": "Capacity overage bills eligible excess usage at three times the pay-as-you-go rate (it is not a spending cap), F4096 and F8192 SKUs are GA, and workspace-level surge protection is in preview.",
+   "why": "Know how a busy capacity behaves before a refresh storm hits your Direct Lake models.",
+   "timeline": [
+    {
+     "date": "2026-09-29",
+     "status": "GA",
+     "text": "Overage, larger SKUs and Capacity Metrics app improvements GA; F0 on-demand billing announced in preview."
+    }
+   ],
+   "links": [
+    {
+     "t": "Capacity overage",
+     "u": "https://learn.microsoft.com/en-us/fabric/enterprise/capacity-overage-overview"
+    },
+    {
+     "t": "Surge protection",
+     "u": "https://learn.microsoft.com/en-us/fabric/enterprise/surge-protection"
+    },
+    {
+     "t": "Capacity Metrics app",
+     "u": "https://learn.microsoft.com/en-us/fabric/enterprise/metrics-app"
+    }
+   ],
+   "steps": [
+    "m01"
+   ]
+  },
+  {
+   "id": "governance-fabcon",
+   "title": "Governance: Fabric policies, expanded OneLake catalog and deployment plans",
+   "cat": "Governance",
+   "status": "Preview",
+   "date": "2026-09-29",
+   "summary": "Attribute-based policies, a wider Govern experience in the OneLake catalog, YAML-backed deployment plans and more Git integration options.",
+   "why": "Extends the lifecycle and governance steps: governance and release management are getting more automated.",
+   "timeline": [
+    {
+     "date": "2026-09-29",
+     "status": "Preview",
+     "text": "Policies and deployment plans in preview; expanded Govern discovery and Git integration enhancements GA."
+    }
+   ],
+   "links": [
+    {
+     "t": "Policies in Fabric",
+     "u": "https://learn.microsoft.com/en-us/fabric/governance/fabric-policies-overview"
+    },
+    {
+     "t": "OneLake catalog overview",
+     "u": "https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-overview"
+    },
+    {
+     "t": "Build, deploy and govern at scale",
+     "u": "https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/build-deploy-and-govern-microsoft-fabric-at-scale/5369145"
+    }
+   ],
+   "steps": [
+    "m21",
+    "m15"
+   ]
+  }
+ ]
+};
+</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const h=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ICONS={
+ fabric:'<path d="M4 7l8-4 8 4-8 4-8-4zM4 12l8 4 8-4M4 17l8 4 8-4"/>',
+ lake:'<path d="M3 15c2 0 2 2 4.5 2S10 15 12 15s2.5 2 4.5 2 2.5-2 4.5-2M3 20c2 0 2 2 4.5 2S10 20 12 20s2.5 2 4.5 2 2.5-2 4.5-2M12 3v8M8.5 7.5L12 11l3.5-3.5"/>',
+ house:'<path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/>',
+ warehouse:'<path d="M3 9l9-5 9 5v11H3zM7 20v-7h10v7M7 16.5h10"/>',
+ bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+ compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+ cube:'<path d="M12 2l9 5v10l-9 5-9-5V7zM12 12l9-5M12 12v10M12 12L3 7"/>',
+ flow:'<path d="M4 6h6a4 4 0 014 4v4a4 4 0 004 4h2M17 15l3 3-3 3M4 18h4M16 6h4"/>',
+ notebook:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/>',
+ sql:'<ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v13c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-13M4.5 12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/>',
+ sigma:'<path d="M18 4H6l6 8-6 8h12"/>',
+ layers:'<path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/>',
+ gauge:'<path d="M4 18a8 8 0 1116 0M12 18l4-6"/><circle cx="12" cy="18" r="1"/>',
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>',
+ branch:'<circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="7" r="2"/><path d="M6 7v10M18 9c0 5-6 4-11 8.5"/>',
+ bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0012 3z"/>',
+ spark:'<path d="M11 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 3v4M17 5h4"/>',
+ graph:'<circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><circle cx="12" cy="10" r="2"/><path d="M6.7 7l3.6 2M17.3 7l-3.6 2M12 12v4"/>',
+ shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+ mask:'<path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/>',
+ tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
+ book:'<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19V5M8 7h7"/>',
+ check:'<path d="M5 12l5 5 9-10"/>',
+ columns:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/>',
+ news:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/>',
+ app:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/>',
+ db:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/>',
+ ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/>',
+ chev:'<path d="M9 5l7 7-7 7"/>'};
+const ic=(n,st)=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"${st?` style="${st}"`:''}>${ICONS[n]||ICONS.book}</svg>`;
+const extI=' <svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px;vertical-align:-2px">'+ICONS.ext+'</svg>';
+const xa=(u,t,cls='')=>`<a class="${cls}" href="${h(u)}" target="_blank" rel="noopener">${t}${extI}</a>`;
+
+const PMAP=Object.fromEntries(PATHS.map(p=>[p.id,p]));
+const IMAP=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
+const colorOf=it=>it.kind==='bridge'?BRIDGE_COLOR:PMAP[it.path].color;
+const learnUrl=it=>it.slug?LEARN+'modules/'+it.slug+'/':null;
+const unitUrl=(it,i)=>it.slug&&UNIT_SLUGS[it.id]?LEARN+'modules/'+it.slug+'/'+UNIT_SLUGS[it.id][i]:null;
+const docsSearch=t=>'https://learn.microsoft.com/en-us/search/?terms='+encodeURIComponent(t);
+const trainSearch=t=>LEARN+'browse/?terms='+encodeURIComponent(t);
+const num=it=>ITEMS.indexOf(it)+1;
+const ttl=it=>{const s=it.title.replace(/^Bridge: /,'');return s[0].toUpperCase()+s.slice(1)};
+const mins=it=>it.mins||it.est||0;
+const fmt=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+(m%60)+' min':'');
+const sumM=l=>l.reduce((a,i)=>a+mins(i),0);
+const tLabel=it=>'about '+fmt(mins(it))+(it.mins||it.kind==='bridge'?'':' (est.)');
+const SKILL_TXT={};DOMAINS.forEach(d=>d.groups.forEach(g=>g.skills.forEach(([id,t])=>SKILL_TXT[id]={t,d})));
+const SKILL_ITEMS={};ITEMS.forEach(it=>(it.skills||[]).forEach(s=>(SKILL_ITEMS[s]=SKILL_ITEMS[s]||[]).push(it.id)));
+const GUIDES=Object.entries(COMPARE);
+const BRIDGE_TERMS={b1:['dimensional modeling','Transact-SQL'],b2:['Power Query'],b3:['PySpark','Apache Spark'],b4:['DAX','semantic model'],b5:['Git','deployment pipelines']};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const mon=d=>{const[y,m]=d.split('-');return MON[+m-1]+' '+y};
+
+/* feed: inline snapshot, replaced by feed.json when it loads */
+let FEED=FEED_SEED;
+const sortPosts=()=>FEED.posts.slice().sort((a,b)=>b.date.localeCompare(a.date));
+const postsFor=id=>FEED.posts.filter(p=>(p.steps||[]).includes(id));
+try{fetch('feed.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.posts)&&j.updated>=FEED.updated){FEED=j;const y=scrollY;render();scrollTo(0,y)}}).catch(()=>{})}catch(e){}
+
+const KEY='fabric-dp600-companion';
+let S={done:{},ans:{}};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+let toastT;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1800)};
+const numBadge=it=>{const c=colorOf(it);return S.done[it.id]?`<span class="num" style="background:${c}">${ic('check')}</span>`:`<span class="num todo" style="border-color:${c};color:${c}">${num(it)}</span>`};
+const stepChip=x=>`<a class="chip sm ${S.done[x]?'ok':''}" href="#${x}"><span class="dot" style="background:${colorOf(IMAP[x])}"></span>${num(IMAP[x])}. ${h(IMAP[x].short)}</a>`;
+const ORDER_OK=(()=>{const pos=Object.fromEntries(ITEMS.map((it,i)=>[it.id,i]));return ITEMS.every(it=>(it.needs||[]).every(n=>pos[n]<pos[it.id]))})();
+const badge=s=>`<span class="badge b-${s.split(' ')[0]}">${h(s)}</span>`;
+
+/* ---------- HOME ---------- */
+const WORKLOADS=[
+ ['OneLake','lake','#0F6B5F','One tenant-wide lake in open Delta format; shortcuts and mirroring bring data in without copies.',['m02'],['Platform','Data integration']],
+ ['Data Factory','flow','#1F5A99','Pipelines, Dataflows Gen2, Copy jobs and dbt to ingest and shape data.',['m08'],['Data integration']],
+ ['Data Engineering','notebook','#1F5A99','Lakehouses and Spark notebooks for big, code-first transformation.',['m03','m09'],['Data engineering']],
+ ['Data Warehouse','warehouse','#0F6B5F','Full T-SQL warehouse over OneLake for SQL-first teams.',['m04','m10'],['Data warehouse']],
+ ['Real-Time Intelligence','bolt','#0F6B5F','Eventstreams, eventhouses, KQL and Activator for data in motion.',['m05'],['Real-Time']],
+ ['Power BI','sigma','#7A5512','Semantic models and reports, now with data apps and AI authoring.',['m11','m12','m13'],['Power BI']],
+ ['Fabric IQ','bulb','#6A3A8C','Ontologies, graph, planning and data agents: business context for people and AI.',['m17','m18'],['Fabric IQ']],
+ ['AI, agents & Claude','spark','#6A3A8C','Copilot, data agents and MCP connectors for Claude and other assistants.',['m16'],['Claude & agents']],
+ ['Apps & databases','app','#4A5866','Fabric apps, SQL database and HorizonDB for operational workloads.',[],['Apps','Databases']],
+ ['Security & governance','shield','#8A2E4A','Layered access, labels, endorsement and policies across the estate.',['m19','m20','m21'],['Governance']]];
+function vHome(){
+ const d=ITEMS.filter(i=>S.done[i.id]).length,nx=ITEMS.find(i=>!S.done[i.id]);
+ const recent=sortPosts().slice(0,4);
+ return `<div class="fade stack"><section class="hero"><div class="eyebrow">Learn</div><h1>Learn Microsoft Fabric</h1>
+ <p class="lead">An overview of every part of Fabric, guided tracks when you want structure, and links into Microsoft Learn throughout.</p>
+ <div class="btns" style="margin-top:16px">${nx?`<a class="btn acc" href="#${nx.id}">${d?'Continue DP-600':'Start the DP-600 track'}: ${h(nx.short)} →</a>`:''}<a class="btn ghost" href="#dp600">DP-600 track overview</a></div></section>
+ <section class="stack"><div><h2>Fabric at a glance</h2><p class="muted" style="margin-top:6px">Each area links to where it's taught and to its news.</p></div>
+ <div class="map">${WORKLOADS.map(([n,i,c,txt,steps,cats])=>{const k=FEED.posts.filter(p=>cats.includes(p.cat)).length;return `<div class="wl" style="background:${c}"><span class="icirc sm" style="background:rgba(255,255,255,.18)">${ic(i)}</span><b>${h(n)}</b><p>${h(txt)}</p><div class="links">${steps.length?`<a href="#${steps[0]}">Learn: ${h(IMAP[steps[0]].short)}</a>`:''}${k?`<a href="#latest-${encodeURIComponent(cats.join(','))}">${k} news</a>`:''}</div></div>`}).join('')}</div></section>
+ <section class="stack" style="max-width:860px"><h2>Learning tracks</h2>
+  <a class="card" href="#dp600" style="display:block;text-decoration:none;color:inherit"><div class="eyebrow">Track · certification</div><h3>DP-600: Fabric Analytics Engineer</h3><p style="margin:8px 0">The full Microsoft Learn course in prerequisite order: ${ITEMS.length} steps, about ${Math.round(sumM(ITEMS)/60)} hours.</p><div class="meta" style="margin-bottom:6px">${d} of ${ITEMS.length} done</div><div class="bar"><i style="width:${pct(d,ITEMS.length)}%"></i></div></a>
+  <div class="card"><div class="eyebrow">More on Microsoft Learn</div><ul class="obj" style="margin-top:6px"><li>${xa(LEARN+'browse/?products=fabric','All Microsoft Fabric training')}</li><li>${xa('https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-700','DP-700 Fabric Data Engineer study guide')}</li><li>${xa('https://learn.microsoft.com/en-us/fabric/','Microsoft Fabric documentation')}</li></ul></div></section></div>`;
+}
+
+/* ---------- DP-600 TRACK ---------- */
+function vTrack(){
+ const d=ITEMS.filter(i=>S.done[i.id]).length,nx=ITEMS.find(i=>!S.done[i.id]);
+ return `<div class="fade"><section class="intro"><div>
+  <div class="eyebrow">Track · DP-600 · Implement analytics solutions using Microsoft Fabric</div>
+  <h1>One course, ${ITEMS.length} steps, in the order you need them</h1>
+  <p class="muted" style="margin-top:10px;max-width:62ch">Every step builds only on steps above it. Five short bridge primers fill gaps the course assumes, and Fabric IQ fundamentals sits one step earlier than on Learn.${ORDER_OK?'':' <b style="color:var(--bad)">Order check failed.</b>'} ${xa(COURSE_URL,'Course on Microsoft Learn')}</p>
+  <p style="margin:12px 0 0;font-weight:600">About ${Math.round(sumM(ITEMS)/60)} hours of study in total${d?` · about ${fmt(sumM(ITEMS.filter(i=>!S.done[i.id])))} left`:''}</p><p class="meta" style="margin:2px 0 0">${ITEMS.filter(i=>i.mins).length} module times are listed by Microsoft Learn; the rest are estimated from unit counts (marked est.).</p>
+  <div style="max-width:420px;margin-top:12px"><div class="meta" style="margin-bottom:6px">${d} of ${ITEMS.length} done</div><div class="bar"><i style="width:${pct(d,ITEMS.length)}%"></i></div></div>
+ </div>${nx?`<a class="btn acc" href="#${nx.id}">${d?'Continue':'Start'}: ${num(nx)}. ${h(nx.short)} →</a>`:`<span class="chip ok">✓ Track complete</span>`}</section>
+ ${PATHS.map(p=>{const l=ITEMS.filter(i=>i.path===p.id),dn=l.filter(i=>S.done[i.id]).length;
+ return `<section class="part"><div class="parthead"><span class="icirc sm" style="background:${p.color}">${ic(p.icon)}</span><div><h2>Part ${p.n} · ${h(p.title)}</h2><div class="meta">${h(p.point)}</div><div class="meta" style="font-weight:600;color:var(--ink2)">About ${fmt(sumM(l))} · ${dn}/${l.length} done · ${xa(LEARN+'paths/'+p.slug+'/','Learning path on Learn','ext')}</div></div></div>
+ <ol class="steps">${l.map(it=>`<li><a href="#${it.id}">${numBadge(it)}<span><b>${h(ttl(it))}${it.kind==='bridge'?'<span class="tagb">Bridge primer</span>':''}${it.reordered?'<span class="tagb">Moved earlier</span>':''}${postsFor(it.id).length?`<span class="tagb" style="color:var(--acc)">${postsFor(it.id).length} news</span>`:''}</b><span class="meta">${it.kind==='bridge'?'Companion lesson · '+tLabel(it):h(it.level)+' · '+it.units.length+' units · '+tLabel(it)}</span></span><span class="chev">${ic('chev')}</span></a></li>`).join('')}</ol></section>`}).join('')}
+ <p class="meta" style="margin-top:20px">Exam skills for this track live in ${'<a href="#browse-skills">Browse › Exam skills</a>'}, with the official ${xa(STUDY_URL,'study guide')}.</p></div>`;
+}
+
+/* ---------- STEP ---------- */
+function quizBlock(it){
+ return it.quiz.map((q,qi)=>{const k=it.id+':'+qi,a=S.ans[k];
+  return `<div class="q"><p>${h(q.q)}</p><div class="opts">${q.a.map((o,oi)=>{let c='';if(a!=null){if(oi===q.c)c='right';else if(oi===a)c='wrong'}return `<button class="opt ${c}" data-ans="${k}|${oi}">${h(o)}</button>`}).join('')}</div>${a!=null?`<div class="why"><b>${a===q.c?'Right.':'Not quite.'}</b> ${h(q.why)}</div>`:''}</div>`}).join('');
+}
+function toc(cur){
+ let html='',p=null;
+ ITEMS.forEach(it=>{if(it.path!==p){p=it.path;html+=`<li class="ph">Part ${PMAP[p].n} · ${h(PMAP[p].short)} · ${fmt(sumM(ITEMS.filter(x=>x.path===p)))}</li>`}
+  html+=`<li><a href="#${it.id}" ${it===cur?'aria-current="step"':''}>${numBadge(it)}<span>${h(it.short)}</span></a></li>`});
+ return `<div class="eyebrow">DP-600 track</div><ul class="toc">${html}</ul>`;
+}
+function vStep(it){
+ const i=ITEMS.indexOf(it),p=PMAP[it.path],col=colorOf(it),isB=it.kind==='bridge';
+ const prev=ITEMS[i-1],next=ITEMS[i+1],news=postsFor(it.id);
+ const unmet=(it.needs||[]).filter(x=>!S.done[x]);
+ const main=`<div class="fade">
+ <div class="crumbs"><a class="chip" href="#dp600">← DP-600 track</a><span class="meta">Part ${p.n} · ${h(p.title)} · Step ${i+1} of ${ITEMS.length}</span></div>
+ <article class="stepcard">
+  <div class="band" style="background:${col}"><span class="icirc">${ic(it.icon)}</span><div><div class="eyebrow">${isB?'Bridge primer · companion lesson':'Microsoft Learn module · '+h(it.level)}</div><h2>${h(ttl(it))}</h2>
+  <div style="font-size:14px;opacity:.9;margin-top:6px">${isB?'About 10 minutes':it.units.length+' units · '+tLabel(it)}</div></div></div>
+  <div class="stepbody">
+  ${unmet.length?`<div class="warn" style="margin-bottom:18px"><b>Builds on:</b> ${unmet.map(x=>`<a href="#${x}">${num(IMAP[x])}. ${h(IMAP[x].short)}</a>`).join(', ')}, not marked done yet.</div>`:''}
+  ${it.reordered?`<div class="callout" style="margin-bottom:18px"><b>Moved one step earlier than on Learn.</b> The next step asks when to extend a model with Fabric IQ, so this comes first.</div>`:''}
+  <section><p class="point">${h(it.point)}</p>${learnUrl(it)?`<p style="margin:0">${xa(learnUrl(it),'Open this module on Microsoft Learn')}</p>`:''}</section>
+  <section class="callout"><div class="lbl" style="color:var(--acc)">Why it matters</div><p style="margin:0">${h(it.why)}</p></section>
+  ${it.objectives?`<section><div class="lbl">You'll be able to</div><ul class="obj">${it.objectives.map(o=>`<li>${h(o)}</li>`).join('')}</ul></section>`:''}
+  ${it.units?`<section><div class="lbl">Read on Microsoft Learn</div><ol class="units">${it.units.map((u,ui)=>`<li>${unitUrl(it,ui)?xa(unitUrl(it,ui),h(u)):h(u)}</li>`).join('')}</ol></section>`:''}
+  <section><div class="lbl">Key concepts</div><div class="concepts">${it.concepts.map(([t,d])=>`<div class="concept"><b>${h(t)}</b><span>${h(d)}</span><br>${xa(docsSearch(t+' Microsoft Fabric'),'Docs','cl')}</div>`).join('')}</div></section>
+  ${it.code?`<section><div class="codehead"><div class="lbl" style="margin:0">${h(it.code.lang)}</div><button class="copy" data-copy="${h(it.code.text)}">Copy</button></div><pre class="code">${h(it.code.text)}</pre></section>`:''}
+  ${isB?`<section><div class="lbl">Go deeper on Microsoft Learn</div><div class="chips">${(BRIDGE_TERMS[it.id]||[]).map(t=>`<a class="chip sm" href="${h(trainSearch(t))}" target="_blank" rel="noopener">Training: ${h(t)}${extI}</a>`).join('')}</div></section>`:''}
+  <section class="soft"><div class="lbl">Try this</div><p style="margin:0">${h(it.tryThis)}</p></section>
+  <section><div class="lbl">Check yourself</div>${quizBlock(it)}</section>
+  ${news.length?`<section><div class="lbl">In the news</div>${news.map(n=>`<a class="row" href="#news-${n.id}" style="display:block;text-decoration:none;color:inherit;border:0;padding:6px 0">${badge(n.status)} <b>${h(n.title)}</b> <span class="meta">· ${mon(n.date)}</span></a>`).join('')}</section>`:''}
+  ${(it.skills||[]).length?`<section><div class="lbl">Exam skills</div><div class="chips">${it.skills.map(s=>`<a class="chip sm" href="#browse-skills"><span class="dot" style="background:${SKILL_TXT[s].d.color}"></span>${h(SKILL_TXT[s].t)}</a>`).join('')}</div></section>`:''}
+  <section class="btns"><button class="btn donebtn" data-done="${it.id}" aria-pressed="${!!S.done[it.id]}">${S.done[it.id]?'✓ Done':'Mark done'}</button></section>
+  </div></article>
+ <div class="stepnav">${prev?`<a class="btn ghost" href="#${prev.id}">← ${num(prev)}. ${h(prev.short)}</a>`:'<span></span>'}${next?`<a class="btn" href="#${next.id}">Next: ${num(next)}. ${h(next.short)} →</a>`:`<a class="btn" href="#dp600">Track done · back to overview →</a>`}</div></div>`;
+ return `<div class="layout"><div>${main}</div><aside class="side card" style="padding:14px">${toc(it)}</aside></div>`;
+}
+
+/* ---------- LATEST ---------- */
+let nCat='all',nStat='all';
+function postCard(p,mk=h){
+ const tl=p.timeline.slice().sort((a,b)=>b.date.localeCompare(a.date));
+ return `<article class="card post" id="post-${h(p.id)}"><div class="postmeta">${badge(p.status)}<span>${h(p.cat)}</span><span>Updated ${mon(p.date)}</span>${tl.length>1?`<span>· ${tl.length} updates</span>`:''}</div>
+ <h3>${mk(p.title)}</h3><p style="margin:8px 0 0">${mk(p.summary)}</p>
+ <p class="forl"><b>For learners:</b> ${mk(p.why)}</p>
+ <div class="lbl" style="margin:12px 0 0">Timeline</div><ul class="tline">${tl.map(e=>`<li><b>${mon(e.date)} · ${h(e.status)}</b> ${mk(e.text)}</li>`).join('')}</ul>
+ <div class="chips" style="margin-top:10px">${p.links.map(l=>`<a class="chip sm" href="${h(l.u)}" target="_blank" rel="noopener">${h(l.t)}${l.k==='community'?' <span class="meta">· community</span>':''}${extI}</a>`).join('')}</div>
+ ${(p.steps||[]).filter(s=>IMAP[s]).length?`<div class="chips" style="margin-top:8px"><span class="meta" style="align-self:center">Learn it:</span>${p.steps.filter(s=>IMAP[s]).map(stepChip).join('')}</div>`:''}</article>`;
+}
+function vLatest(){
+ const cats=[...new Set(FEED.posts.map(p=>p.cat))].sort();
+ const ps=sortPosts().filter(p=>(nCat==='all'||nCat.split(',').includes(p.cat))&&(nStat==='all'||p.status.startsWith(nStat)));
+ const dn=ITEMS.filter(i=>S.done[i.id]).length,nx=ITEMS.find(i=>!S.done[i.id]);
+ return `<div class="fade stack"><div><div class="eyebrow">Fabric Learning Hub</div><h1>What's new in Microsoft Fabric</h1>
+ <p class="muted" style="margin-top:8px;max-width:68ch">Feature news, one post per feature. Last checked ${(()=>{const[y,m,d]=FEED.updated.split('-');return +d+' '+MON[+m-1]+' '+y})()} · <a href="feed.xml">RSS</a></p>
+ <details style="margin-top:6px"><summary class="meta" style="min-height:32px">How this feed works</summary><p class="meta" style="max-width:68ch;margin-top:4px">When there's more news about a feature already here, its post gets a new timeline entry and moves to the top, so nothing appears twice. Sources are Microsoft news, docs and blogs plus popular community blogs and public LinkedIn posts. Community links are labelled, and a feature's status (GA, preview) always comes from Microsoft.</p></details></div>
+ <div class="chips scrollx">${['all'].concat(cats).map(c=>`<button class="chip" data-ncat="${h(c)}" aria-pressed="${nCat===c}">${c==='all'?'All topics':h(c)} <span class="meta">${c==='all'?FEED.posts.length:FEED.posts.filter(p=>p.cat===c).length}</span></button>`).join('')}</div>
+ ${dn&&nx?`<a class="card" href="#${nx.id}" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;padding:12px 16px"><span class="icirc sm" style="background:var(--acc)">${ic('book')}</span><span><b style="font-family:var(--disp)">Continue learning: ${h(nx.short)}</b><br><span class="meta">DP-600 track · ${dn} of ${ITEMS.length} done</span></span><span class="chev" style="margin-left:auto">${ic('chev')}</span></a>`:''}
+ <div class="seg" role="group" aria-label="Status">${[['all','Any status'],['GA','GA'],['Preview','Preview'],['Sneak','Sneak peek']].map(([k,l])=>`<button data-nstat="${k}" aria-pressed="${nStat===k}">${l}</button>`).join('')}</div>
+ <div>${ps.map(p=>postCard(p)).join('')||'<p class="muted">No posts match these filters.</p>'}</div>
+ <p class="meta">Sources are linked on each post. Preview features can change before general availability; check Microsoft's docs before you build on them.</p></div>`;
+}
+
+/* ---------- BROWSE ---------- */
+let bf='all',bq='';
+const TERMS=(()=>{const seen={},out=[];ITEMS.forEach(it=>it.concepts.forEach(([t,d])=>{const k=t.toLowerCase();if(!seen[k]){seen[k]=1;out.push({t,d,it})}}));return out.sort((a,b)=>a.t.localeCompare(b.t))})();
+const covered=id=>(SKILL_ITEMS[id]||[]).some(x=>S.done[x]);
+function guideTable(c,mk){
+ const cols=c.code?c.cols:[''].concat(c.cols);
+ return `<div class="${cols.length>4?'scroll':''}"><table class="tbl ${cols.length<=4?'stack-t':''}"><thead><tr>${cols.map(x=>`<th>${h(x)}</th>`).join('')}</tr></thead><tbody>${c.rows.map(r=>`<tr>${r.map((v,i)=>`<td data-l="${h(cols[i])}">${c.code&&i===2?`<pre>${mk(v)}</pre>`:mk(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ ${c.learn?`<div class="chips" style="margin-top:12px"><span class="meta" style="align-self:center">Learn more:</span>${c.learn.map(x=>`<a class="chip sm" href="${h(learnUrl(IMAP[x]))}" target="_blank" rel="noopener">${h(IMAP[x].short)} on Learn${extI}</a>`).join('')}${c.learn.map(stepChip).join('')}</div>`:''}`;
+}
+function skillsBlock(mk,filter){
+ return DOMAINS.map(d=>{const all=d.groups.flatMap(g=>g.skills).filter(([id,t])=>!filter||filter(t));if(!all.length)return '';const c=all.filter(([id])=>covered(id)).length;
+  return `<div class="card"><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:baseline"><h3 style="color:${d.color}">${h(d.title)}</h3><b style="margin-left:auto">${d.weight}</b></div>
+  ${filter?'':`<div class="meta" style="margin:4px 0 6px">${c} of ${all.length} covered by steps you've done</div><div class="bar"><i style="width:${pct(c,all.length)}%;background:${d.color}"></i></div>`}
+  ${d.groups.map(g=>{const sk=g.skills.filter(([id,t])=>!filter||filter(t));return sk.length?`<div class="lbl" style="margin:16px 0 0">${h(g.title)}</div>${sk.map(([id,t])=>`<div class="skill"><span class="tick ${covered(id)?'on':''}">${covered(id)?ic('check'):''}</span><div><div>${mk(t)}</div><div class="chips" style="margin-top:6px">${(SKILL_ITEMS[id]||[]).map(stepChip).join('')}</div></div></div>`).join('')}`:''}).join('')}</div>`}).join('');
+}
+function vBrowse(){
+ const q=bq.trim().toLowerCase();
+ const re=q?new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'):null;
+ const mk=s=>re?h(s).replace(re,'<mark>$1</mark>'):h(s);
+ const has=s=>!q||String(s).toLowerCase().includes(q);
+ const show=k=>bf==='all'||bf===k;
+ let out='',count=0;
+ if(q&&show('all')){
+  const st=ITEMS.filter(it=>has(it.title+' '+it.point+' '+it.why+' '+(it.code?it.code.text:'')));count+=st.length;
+  if(st.length)out+=`<section class="stack"><h2>DP-600 steps</h2><div class="card" style="padding:4px 16px">${st.map(it=>`<a class="row" style="display:block;text-decoration:none;color:inherit" href="#${it.id}"><span class="dot" style="background:${colorOf(it)}"></span> <b>${num(it)}. ${mk(it.title)}</b><div style="color:var(--ink2);font-size:15px">${mk(it.point)}</div></a>`).join('')}</div></section>`;
+ }
+ if(show('news')&&(q||bf==='news')){
+  const ps=sortPosts().filter(p=>has(p.title+' '+p.summary+' '+p.why+' '+p.cat+' '+p.timeline.map(e=>e.text).join(' ')));count+=ps.length;
+  if(ps.length)out+=`<section class="stack"><h2>News</h2>${ps.map(p=>postCard(p,mk)).join('')}</section>`;
+ }
+ if(show('guides')){
+  const gs=GUIDES.filter(([k,c])=>has(c.title+' '+c.lead+' '+c.cols.join(' ')+' '+c.rows.flat().join(' ')));count+=gs.length;
+  if(gs.length)out+=`<section class="stack"><h2>Comparison guides</h2>${q||bf==='guides'?gs.map(([k,c])=>`<div class="card" id="guide-${k}" style="scroll-margin-top:84px"><h3>${mk(c.title)}</h3><p class="muted" style="margin:6px 0 12px">${mk(c.lead)}</p>${guideTable(c,mk)}</div>`).join(''):`<div class="grid">${gs.map(([k,c])=>`<a class="card guide" href="#guide-${k}"><span class="icirc sm" style="background:var(--acc)">${ic('columns')}</span><span><b style="font-family:var(--disp)">${h(c.title)}</b><br><span class="meta">${h(c.cols.filter(Boolean).slice(0,4).join(' · '))}</span></span></a>`).join('')}</div>`}</section>`;
+ }
+ if(show('skills')){
+  const filt=q?(t=>has(t)):null;const n=Object.values(SKILL_TXT).filter(v=>has(v.t)).length;count+=n;
+  if(n)out+=`<section class="stack"><div><h2>DP-600 exam skills</h2><p class="muted" style="margin-top:6px">Outline effective 19 October 2026 · pass mark 700 of 1000 · ${xa(STUDY_URL,'Official study guide')}</p></div>${skillsBlock(mk,filt)}</section>`;
+ }
+ if(show('glossary')){
+  const ts=TERMS.filter(x=>has(x.t+' '+x.d));count+=ts.length;
+  if(ts.length){let L='',body='';const letters=[...new Set(ts.map(x=>x.t[0].toUpperCase()))];
+   ts.forEach(x=>{const f=x.t[0].toUpperCase();if(f!==L){L=f;body+=`<div class="lbl" id="az-${f.replace(/[^A-Z0-9]/g,'_')}" style="margin:16px 0 0;color:var(--acc);scroll-margin-top:84px">${h(f)}</div>`}
+    body+=`<div class="row"><b>${mk(x.t)}</b> <a class="meta" href="#${x.it.id}">· step ${num(x.it)}, ${h(x.it.short)}</a> · ${xa(docsSearch(x.t+' Microsoft Fabric'),'Docs','meta')}<div style="color:var(--ink2);font-size:15px">${mk(x.d)}</div></div>`});
+   out+=`<section class="stack"><div><h2>Glossary</h2><p class="muted" style="margin-top:6px">${ts.length} terms${q?' match':''}, each linked to the step that teaches it and to Microsoft Learn docs.</p></div><div class="card">${q?'':`<div class="az">${letters.map(l=>`<a href="#" data-az="${h(l.replace(/[^A-Z0-9]/g,'_'))}">${h(l)}</a>`).join('')}</div>`}${body}</div></section>`}
+ }
+ return `<div class="fade stack"><div><div class="eyebrow">Browse</div><h1>Reference</h1><p class="muted" style="margin-top:8px">Look anything up: comparison guides, concepts, news and exam skills.</p></div>
+ <label class="sbox"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="bsearch" type="search" value="${h(bq)}" placeholder="Try “Direct Lake”, “Claude”, “SCD”, “ReadAll”" aria-label="Search everything"></label>
+ <div class="seg" role="group" aria-label="Show">${[['all','Everything'],['guides','Guides'],['glossary','Glossary'],['news','News'],['skills','Exam skills']].map(([k,l])=>`<button data-bf="${k}" aria-pressed="${bf===k}">${l}</button>`).join('')}</div>
+ <p class="meta" id="bcount">${q?`${count} results for “${h(bq)}”`:''}</p>
+ <div id="bres" class="stack">${out||'<p class="muted">Nothing matches. Try a shorter word.</p>'}</div></div>`;
+}
+
+function vAbout(){
+ return `<div class="fade stack" style="max-width:780px"><div><div class="eyebrow">About</div><h1>A Fabric learning companion</h1></div>
+ <p>This hub helps you learn Microsoft Fabric and keep up with it. The DP-600 track walks Microsoft Learn course DP-600T00 (5 learning paths, 21 modules, plus 5 bridge primers) in prerequisite order. Objectives and unit lists come from Learn; study notes, primers, questions and news summaries are written for this hub. Fabric changes often, so confirm details on Learn.</p>
+ <div class="card"><h3>Sources</h3><ul class="obj" style="margin-top:8px"><li>${xa(COURSE_URL,'Course DP-600T00')}</li><li>${xa(STUDY_URL,'Exam DP-600 study guide')}</li><li>${xa(CERT_URL,'Fabric Analytics Engineer Associate')}</li>${PATHS.map(p=>`<li>${xa(LEARN+'paths/'+p.slug+'/',h(p.title))}</li>`).join('')}<li>News sources are linked on each post.</li></ul><p class="meta" style="margin-top:8px">Course structure checked 28 November 2026. News last checked ${h(FEED.updated)}.</p></div>
+ <div class="card"><h3>Your progress</h3><p style="margin-top:8px">Saved only in this browser. No account.</p><button class="btn ghost" id="resetBtn">Reset my progress</button><div id="resetConfirm"></div></div></div>`;
+}
+
+/* ---------- routing ---------- */
+let _prev=null;
+function render(){
+ const v=(location.hash||'#latest').slice(1)||'latest';const _p=_prev;_prev=v;
+ let tab='latest',html,anchor=null;
+ if(IMAP[v]){tab='learn';html=vStep(IMAP[v])}
+ else if(v==='dp600'){tab='learn';html=vTrack()}
+ else if(v==='learn'){tab='learn';html=vHome()}
+ else if(v.startsWith('latest')||v.startsWith('news-')){tab='latest';
+  if(v.startsWith('latest-')){nCat=decodeURIComponent(v.slice(7));nStat='all'}else if(v==='latest'&&!(_p||'').startsWith('latest')){nCat='all';nStat='all'}else if(v.startsWith('news-')){nCat='all';nStat='all';anchor='post-'+v.slice(5)}
+  html=vLatest()}
+ else if(v.startsWith('browse')||v.startsWith('guide-')){tab='browse';
+  if(v.startsWith('guide-')){bf='guides';bq='';anchor=v}else if(v==='browse-skills'){bf='skills';bq=''}else if(!(_p||'').startsWith('browse')){bf='all'}
+  html=vBrowse()}
+ else if(v==='about'){tab='';html=vAbout()}
+ else html=vLatest();
+ document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.tab===tab?'page':'false'));
+ $('#app').innerHTML=html;
+ return anchor;
+}
+function nav(){const a=render();if(a){const el=document.getElementById(a);if(el){el.scrollIntoView();return}}scrollTo(0,0)}
+window.addEventListener('hashchange',nav);
+const rer=()=>{const y=scrollY;render();scrollTo(0,y)};
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,[data-az]');if(!t)return;
+ if(t.dataset.az){e.preventDefault();const el=document.getElementById('az-'+t.dataset.az);el&&el.scrollIntoView({behavior:'smooth'});return}
+ if(t.dataset.ans){const[k,oi]=t.dataset.ans.split('|');S.ans[k]=+oi;save();rer();return}
+ if(t.dataset.done){const id=t.dataset.done;if(S.done[id])delete S.done[id];else S.done[id]=1;save();toast(S.done[id]?'Marked done':'Marked not done');rer();return}
+ if(t.dataset.copy!=null){try{navigator.clipboard.writeText(t.dataset.copy).then(()=>toast('Copied'),()=>toast('Copy blocked: select the code instead'))}catch(err){toast('Copy blocked: select the code instead')}return}
+ if(t.dataset.bf){bf=t.dataset.bf;rer();return}
+ if(t.dataset.ncat){nCat=t.dataset.ncat;rer();return}
+ if(t.dataset.nstat){nStat=t.dataset.nstat;rer();return}
+ switch(t.id){
+  case 'copyLink':try{navigator.clipboard.writeText(location.href).then(()=>toast('Link copied'),()=>toast('Copy blocked by the browser'))}catch(err){toast('Copy blocked by the browser')}break;
+  case 'resetBtn':$('#resetConfirm').innerHTML=`<div class="warn" style="margin-top:12px">This clears every done mark and quiz answer.<div class="btns" style="margin-top:8px"><button class="btn" id="resetYes">Yes, reset</button><button class="btn ghost" id="resetNo">Keep my progress</button></div></div>`;break;
+  case 'resetYes':S={done:{},ans:{}};save();toast('Progress reset');render();break;
+  case 'resetNo':$('#resetConfirm').innerHTML='';break;
+ }
+});
+let sT;
+document.addEventListener('input',e=>{if(e.target.id==='bsearch'){bq=e.target.value;clearTimeout(sT);sT=setTimeout(()=>{const el=document.createElement('div');el.innerHTML=vBrowse();$('#bres').replaceWith(el.querySelector('#bres'));$('#bcount').replaceWith(el.querySelector('#bcount'))},120)}});
+$('#hsearch').addEventListener('keydown',e=>{if(e.key==='Enter'){bq=e.target.value;bf='all';e.target.value='';if(location.hash==='#browse')render();else{_prev='browse';location.hash='browse'}setTimeout(()=>{const b=$('#bsearch');if(b){b.focus();b.setSelectionRange(b.value.length,b.value.length)}},40)}});
+nav();
+}
+
+</script>
+</body>
+</html>

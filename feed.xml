@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+ <channel>
+  <title>Fabric Learning Hub: Latest</title>
+  <link>https://thejacobbennett.github.io/fabric-dp600-companion/#latest</link>
+  <description>Microsoft Fabric feature news, one item per feature; updates to a feature appear as a new item marked (updated).</description>
+  <lastBuildDate>Sat, 28 Nov 2026 12:00:00 GMT</lastBuildDate>
+  <item>
+   <title>[Preview] Fabric IQ connector for Claude</title>
+   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-claude-fabric-iq-connector</link>
+   <guid isPermaLink="false">claude-fabric-iq-connector@2026-11-17</guid>
+   <pubDate>Tue, 17 Nov 2026 12:00:00 GMT</pubDate>
+   <category>Claude &amp; agents</category>
+   <description>A new Fabric IQ connector brings Power BI semantic model insights straight into Claude, so people can ask business questions without opening a report. Latest: Announced at Ignite 2026 alongside a matching ChatGPT connector. No GA date given. For learners: Answers use the measures your analysts already maintain, so the numbers should match your reports. Well-named, well-described models (Prepare semantic models for AI) matter more than ever.</description>
+  </item>
+  <item>
+   <title>[GA] Fabric apps and Rayfin are generally available (updated)</title>
+   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-fabric-apps</link>
+   <guid isPermaLink="false">fabric-apps@2026-11-17</guid>
+   <pubDate>Tue, 17 Nov 2026 12:00:00 GMT</pubDate>
+   <category>Apps</category>
+   <description>Fabric apps let developers and AI agents build and deploy business web apps with Fabric as the governed backend. Rayfin is the open-source SDK and CLI behind them. Latest: Generally available at Ignite: choose SQL database or Fabric HorizonDB as backend, govern apps in the OneLake Governance hub. Microsoft reports over 100,000 apps built with Rayfin. For learners: Apps can sit on the same semantic models, warehouses and lakehouses you learn to build, so your gold layer becomes an app backend, not just a report source.</description>
+  </item>
+  <item>
+   <title>[Preview] Power BI data apps (the “Modern Report Builder”) (updated)</title>
+   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-powerbi-data-apps</link>
+   <guid isPermaLink="false">powerbi-data-apps@2026-11-17</guid>
+   <pubDate>Tue, 17 Nov 2026 12:00:00 GMT</pubDate>
+   <category>Power BI</category>
+   <description>Describe an app in natural language in Power BI Desktop and get an interactive app on a semantic model that can take input, update records and write back to the source. Latest: Ignite announced Power BI custom data apps in preview for Pro customers in Power BI Desktop. This appears to be the same capability under its product name. For learners: Reports start to become applications. Not to be confused with Power BI Report Builder for paginated reports.</description>
+  </item>
+  <item>
+   <title>[Preview] Fabric HorizonDB: serverless PostgreSQL in Fabric</title>
+   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-fabric-horizondb</link>
+   <guid isPermaLink="false">fabric-horizondb@2026-11-17</guid>
+   <pubDate>Tue, 17 Nov 2026 12:00:00 GMT</pubDate>
+   <category>Databases</category>
+   <description>A PostgreSQL database that provisions in seconds, scales with demand and pauses when idle. It can back Fabric apps and mirror its tables into Fabric for analytics. Latest: Announced at Ignite. Azure HorizonDB is GA, and its mirroring into Fabric is in preview. For learners: One query can mix live HorizonDB rows with OneLake data, and enriched warehouse data can flow back for apps (reverse ETL).</description>
+  </item>
+  <item>
+   <title>[GA] Database Hub and database agents (updated)</title>
+   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-database-hub</link>
+   <guid isPermaLink="false">database-hub@2026-11-17</guid>
+   <pubDate>Tue, 17 Nov 2026 12:00:00 GMT</pubDate>
+   <category>Databases</category>
+   <description>One place to discover, monitor and manage databases across Azure, Fabric, on-premises and other clouds, with agents that explain issues and recommend or apply approved fixes. Latest: Database Hub generally available at Ignite; database agents remain in preview. For learners: Operational databases are becoming part of the Fabric estate you secure and govern.</description>
+  </item>
+  <item>
+   <title>[GA] Fabric IQ workload generally available (updated)</title>
+   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-fabric-iq-ga</link>
+   <guid isPermaLink="false">fabric-iq-ga@2026-11-17</guid>
+   <pubDate>Tue, 17 Nov 2026 12:00:00 GMT</pubDate>
+   <category>Fabric IQ</category>
+   <description>Fabric IQ, the shared business-context layer for people and AI agents, is GA. Graph and operations agents are GA, Planning is GA, and the ontology item is still in preview. Latest: Microsoft IQ (Work IQ, Fabric IQ, Foundry IQ, Web IQ) became generally available as an umbrella, with no standalone subscription. For learners: Part 4 of the DP-600 track teaches this workload. Know which parts are production-ready before you design on them.</description>
+  </item>
+  <item>
+   <title>[Preview] Fabric IQ ontology: still preview, getting richer (updated)</title>
+   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-fabric-iq-ontology</link>
+   <guid isPermaLink="false">fabric-iq-ontology@2026-11-17</guid>
+   <pubDate>Tue, 17 Nov 2026 12:00:00 GMT</pubDate>
+   <category>Fabric IQ</category>
+   <description>Ontologies can now reuse Power BI measures and be drafted with AI in a proposal-first flow, and ontology context reaches GitHub Copilot in preview. Latest: Ignite brought ontology context to GitHub Copilot (preview). No GA announced for ontologies. For learners: Generating an ontology from a semantic model (Create an ontology) gets more valuable as measures carry over.</description>
+  </item>
+  <item>
+   <title>[GA] Fabric IQ in Microsoft Copilot, Cowork and Excel (updated)</title>
+   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-fabric-iq-copilot</link>
+   <guid isPermaLink="false">fabric-iq-copilot@2026-11-17</guid>
+   <pubDate>Tue, 17 Nov 2026 12:00:00 GMT</pubDate>
+   <category>Fabric IQ</category>
+   <description>Copilot Chat and Cowork answer business questions from Power BI reports and semantic models, and Excel can build live, Fabric-connected PivotTables in preview. Latest: Ignite: Copilot integration and semantic models in Copilot GA; Fabric IQ in Excel (Edit with Copilot) in preview. For learners: Queries run as the signed-in user, so item permissions and row-level security (Enforce semantic model security) still apply to AI answers.</description>
+  </item>
+  <item>
+   <title>[GA] Fabric data agents: Copilot Studio, visuals and bigger answers (updated)</title>
+   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-fabric-data-agents</link>
+   <guid isPermaLink="false">fabric-data-agents@2026-11-17</guid>
+   <pubDate>Tue, 17 Nov 2026 12:00:00 GMT</pubDate>
+   <category>Claude &amp; agents</category>
+   <description>Data agents built in Fabric now publish to Copilot Studio and return interactive visuals, with ontology grounding and larger tabular answers in preview. Latest: Answers up to 1,000 rows on the standard runtime in preview; data agents in Copilot listed as coming soon. For learners: A data agent is only as good as the model and ontology under it, the core of Part 4.</description>
+  </item>
+  <item>
+   <title>[GA] Chat with semantic models from Claude today: Fabric IQ MCP server</title>
+   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-claude-fabric-iq-mcp</link>
+   <guid isPermaLink="false">claude-fabric-iq-mcp@2026-09-29</guid>
+   <pubDate>Tue, 29 Sep 2026 12:00:00 GMT</pubDate>
+   <category>Claude &amp; agents</category>
+   <description>Microsoft&#x27;s hosted Fabric IQ MCP server lets Claude find reports and models, read schemas, search values and run DAX, read-only. You add it to Claude as a custom connector. Latest: Fabric IQ MCP endpoint generally available, announced at FabCon Europe in Barcelona. For learners: This is the route that works now, before the one-click connector ships. Microsoft recommends Fabric IQ MCP for asking questions and the Authoring server only for changing models. Setup needs an admin to register a Microsoft Entra app, because Claude can&#x27;t register itself.</description>
+  </item>
+  <item>
+   <title>[GA] Build and edit semantic models with Claude: Power BI Authoring MCP and Skills for Fabric (updated)</title>
+   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-claude-powerbi-authoring</link>
+   <guid isPermaLink="false">claude-powerbi-authoring@2026-09-29</guid>
+   <pubDate>Tue, 29 Sep 2026 12:00:00 GMT</pubDate>
+   <category>Claude &amp; agents</category>
+   <description>Agents such as Claude Code can now create and change tables, measures, relationships and roles in semantic models, using Microsoft&#x27;s Power BI Authoring MCP server and the powerbi-authoring plugin from the Skills for Fabric marketplace. Latest: Local Authoring MCP server (Power BI Desktop, PBIP and TMDL files; Windows only) generally available; hosted server for Fabric workspaces in preview. For learners: Pairs naturally with PBIP and Git (Manage the semantic model lifecycle): let the agent edit TMDL, then review the diff. Microsoft&#x27;s own advice is to back up a model before giving an agent write access.</description>
+  </item>
+  <item>
+   <title>[GA] Planning in Fabric (updated)</title>
+   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-planning</link>
+   <guid isPermaLink="false">planning@2026-09-29</guid>
+   <pubDate>Tue, 29 Sep 2026 12:00:00 GMT</pubDate>
+   <category>Fabric IQ</category>
+   <description>Budgets, forecasts and scenarios live in Fabric&#x27;s shared business context, with writeback to semantic models. Latest: FabCon Europe previewed a native planning engine, signed-in-identity connections and Planning sheets in org apps. For learners: Writeback turns models from read-only into planning surfaces. Design them with that in mind.</description>
+  </item>
+  <item>
+   <title>[GA] PBIR is the default report format; developer mode GA (updated)</title>
+   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-powerbi-pbir</link>
+   <guid isPermaLink="false">powerbi-pbir@2026-09-29</guid>
+   <pubDate>Tue, 29 Sep 2026 12:00:00 GMT</pubDate>
+   <category>Power BI</category>
+   <description>Reports are saved in the source-control-friendly PBIR format by default, and Power BI developer mode and project formats are generally available. Latest: Developer mode, the authoring plugin and project formats announced GA at FabCon Europe. For learners: The lifecycle step relies on this: PBIP plus PBIR and TMDL give clean Git diffs for both reports and models.</description>
+  </item>
+  <item>
+   <title>[GA] Fabric Runtime 2.0: Spark 4.1 and Delta Lake 4.2</title>
+   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-runtime-2</link>
+   <guid isPermaLink="false">runtime-2@2026-09-29</guid>
+   <pubDate>Tue, 29 Sep 2026 12:00:00 GMT</pubDate>
+   <category>Data engineering</category>
+   <description>The new Spark runtime brings Spark 4.1, Delta Lake 4.2, Python 3.13 and an enhanced native engine. Workspaces must opt in. Latest: Generally available at FabCon Europe, alongside GA of materialized lake views. For learners: Test notebooks (Transform data using notebooks) on the new runtime before switching a production workspace.</description>
+  </item>
+  <item>
+   <title>[GA] Faster warehouses: result-set caching and GPU acceleration (updated)</title>
+   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-warehouse-speed</link>
+   <guid isPermaLink="false">warehouse-speed@2026-09-29</guid>
+   <pubDate>Tue, 29 Sep 2026 12:00:00 GMT</pubDate>
+   <category>Data warehouse</category>
+   <description>Repeated eligible SELECT queries reuse cached results automatically, and a one-click GPU-accelerated warehouse is in preview for high-concurrency workloads. Latest: Result-set caching GA; GPU acceleration moved to public preview; SQL query editor productivity improvements GA. For learners: Caching is on by default and invalidates when data changes, so dashboards on a warehouse get faster with no code change.</description>
+  </item>
+  <item>
+   <title>[GA] Data Factory: dbt jobs, BigQuery mirroring and a modern Power Query editor</title>
+   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-data-factory-fabcon</link>
+   <guid isPermaLink="false">data-factory-fabcon@2026-09-29</guid>
+   <pubDate>Tue, 29 Sep 2026 12:00:00 GMT</pubDate>
+   <category>Data integration</category>
+   <description>Run dbt inside Fabric, mirror Google BigQuery into OneLake, and try a new Power Query editor and a one-way Dataflow Gen1-to-Gen2 upgrade wizard in preview. Latest: dbt jobs, BigQuery mirroring, change data feeds and Copy job enhancements GA; modern Power Query editor and upgrade wizard in preview. For learners: More ingestion choices to weigh when choosing between shortcuts, mirroring and copies (Discover and connect to data in OneLake).</description>
+  </item>
+  <item>
+   <title>[GA] Real-Time Intelligence: business events and an Eventhouse MCP server</title>
+   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-rti-fabcon</link>
+   <guid isPermaLink="false">rti-fabcon@2026-09-29</guid>
+   <pubDate>Tue, 29 Sep 2026 12:00:00 GMT</pubDate>
+   <category>Real-Time</category>
+   <description>Business events in Real-Time hub, faster eventhouse shortcuts and self-tuning are GA; a hosted Eventhouse MCP server and Copilot in RTI are in preview. Latest: Announced at FabCon Europe with mixed GA and preview components. For learners: Agents can now query eventhouse data in natural language, which makes clean KQL tables (Real-Time Intelligence) matter more.</description>
+  </item>
+  <item>
+   <title>[GA] Capacity overage, bigger SKUs and surge protection</title>
+   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-capacity-controls</link>
+   <guid isPermaLink="false">capacity-controls@2026-09-29</guid>
+   <pubDate>Tue, 29 Sep 2026 12:00:00 GMT</pubDate>
+   <category>Platform</category>
+   <description>Capacity overage bills eligible excess usage at three times the pay-as-you-go rate (it is not a spending cap), F4096 and F8192 SKUs are GA, and workspace-level surge protection is in preview. Latest: Overage, larger SKUs and Capacity Metrics app improvements GA; F0 on-demand billing announced in preview. For learners: Know how a busy capacity behaves before a refresh storm hits your Direct Lake models.</description>
+  </item>
+  <item>
+   <title>[Preview] Governance: Fabric policies, expanded OneLake catalog and deployment plans</title>
+   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-governance-fabcon</link>
+   <guid isPermaLink="false">governance-fabcon@2026-09-29</guid>
+   <pubDate>Tue, 29 Sep 2026 12:00:00 GMT</pubDate>
+   <category>Governance</category>
+   <description>Attribute-based policies, a wider Govern experience in the OneLake catalog, YAML-backed deployment plans and more Git integration options. Latest: Policies and deployment plans in preview; expanded Govern discovery and Git integration enhancements GA. For learners: Extends the lifecycle and governance steps: governance and release management are getting more automated.</description>
+  </item>
+  <item>
+   <title>[Preview] Modern visual defaults for Power BI reports (updated)</title>
+   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-powerbi-modern-visuals</link>
+   <guid isPermaLink="false">powerbi-modern-visuals@2026-04-21</guid>
+   <pubDate>Tue, 21 Apr 2026 12:00:00 GMT</pubDate>
+   <category>Power BI</category>
+   <description>New reports start with a Fluent 2 base theme: subtitles, uniform padding, style presets and a 1920×1080 grey canvas by default. Latest: April update added a base theme switcher and fixed-size layouts for card, button slicer and list slicer visuals. For learners: Less formatting work per report. Older custom themes can switch back with the base theme switcher until updated.</description>
+  </item>
+  <item>
+   <title>[GA] Write back from reports: translytical task flows and input slicer</title>
+   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-powerbi-writeback</link>
+   <guid isPermaLink="false">powerbi-writeback@2026-02-20</guid>
+   <pubDate>Fri, 20 Feb 2026 12:00:00 GMT</pubDate>
+   <category>Power BI</category>
+   <description>Report users can update records, add annotations and trigger actions in other systems without leaving the report; the input slicer collects typed input. Latest: Input slicer generally available in the February update. Translytical task flows also reached GA during 2026. For learners: Reports become two-way. Plan security and auditing for any write path.</description>
+  </item>
+ </channel>
+</rss>

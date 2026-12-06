@@ -1,0 +1,715 @@
+{
+ "updated": "2026-11-28",
+ "rules": "One post per feature (id). New news about an existing feature is added to that post's timeline and the post's date moves up; it is never posted twice. Multifaceted topics (Claude integration, Fabric apps) are split into separate features. Sources: Microsoft (news.microsoft.com, Fabric and Power BI blogs, Microsoft Learn) are authoritative for status and dates. Community blogs and public LinkedIn posts can surface news and add detail, are tagged k='community', and never set status alone.",
+ "posts": [
+  {
+   "id": "claude-fabric-iq-connector",
+   "title": "Fabric IQ connector for Claude",
+   "cat": "Claude & agents",
+   "status": "Preview",
+   "date": "2026-11-17",
+   "summary": "A new Fabric IQ connector brings Power BI semantic model insights straight into Claude, so people can ask business questions without opening a report.",
+   "why": "Answers use the measures your analysts already maintain, so the numbers should match your reports. Well-named, well-described models (Prepare semantic models for AI) matter more than ever.",
+   "timeline": [
+    {
+     "date": "2026-11-17",
+     "status": "Preview",
+     "text": "Announced at Ignite 2026 alongside a matching ChatGPT connector. No GA date given."
+    }
+   ],
+   "links": [
+    {
+     "t": "Ignite 2026 Book of News",
+     "u": "https://news.microsoft.com/events/ignite/2026/book-of-news/"
+    },
+    {
+     "t": "Collectiv: Ignite 2026 for data teams",
+     "u": "https://gocollectiv.com/blog/microsoft-ignite-2026-announcements/",
+     "k": "community"
+    }
+   ],
+   "steps": [
+    "m16",
+    "m11"
+   ]
+  },
+  {
+   "id": "claude-fabric-iq-mcp",
+   "title": "Chat with semantic models from Claude today: Fabric IQ MCP server",
+   "cat": "Claude & agents",
+   "status": "GA",
+   "date": "2026-09-29",
+   "summary": "Microsoft's hosted Fabric IQ MCP server lets Claude find reports and models, read schemas, search values and run DAX, read-only. You add it to Claude as a custom connector.",
+   "why": "This is the route that works now, before the one-click connector ships. Microsoft recommends Fabric IQ MCP for asking questions and the Authoring server only for changing models. Setup needs an admin to register a Microsoft Entra app, because Claude can't register itself.",
+   "timeline": [
+    {
+     "date": "2026-09-29",
+     "status": "GA",
+     "text": "Fabric IQ MCP endpoint generally available, announced at FabCon Europe in Barcelona."
+    }
+   ],
+   "links": [
+    {
+     "t": "Fabric IQ MCP (Microsoft Learn)",
+     "u": "https://learn.microsoft.com/en-us/fabric/iq/connectors/fabric-iq-mcp"
+    },
+    {
+     "t": "Power BI MCP servers overview",
+     "u": "https://learn.microsoft.com/en-us/power-bi/developer/mcp/mcp-servers-overview"
+    },
+    {
+     "t": "Use with external clients",
+     "u": "https://learn.microsoft.com/en-us/power-bi/developer/mcp/remote-mcp-server-external-clients"
+    }
+   ],
+   "steps": [
+    "m16",
+    "m14"
+   ]
+  },
+  {
+   "id": "claude-powerbi-authoring",
+   "title": "Build and edit semantic models with Claude: Power BI Authoring MCP and Skills for Fabric",
+   "cat": "Claude & agents",
+   "status": "GA",
+   "date": "2026-09-29",
+   "summary": "Agents such as Claude Code can now create and change tables, measures, relationships and roles in semantic models, using Microsoft's Power BI Authoring MCP server and the powerbi-authoring plugin from the Skills for Fabric marketplace.",
+   "why": "Pairs naturally with PBIP and Git (Manage the semantic model lifecycle): let the agent edit TMDL, then review the diff. Microsoft's own advice is to back up a model before giving an agent write access.",
+   "timeline": [
+    {
+     "date": "2026-06-02",
+     "status": "Preview",
+     "text": "Agent Skills for Power BI previewed at Build 2026."
+    },
+    {
+     "date": "2026-09-29",
+     "status": "GA",
+     "text": "Local Authoring MCP server (Power BI Desktop, PBIP and TMDL files; Windows only) generally available; hosted server for Fabric workspaces in preview."
+    }
+   ],
+   "links": [
+    {
+     "t": "Power BI agentic overview",
+     "u": "https://learn.microsoft.com/en-us/power-bi/developer/agentic/power-bi-agentic-overview"
+    },
+    {
+     "t": "Power BI Authoring MCP",
+     "u": "https://learn.microsoft.com/en-us/power-bi/developer/mcp/power-bi-authoring-mcp"
+    },
+    {
+     "t": "Skills for Fabric on GitHub",
+     "u": "https://github.com/microsoft/skills-for-fabric"
+    },
+    {
+     "t": "powerbi-modeling-mcp on GitHub",
+     "u": "https://github.com/microsoft/powerbi-modeling-mcp"
+    }
+   ],
+   "steps": [
+    "m15",
+    "m11",
+    "m12"
+   ]
+  },
+  {
+   "id": "fabric-apps",
+   "title": "Fabric apps and Rayfin are generally available",
+   "cat": "Apps",
+   "status": "GA",
+   "date": "2026-11-17",
+   "summary": "Fabric apps let developers and AI agents build and deploy business web apps with Fabric as the governed backend. Rayfin is the open-source SDK and CLI behind them.",
+   "why": "Apps can sit on the same semantic models, warehouses and lakehouses you learn to build, so your gold layer becomes an app backend, not just a report source.",
+   "timeline": [
+    {
+     "date": "2026-06-02",
+     "status": "Preview",
+     "text": "Rayfin and Fabric Apps launched in preview at Build 2026."
+    },
+    {
+     "date": "2026-09-29",
+     "status": "Preview",
+     "text": "FabCon Europe added data, functions, storage and hosting with Entra identity."
+    },
+    {
+     "date": "2026-11-17",
+     "status": "GA",
+     "text": "Generally available at Ignite: choose SQL database or Fabric HorizonDB as backend, govern apps in the OneLake Governance hub. Microsoft reports over 100,000 apps built with Rayfin."
+    }
+   ],
+   "links": [
+    {
+     "t": "What's new in Fabric Apps (FabCon)",
+     "u": "https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/from-prompt-to-production-whats-new-in-fabric-apps/5369134"
+    },
+    {
+     "t": "Ignite 2026 Book of News",
+     "u": "https://news.microsoft.com/events/ignite/2026/book-of-news/"
+    },
+    {
+     "t": "Azure blog: FabCon and SQLCon 2026",
+     "u": "https://azure.microsoft.com/en-us/blog/fabcon-and-sqlcon-2026-in-barcelona-building-the-data-foundation-for-microsoft-copilot-and-agents/"
+    }
+   ],
+   "steps": [
+    "m01",
+    "m21"
+   ]
+  },
+  {
+   "id": "powerbi-data-apps",
+   "title": "Power BI data apps (the “Modern Report Builder”)",
+   "cat": "Power BI",
+   "status": "Preview",
+   "date": "2026-11-17",
+   "summary": "Describe an app in natural language in Power BI Desktop and get an interactive app on a semantic model that can take input, update records and write back to the source.",
+   "why": "Reports start to become applications. Not to be confused with Power BI Report Builder for paginated reports.",
+   "timeline": [
+    {
+     "date": "2026-09-29",
+     "status": "Sneak peek",
+     "text": "Shown at FabCon Europe as Modern Report Builder, built on Fabric Apps with inputs and writeback."
+    },
+    {
+     "date": "2026-11-17",
+     "status": "Preview",
+     "text": "Ignite announced Power BI custom data apps in preview for Pro customers in Power BI Desktop. This appears to be the same capability under its product name."
+    }
+   ],
+   "links": [
+    {
+     "t": "Power BI's next chapter (FabCon)",
+     "u": "https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/power-bi%E2%80%99s-next-chapter-the-evolution-of-business-intelligence/5369131"
+    },
+    {
+     "t": "Ignite 2026 Book of News",
+     "u": "https://news.microsoft.com/events/ignite/2026/book-of-news/"
+    }
+   ],
+   "steps": [
+    "m12",
+    "m15"
+   ]
+  },
+  {
+   "id": "fabric-horizondb",
+   "title": "Fabric HorizonDB: serverless PostgreSQL in Fabric",
+   "cat": "Databases",
+   "status": "Preview",
+   "date": "2026-11-17",
+   "summary": "A PostgreSQL database that provisions in seconds, scales with demand and pauses when idle. It can back Fabric apps and mirror its tables into Fabric for analytics.",
+   "why": "One query can mix live HorizonDB rows with OneLake data, and enriched warehouse data can flow back for apps (reverse ETL).",
+   "timeline": [
+    {
+     "date": "2026-11-17",
+     "status": "Preview",
+     "text": "Announced at Ignite. Azure HorizonDB is GA, and its mirroring into Fabric is in preview."
+    }
+   ],
+   "links": [
+    {
+     "t": "Ignite 2026 Book of News",
+     "u": "https://news.microsoft.com/events/ignite/2026/book-of-news/"
+    }
+   ],
+   "steps": [
+    "m06",
+    "m02"
+   ]
+  },
+  {
+   "id": "database-hub",
+   "title": "Database Hub and database agents",
+   "cat": "Databases",
+   "status": "GA",
+   "date": "2026-11-17",
+   "summary": "One place to discover, monitor and manage databases across Azure, Fabric, on-premises and other clouds, with agents that explain issues and recommend or apply approved fixes.",
+   "why": "Operational databases are becoming part of the Fabric estate you secure and govern.",
+   "timeline": [
+    {
+     "date": "2026-09-29",
+     "status": "Preview",
+     "text": "Database Hub and SQL/PostgreSQL database agents previewed at FabCon Europe."
+    },
+    {
+     "date": "2026-11-17",
+     "status": "GA",
+     "text": "Database Hub generally available at Ignite; database agents remain in preview."
+    }
+   ],
+   "links": [
+    {
+     "t": "SQLCon announcements (Fabric blog)",
+     "u": "https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/connecting-apps-databases-and-ai-on-one-foundation-new-innovations-at-sqlcon-and/5369538"
+    },
+    {
+     "t": "Ignite 2026 Book of News",
+     "u": "https://news.microsoft.com/events/ignite/2026/book-of-news/"
+    }
+   ],
+   "steps": [
+    "m19"
+   ]
+  },
+  {
+   "id": "fabric-iq-ga",
+   "title": "Fabric IQ workload generally available",
+   "cat": "Fabric IQ",
+   "status": "GA",
+   "date": "2026-11-17",
+   "summary": "Fabric IQ, the shared business-context layer for people and AI agents, is GA. Graph and operations agents are GA, Planning is GA, and the ontology item is still in preview.",
+   "why": "Part 4 of the DP-600 track teaches this workload. Know which parts are production-ready before you design on them.",
+   "timeline": [
+    {
+     "date": "2025-11-18",
+     "status": "Preview",
+     "text": "Introduced at Ignite 2025 with the ontology item in public preview."
+    },
+    {
+     "date": "2026-06-02",
+     "status": "GA",
+     "text": "Declared GA at Build 2026, with Graph and operations agents GA and ontology still in preview."
+    },
+    {
+     "date": "2026-11-17",
+     "status": "GA",
+     "text": "Microsoft IQ (Work IQ, Fabric IQ, Foundry IQ, Web IQ) became generally available as an umbrella, with no standalone subscription."
+    }
+   ],
+   "links": [
+    {
+     "t": "Fabric IQ ontology overview",
+     "u": "https://learn.microsoft.com/en-us/fabric/iq/ontology/overview"
+    },
+    {
+     "t": "Graph in Microsoft Fabric",
+     "u": "https://learn.microsoft.com/en-us/fabric/graph/overview"
+    },
+    {
+     "t": "Ignite 2026 Book of News",
+     "u": "https://news.microsoft.com/events/ignite/2026/book-of-news/"
+    }
+   ],
+   "steps": [
+    "m17",
+    "m18"
+   ]
+  },
+  {
+   "id": "fabric-iq-ontology",
+   "title": "Fabric IQ ontology: still preview, getting richer",
+   "cat": "Fabric IQ",
+   "status": "Preview",
+   "date": "2026-11-17",
+   "summary": "Ontologies can now reuse Power BI measures and be drafted with AI in a proposal-first flow, and ontology context reaches GitHub Copilot in preview.",
+   "why": "Generating an ontology from a semantic model (Create an ontology) gets more valuable as measures carry over.",
+   "timeline": [
+    {
+     "date": "2026-03-16",
+     "status": "Preview",
+     "text": "FabCon Atlanta previewed more expressive ontologies, including rules."
+    },
+    {
+     "date": "2026-09-29",
+     "status": "Preview",
+     "text": "FabCon Europe: unified semantic modeling that reuses Power BI measures, with AI-assisted creation."
+    },
+    {
+     "date": "2026-11-17",
+     "status": "Preview",
+     "text": "Ignite brought ontology context to GitHub Copilot (preview). No GA announced for ontologies."
+    }
+   ],
+   "links": [
+    {
+     "t": "Ontology overview (Microsoft Learn)",
+     "u": "https://learn.microsoft.com/en-us/fabric/iq/ontology/overview"
+    },
+    {
+     "t": "What's next for Fabric IQ Ontology",
+     "u": "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/What-s-next-for-Fabric-IQ-Ontology-The-operational-context-that/ba-p/5172145"
+    }
+   ],
+   "steps": [
+    "m18",
+    "m17"
+   ]
+  },
+  {
+   "id": "fabric-iq-copilot",
+   "title": "Fabric IQ in Microsoft Copilot, Cowork and Excel",
+   "cat": "Fabric IQ",
+   "status": "GA",
+   "date": "2026-11-17",
+   "summary": "Copilot Chat and Cowork answer business questions from Power BI reports and semantic models, and Excel can build live, Fabric-connected PivotTables in preview.",
+   "why": "Queries run as the signed-in user, so item permissions and row-level security (Enforce semantic model security) still apply to AI answers.",
+   "timeline": [
+    {
+     "date": "2026-09-29",
+     "status": "GA",
+     "text": "Fabric IQ in Copilot Chat and the Cowork plugin generally available, on by default for Power BI customers."
+    },
+    {
+     "date": "2026-11-17",
+     "status": "GA",
+     "text": "Ignite: Copilot integration and semantic models in Copilot GA; Fabric IQ in Excel (Edit with Copilot) in preview."
+    }
+   ],
+   "links": [
+    {
+     "t": "Fabric IQ plugin in Cowork",
+     "u": "https://learn.microsoft.com/en-us/fabric/iq/connectors/cowork-overview"
+    },
+    {
+     "t": "Ignite 2026 Book of News",
+     "u": "https://news.microsoft.com/events/ignite/2026/book-of-news/"
+    }
+   ],
+   "steps": [
+    "m16",
+    "m14"
+   ]
+  },
+  {
+   "id": "fabric-data-agents",
+   "title": "Fabric data agents: Copilot Studio, visuals and bigger answers",
+   "cat": "Claude & agents",
+   "status": "GA",
+   "date": "2026-11-17",
+   "summary": "Data agents built in Fabric now publish to Copilot Studio and return interactive visuals, with ontology grounding and larger tabular answers in preview.",
+   "why": "A data agent is only as good as the model and ontology under it, the core of Part 4.",
+   "timeline": [
+    {
+     "date": "2026-09-29",
+     "status": "GA",
+     "text": "Data agents in Copilot Studio and interactive visualizations GA; ontology integration and deep thinking in preview."
+    },
+    {
+     "date": "2026-11-17",
+     "status": "Preview",
+     "text": "Answers up to 1,000 rows on the standard runtime in preview; data agents in Copilot listed as coming soon."
+    }
+   ],
+   "links": [
+    {
+     "t": "Fabric Analytics at FabCon Europe",
+     "u": "https://aka.ms/Analytics-EU26"
+    }
+   ],
+   "steps": [
+    "m16",
+    "m17"
+   ]
+  },
+  {
+   "id": "planning",
+   "title": "Planning in Fabric",
+   "cat": "Fabric IQ",
+   "status": "GA",
+   "date": "2026-09-29",
+   "summary": "Budgets, forecasts and scenarios live in Fabric's shared business context, with writeback to semantic models.",
+   "why": "Writeback turns models from read-only into planning surfaces. Design them with that in mind.",
+   "timeline": [
+    {
+     "date": "2026-07-15",
+     "status": "GA",
+     "text": "Core Planning product became generally available."
+    },
+    {
+     "date": "2026-09-29",
+     "status": "Preview",
+     "text": "FabCon Europe previewed a native planning engine, signed-in-identity connections and Planning sheets in org apps."
+    }
+   ],
+   "links": [
+    {
+     "t": "Planning in Microsoft Fabric",
+     "u": "https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/planning-in-microsoft-fabric-from-insight-to-action/5369552"
+    }
+   ],
+   "steps": [
+    "m17",
+    "m12"
+   ]
+  },
+  {
+   "id": "powerbi-modern-visuals",
+   "title": "Modern visual defaults for Power BI reports",
+   "cat": "Power BI",
+   "status": "Preview",
+   "date": "2026-04-21",
+   "summary": "New reports start with a Fluent 2 base theme: subtitles, uniform padding, style presets and a 1920×1080 grey canvas by default.",
+   "why": "Less formatting work per report. Older custom themes can switch back with the base theme switcher until updated.",
+   "timeline": [
+    {
+     "date": "2026-03-16",
+     "status": "Preview",
+     "text": "Modern visual defaults previewed in Power BI Desktop (turn on under Options › Preview features)."
+    },
+    {
+     "date": "2026-04-21",
+     "status": "Preview",
+     "text": "April update added a base theme switcher and fixed-size layouts for card, button slicer and list slicer visuals."
+    }
+   ],
+   "links": [
+    {
+     "t": "Deep dive: modern visual defaults",
+     "u": "https://powerbi.microsoft.com/blog/deep-dive-into-modern-visual-defaults-and-customizing-theme-improvements-preview"
+    },
+    {
+     "t": "Power BI April 2026 feature summary",
+     "u": "https://powerbi.microsoft.com/blog/power-bi-april-2026-feature-summary/"
+    }
+   ],
+   "steps": [
+    "m13"
+   ]
+  },
+  {
+   "id": "powerbi-pbir",
+   "title": "PBIR is the default report format; developer mode GA",
+   "cat": "Power BI",
+   "status": "GA",
+   "date": "2026-09-29",
+   "summary": "Reports are saved in the source-control-friendly PBIR format by default, and Power BI developer mode and project formats are generally available.",
+   "why": "The lifecycle step relies on this: PBIP plus PBIR and TMDL give clean Git diffs for both reports and models.",
+   "timeline": [
+    {
+     "date": "2026-01-15",
+     "status": "GA",
+     "text": "New reports in Desktop and the service use PBIR by default; existing reports convert when edited and saved."
+    },
+    {
+     "date": "2026-09-29",
+     "status": "GA",
+     "text": "Developer mode, the authoring plugin and project formats announced GA at FabCon Europe."
+    }
+   ],
+   "links": [
+    {
+     "t": "Power BI project reports (PBIR)",
+     "u": "https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-report"
+    }
+   ],
+   "steps": [
+    "m15"
+   ]
+  },
+  {
+   "id": "powerbi-writeback",
+   "title": "Write back from reports: translytical task flows and input slicer",
+   "cat": "Power BI",
+   "status": "GA",
+   "date": "2026-02-20",
+   "summary": "Report users can update records, add annotations and trigger actions in other systems without leaving the report; the input slicer collects typed input.",
+   "why": "Reports become two-way. Plan security and auditing for any write path.",
+   "timeline": [
+    {
+     "date": "2026-02-20",
+     "status": "GA",
+     "text": "Input slicer generally available in the February update. Translytical task flows also reached GA during 2026."
+    }
+   ],
+   "links": [
+    {
+     "t": "Power BI February 2026 feature summary",
+     "u": "https://powerbi.microsoft.com/blog/power-bi-february-2026-feature-summary"
+    }
+   ],
+   "steps": [
+    "m14"
+   ]
+  },
+  {
+   "id": "runtime-2",
+   "title": "Fabric Runtime 2.0: Spark 4.1 and Delta Lake 4.2",
+   "cat": "Data engineering",
+   "status": "GA",
+   "date": "2026-09-29",
+   "summary": "The new Spark runtime brings Spark 4.1, Delta Lake 4.2, Python 3.13 and an enhanced native engine. Workspaces must opt in.",
+   "why": "Test notebooks (Transform data using notebooks) on the new runtime before switching a production workspace.",
+   "timeline": [
+    {
+     "date": "2026-09-29",
+     "status": "GA",
+     "text": "Generally available at FabCon Europe, alongside GA of materialized lake views."
+    }
+   ],
+   "links": [
+    {
+     "t": "Runtime 2.0 (Microsoft Learn)",
+     "u": "https://learn.microsoft.com/en-us/fabric/data-engineering/runtime-2-0"
+    }
+   ],
+   "steps": [
+    "m09",
+    "m03"
+   ]
+  },
+  {
+   "id": "warehouse-speed",
+   "title": "Faster warehouses: result-set caching and GPU acceleration",
+   "cat": "Data warehouse",
+   "status": "GA",
+   "date": "2026-09-29",
+   "summary": "Repeated eligible SELECT queries reuse cached results automatically, and a one-click GPU-accelerated warehouse is in preview for high-concurrency workloads.",
+   "why": "Caching is on by default and invalidates when data changes, so dashboards on a warehouse get faster with no code change.",
+   "timeline": [
+    {
+     "date": "2026-06-02",
+     "status": "Preview",
+     "text": "GPU-accelerated Fabric Data Warehouse in early access at Build."
+    },
+    {
+     "date": "2026-09-29",
+     "status": "GA",
+     "text": "Result-set caching GA; GPU acceleration moved to public preview; SQL query editor productivity improvements GA."
+    }
+   ],
+   "links": [
+    {
+     "t": "Result-set caching",
+     "u": "https://learn.microsoft.com/en-us/fabric/data-warehouse/result-set-caching"
+    },
+    {
+     "t": "SQL query editor",
+     "u": "https://learn.microsoft.com/en-us/fabric/data-warehouse/sql-query-editor"
+    }
+   ],
+   "steps": [
+    "m04",
+    "m10"
+   ]
+  },
+  {
+   "id": "data-factory-fabcon",
+   "title": "Data Factory: dbt jobs, BigQuery mirroring and a modern Power Query editor",
+   "cat": "Data integration",
+   "status": "GA",
+   "date": "2026-09-29",
+   "summary": "Run dbt inside Fabric, mirror Google BigQuery into OneLake, and try a new Power Query editor and a one-way Dataflow Gen1-to-Gen2 upgrade wizard in preview.",
+   "why": "More ingestion choices to weigh when choosing between shortcuts, mirroring and copies (Discover and connect to data in OneLake).",
+   "timeline": [
+    {
+     "date": "2026-09-29",
+     "status": "GA",
+     "text": "dbt jobs, BigQuery mirroring, change data feeds and Copy job enhancements GA; modern Power Query editor and upgrade wizard in preview."
+    }
+   ],
+   "links": [
+    {
+     "t": "What's new in Data Factory (FabCon)",
+     "u": "https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/fabconsqlcon-barcelona-2026-what%E2%80%99s-new-in-fabric-data-factory/5369551"
+    },
+    {
+     "t": "Mirroring Google BigQuery",
+     "u": "https://learn.microsoft.com/en-us/fabric/mirroring/google-bigquery"
+    },
+    {
+     "t": "Dataflow Gen2 upgrade wizard",
+     "u": "https://learn.microsoft.com/en-us/fabric/data-factory/migrate-to-dataflow-gen2-using-upgrade-wizard"
+    }
+   ],
+   "steps": [
+    "m08",
+    "m02"
+   ]
+  },
+  {
+   "id": "rti-fabcon",
+   "title": "Real-Time Intelligence: business events and an Eventhouse MCP server",
+   "cat": "Real-Time",
+   "status": "GA",
+   "date": "2026-09-29",
+   "summary": "Business events in Real-Time hub, faster eventhouse shortcuts and self-tuning are GA; a hosted Eventhouse MCP server and Copilot in RTI are in preview.",
+   "why": "Agents can now query eventhouse data in natural language, which makes clean KQL tables (Real-Time Intelligence) matter more.",
+   "timeline": [
+    {
+     "date": "2026-09-29",
+     "status": "GA",
+     "text": "Announced at FabCon Europe with mixed GA and preview components."
+    }
+   ],
+   "links": [
+    {
+     "t": "Eventhouse remote MCP",
+     "u": "https://learn.microsoft.com/en-us/fabric/real-time-intelligence/mcp-remote-eventhouse"
+    },
+    {
+     "t": "RTI and IQ at FabCon",
+     "u": "https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/trusted-ai-starts-with-microsoft-fabric-real-time-intelligence-and-iq/5369528"
+    }
+   ],
+   "steps": [
+    "m05"
+   ]
+  },
+  {
+   "id": "capacity-controls",
+   "title": "Capacity overage, bigger SKUs and surge protection",
+   "cat": "Platform",
+   "status": "GA",
+   "date": "2026-09-29",
+   "summary": "Capacity overage bills eligible excess usage at three times the pay-as-you-go rate (it is not a spending cap), F4096 and F8192 SKUs are GA, and workspace-level surge protection is in preview.",
+   "why": "Know how a busy capacity behaves before a refresh storm hits your Direct Lake models.",
+   "timeline": [
+    {
+     "date": "2026-09-29",
+     "status": "GA",
+     "text": "Overage, larger SKUs and Capacity Metrics app improvements GA; F0 on-demand billing announced in preview."
+    }
+   ],
+   "links": [
+    {
+     "t": "Capacity overage",
+     "u": "https://learn.microsoft.com/en-us/fabric/enterprise/capacity-overage-overview"
+    },
+    {
+     "t": "Surge protection",
+     "u": "https://learn.microsoft.com/en-us/fabric/enterprise/surge-protection"
+    },
+    {
+     "t": "Capacity Metrics app",
+     "u": "https://learn.microsoft.com/en-us/fabric/enterprise/metrics-app"
+    }
+   ],
+   "steps": [
+    "m01"
+   ]
+  },
+  {
+   "id": "governance-fabcon",
+   "title": "Governance: Fabric policies, expanded OneLake catalog and deployment plans",
+   "cat": "Governance",
+   "status": "Preview",
+   "date": "2026-09-29",
+   "summary": "Attribute-based policies, a wider Govern experience in the OneLake catalog, YAML-backed deployment plans and more Git integration options.",
+   "why": "Extends the lifecycle and governance steps: governance and release management are getting more automated.",
+   "timeline": [
+    {
+     "date": "2026-09-29",
+     "status": "Preview",
+     "text": "Policies and deployment plans in preview; expanded Govern discovery and Git integration enhancements GA."
+    }
+   ],
+   "links": [
+    {
+     "t": "Policies in Fabric",
+     "u": "https://learn.microsoft.com/en-us/fabric/governance/fabric-policies-overview"
+    },
+    {
+     "t": "OneLake catalog overview",
+     "u": "https://learn.microsoft.com/en-us/fabric/governance/onelake-catalog-overview"
+    },
+    {
+     "t": "Build, deploy and govern at scale",
+     "u": "https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/build-deploy-and-govern-microsoft-fabric-at-scale/5369145"
+    }
+   ],
+   "steps": [
+    "m21",
+    "m15"
+   ]
+  }
+ ]
+}
