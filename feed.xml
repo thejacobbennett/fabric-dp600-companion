@@ -4,7 +4,47 @@
   <title>Fabric Learning Hub: Latest</title>
   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#latest</link>
   <description>Microsoft Fabric feature news, one item per feature; updates to a feature appear as a new item marked (updated).</description>
-  <lastBuildDate>Sat, 28 Nov 2026 12:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Sun, 13 Dec 2026 12:00:00 GMT</lastBuildDate>
+  <item>
+   <title>[Preview] Fabric IQ ontology: still preview, getting richer (updated)</title>
+   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-fabric-iq-ontology</link>
+   <guid isPermaLink="false">fabric-iq-ontology@2026-12-10</guid>
+   <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+   <category>Fabric IQ</category>
+   <description>Ontologies can reuse Power BI measures, be drafted with AI in a proposal-first flow, feed context to GitHub Copilot, and now be shared read-only with other organizations, all in preview. Latest: IQ Sharing (preview) lets a producer share an ontology with another organization: the recipient gets a read-only copy bound to the producer's lakehouse data, which is shared alongside it and never copied. Shares need an expiry date and the recipient's capacity pays for queries. For learners: Generating an ontology from a semantic model (Create an ontology) gets more valuable as measures carry over.</description>
+  </item>
+  <item>
+   <title>[GA] Fabric data agents: Copilot Studio, visuals and bigger answers (updated)</title>
+   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-fabric-data-agents</link>
+   <guid isPermaLink="false">fabric-data-agents@2026-12-09</guid>
+   <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
+   <category>Claude &amp; agents</category>
+   <description>Data agents built in Fabric publish to Copilot Studio, return interactive visuals, write smarter SQL and DAX (GA), and can reuse trusted query templates in preview. Latest: Query templates (preview, Preview runtime) let authors save parameterized SQL, DAX or KQL examples that the agent fills in and runs for matching questions, with a reported 20-30% latency cut. Advanced NL2SQL and multi-step DAX generation became GA in November. For learners: A data agent is only as good as the model and ontology under it, the core of Part 4.</description>
+  </item>
+  <item>
+   <title>[GA] Outbound access protection reaches Real-Time Intelligence and Graph</title>
+   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-outbound-access-protection</link>
+   <guid isPermaLink="false">outbound-access-protection@2026-12-08</guid>
+   <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
+   <category>Governance</category>
+   <description>Workspace outbound access protection, which blocks connections to destinations an admin hasn't approved, now covers Eventhouse, KQL querysets, Activator, Real-Time Dashboards, Fabric Maps and Graph. Mirrored catalogs and Snowflake databases are in preview. Latest: OAP for Real-Time Intelligence items and Graph generally available; mirrored catalogs and Snowflake databases in preview; ontology, AWS mirrored Databricks and dbt jobs planned. For learners: It is a workspace-level control against data exfiltration, part of the network security picture behind securing data access in Fabric.</description>
+  </item>
+  <item>
+   <title>[GA] Fabric IQ in Microsoft Copilot, Cowork and Excel (updated)</title>
+   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-fabric-iq-copilot</link>
+   <guid isPermaLink="false">fabric-iq-copilot@2026-12-07</guid>
+   <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+   <category>Fabric IQ</category>
+   <description>Copilot Chat and Cowork answer business questions from Power BI reports and semantic models, Excel can build Fabric-connected PivotTables in preview, and Microsoft Copilot is replacing the standalone Power BI Copilot. Latest: Standalone Power BI Copilot retires on January 15, 2027 in favor of Microsoft Copilot in Power BI and Fabric (preview), which becomes the default on December 18, 2026 and is opening to users without a Copilot Premium license. Copilot inside Power BI reports is not affected. For learners: Queries run as the signed-in user, so item permissions and row-level security (Enforce semantic model security) still apply to AI answers.</description>
+  </item>
+  <item>
+   <title>[GA] Capacity overage, bigger SKUs and surge protection (updated)</title>
+   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-capacity-controls</link>
+   <guid isPermaLink="false">capacity-controls@2026-11-20</guid>
+   <pubDate>Fri, 20 Nov 2026 12:00:00 GMT</pubDate>
+   <category>Platform</category>
+   <description>Capacity overage bills eligible excess usage at three times the pay-as-you-go rate (it is not a spending cap), F4096 and F8192 SKUs are GA, and workspace-level surge protection is in preview. Latest: On-demand billing (preview) is now documented in detail: enabled categories run outside the shared capacity on Azure meters, on an F2+ capacity or a zero-provisioned F0. Data Warehouse compute is billed at 1.3x pay-as-you-go with per-workspace CU ceilings and rolling 24-hour spend limits that are not hard caps. For learners: Know how a busy capacity behaves before a refresh storm hits your Direct Lake models.</description>
+  </item>
   <item>
    <title>[Preview] Fabric IQ connector for Claude</title>
    <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-claude-fabric-iq-connector</link>
@@ -54,28 +94,20 @@
    <description>Fabric IQ, the shared business-context layer for people and AI agents, is GA. Graph and operations agents are GA, Planning is GA, and the ontology item is still in preview. Latest: Microsoft IQ (Work IQ, Fabric IQ, Foundry IQ, Web IQ) became generally available as an umbrella, with no standalone subscription. For learners: Part 4 of the DP-600 track teaches this workload. Know which parts are production-ready before you design on them.</description>
   </item>
   <item>
-   <title>[Preview] Fabric IQ ontology: still preview, getting richer (updated)</title>
-   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-fabric-iq-ontology</link>
-   <guid isPermaLink="false">fabric-iq-ontology@2026-11-17</guid>
+   <title>[Preview] Power Query inside Fabric notebooks</title>
+   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-notebook-powerquery</link>
+   <guid isPermaLink="false">notebook-powerquery@2026-11-17</guid>
    <pubDate>Tue, 17 Nov 2026 12:00:00 GMT</pubDate>
-   <category>Fabric IQ</category>
-   <description>Ontologies can now reuse Power BI measures and be drafted with AI in a proposal-first flow, and ontology context reaches GitHub Copilot in preview. Latest: Ignite brought ontology context to GitHub Copilot (preview). No GA announced for ontologies. For learners: Generating an ontology from a semantic model (Create an ontology) gets more valuable as measures carry over.</description>
+   <category>Data engineering</category>
+   <description>A new notebookutils.powerquery module runs M queries from a notebook over existing connections, including on-premises sources behind a gateway. It is read-only at launch. Latest: Announced in preview in the November feature summary, alongside GA of Mapping Data Flow transforms in Dataflow Gen2. For learners: It links two DP-600 skills, Dataflows Gen2 (Power Query) and notebooks, so a notebook can reach sources that used to need a dataflow.</description>
   </item>
   <item>
-   <title>[GA] Fabric IQ in Microsoft Copilot, Cowork and Excel (updated)</title>
-   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-fabric-iq-copilot</link>
-   <guid isPermaLink="false">fabric-iq-copilot@2026-11-17</guid>
+   <title>[GA] New metadata sync for SQL analytics endpoints</title>
+   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-sql-endpoint-metadata-sync</link>
+   <guid isPermaLink="false">sql-endpoint-metadata-sync@2026-11-17</guid>
    <pubDate>Tue, 17 Nov 2026 12:00:00 GMT</pubDate>
-   <category>Fabric IQ</category>
-   <description>Copilot Chat and Cowork answer business questions from Power BI reports and semantic models, and Excel can build live, Fabric-connected PivotTables in preview. Latest: Ignite: Copilot integration and semantic models in Copilot GA; Fabric IQ in Excel (Edit with Copilot) in preview. For learners: Queries run as the signed-in user, so item permissions and row-level security (Enforce semantic model security) still apply to AI answers.</description>
-  </item>
-  <item>
-   <title>[GA] Fabric data agents: Copilot Studio, visuals and bigger answers (updated)</title>
-   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-fabric-data-agents</link>
-   <guid isPermaLink="false">fabric-data-agents@2026-11-17</guid>
-   <pubDate>Tue, 17 Nov 2026 12:00:00 GMT</pubDate>
-   <category>Claude &amp; agents</category>
-   <description>Data agents built in Fabric now publish to Copilot Studio and return interactive visuals, with ontology grounding and larger tabular answers in preview. Latest: Answers up to 1,000 rows on the standard runtime in preview; data agents in Copilot listed as coming soon. For learners: A data agent is only as good as the model and ontology under it, the core of Part 4.</description>
+   <category>Data warehouse</category>
+   <description>A rebuilt metadata sync makes lakehouse and mirrored Delta tables queryable through the SQL analytics endpoint within seconds, refreshing on demand when a query finds stale data. New workspaces get it by default; existing endpoints upgrade through new REST APIs in preview. Latest: GA in the November feature summary, on by default for new workspaces; preflight and upgrade APIs for existing endpoints in preview. Multi-part Delta checkpoints are not supported. For learners: It removes the classic 'my new lakehouse rows don't show up in SQL yet' delay that trips up people learning lakehouse and T-SQL querying.</description>
   </item>
   <item>
    <title>[GA] Chat with semantic models from Claude today: Fabric IQ MCP server</title>
@@ -83,7 +115,7 @@
    <guid isPermaLink="false">claude-fabric-iq-mcp@2026-09-29</guid>
    <pubDate>Tue, 29 Sep 2026 12:00:00 GMT</pubDate>
    <category>Claude &amp; agents</category>
-   <description>Microsoft&#x27;s hosted Fabric IQ MCP server lets Claude find reports and models, read schemas, search values and run DAX, read-only. You add it to Claude as a custom connector. Latest: Fabric IQ MCP endpoint generally available, announced at FabCon Europe in Barcelona. For learners: This is the route that works now, before the one-click connector ships. Microsoft recommends Fabric IQ MCP for asking questions and the Authoring server only for changing models. Setup needs an admin to register a Microsoft Entra app, because Claude can&#x27;t register itself.</description>
+   <description>Microsoft's hosted Fabric IQ MCP server lets Claude find reports and models, read schemas, search values and run DAX, read-only. You add it to Claude as a custom connector. Latest: Fabric IQ MCP endpoint generally available, announced at FabCon Europe in Barcelona. For learners: This is the route that works now, before the one-click connector ships. Microsoft recommends Fabric IQ MCP for asking questions and the Authoring server only for changing models. Setup needs an admin to register a Microsoft Entra app, because Claude can't register itself.</description>
   </item>
   <item>
    <title>[GA] Build and edit semantic models with Claude: Power BI Authoring MCP and Skills for Fabric (updated)</title>
@@ -91,7 +123,7 @@
    <guid isPermaLink="false">claude-powerbi-authoring@2026-09-29</guid>
    <pubDate>Tue, 29 Sep 2026 12:00:00 GMT</pubDate>
    <category>Claude &amp; agents</category>
-   <description>Agents such as Claude Code can now create and change tables, measures, relationships and roles in semantic models, using Microsoft&#x27;s Power BI Authoring MCP server and the powerbi-authoring plugin from the Skills for Fabric marketplace. Latest: Local Authoring MCP server (Power BI Desktop, PBIP and TMDL files; Windows only) generally available; hosted server for Fabric workspaces in preview. For learners: Pairs naturally with PBIP and Git (Manage the semantic model lifecycle): let the agent edit TMDL, then review the diff. Microsoft&#x27;s own advice is to back up a model before giving an agent write access.</description>
+   <description>Agents such as Claude Code can now create and change tables, measures, relationships and roles in semantic models, using Microsoft's Power BI Authoring MCP server and the powerbi-authoring plugin from the Skills for Fabric marketplace. Latest: Local Authoring MCP server (Power BI Desktop, PBIP and TMDL files; Windows only) generally available; hosted server for Fabric workspaces in preview. For learners: Pairs naturally with PBIP and Git (Manage the semantic model lifecycle): let the agent edit TMDL, then review the diff. Microsoft's own advice is to back up a model before giving an agent write access.</description>
   </item>
   <item>
    <title>[GA] Planning in Fabric (updated)</title>
@@ -99,7 +131,7 @@
    <guid isPermaLink="false">planning@2026-09-29</guid>
    <pubDate>Tue, 29 Sep 2026 12:00:00 GMT</pubDate>
    <category>Fabric IQ</category>
-   <description>Budgets, forecasts and scenarios live in Fabric&#x27;s shared business context, with writeback to semantic models. Latest: FabCon Europe previewed a native planning engine, signed-in-identity connections and Planning sheets in org apps. For learners: Writeback turns models from read-only into planning surfaces. Design them with that in mind.</description>
+   <description>Budgets, forecasts and scenarios live in Fabric's shared business context, with writeback to semantic models. Latest: FabCon Europe previewed a native planning engine, signed-in-identity connections and Planning sheets in org apps. For learners: Writeback turns models from read-only into planning surfaces. Design them with that in mind.</description>
   </item>
   <item>
    <title>[GA] PBIR is the default report format; developer mode GA (updated)</title>
@@ -140,14 +172,6 @@
    <pubDate>Tue, 29 Sep 2026 12:00:00 GMT</pubDate>
    <category>Real-Time</category>
    <description>Business events in Real-Time hub, faster eventhouse shortcuts and self-tuning are GA; a hosted Eventhouse MCP server and Copilot in RTI are in preview. Latest: Announced at FabCon Europe with mixed GA and preview components. For learners: Agents can now query eventhouse data in natural language, which makes clean KQL tables (Real-Time Intelligence) matter more.</description>
-  </item>
-  <item>
-   <title>[GA] Capacity overage, bigger SKUs and surge protection</title>
-   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-capacity-controls</link>
-   <guid isPermaLink="false">capacity-controls@2026-09-29</guid>
-   <pubDate>Tue, 29 Sep 2026 12:00:00 GMT</pubDate>
-   <category>Platform</category>
-   <description>Capacity overage bills eligible excess usage at three times the pay-as-you-go rate (it is not a spending cap), F4096 and F8192 SKUs are GA, and workspace-level surge protection is in preview. Latest: Overage, larger SKUs and Capacity Metrics app improvements GA; F0 on-demand billing announced in preview. For learners: Know how a busy capacity behaves before a refresh storm hits your Direct Lake models.</description>
   </item>
   <item>
    <title>[Preview] Governance: Fabric policies, expanded OneLake catalog and deployment plans</title>

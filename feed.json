@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28",
+ "updated": "2026-12-13",
  "rules": "One post per feature (id). New news about an existing feature is added to that post's timeline and the post's date moves up; it is never posted twice. Multifaceted topics (Claude integration, Fabric apps) are split into separate features. Sources: Microsoft (news.microsoft.com, Fabric and Power BI blogs, Microsoft Learn) are authoritative for status and dates. Community blogs and public LinkedIn posts can surface news and add detail, are tagged k='community', and never set status alone.",
  "posts": [
   {
@@ -299,8 +299,8 @@
    "title": "Fabric IQ ontology: still preview, getting richer",
    "cat": "Fabric IQ",
    "status": "Preview",
-   "date": "2026-11-17",
-   "summary": "Ontologies can now reuse Power BI measures and be drafted with AI in a proposal-first flow, and ontology context reaches GitHub Copilot in preview.",
+   "date": "2026-12-10",
+   "summary": "Ontologies can reuse Power BI measures, be drafted with AI in a proposal-first flow, feed context to GitHub Copilot, and now be shared read-only with other organizations, all in preview.",
    "why": "Generating an ontology from a semantic model (Create an ontology) gets more valuable as measures carry over.",
    "timeline": [
     {
@@ -317,6 +317,11 @@
      "date": "2026-11-17",
      "status": "Preview",
      "text": "Ignite brought ontology context to GitHub Copilot (preview). No GA announced for ontologies."
+    },
+    {
+     "date": "2026-12-10",
+     "status": "Preview",
+     "text": "IQ Sharing (preview) lets a producer share an ontology with another organization: the recipient gets a read-only copy bound to the producer's lakehouse data, which is shared alongside it and never copied. Shares need an expiry date and the recipient's capacity pays for queries."
     }
    ],
    "links": [
@@ -327,6 +332,10 @@
     {
      "t": "What's next for Fabric IQ Ontology",
      "u": "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/What-s-next-for-Fabric-IQ-Ontology-The-operational-context-that/ba-p/5172145"
+    },
+    {
+     "t": "Share ontologies across organizations with IQ Sharing (preview)",
+     "u": "https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/share-ontologies-across-organizations-with-iq-sharing-preview/5464304"
     }
    ],
    "steps": [
@@ -339,8 +348,8 @@
    "title": "Fabric IQ in Microsoft Copilot, Cowork and Excel",
    "cat": "Fabric IQ",
    "status": "GA",
-   "date": "2026-11-17",
-   "summary": "Copilot Chat and Cowork answer business questions from Power BI reports and semantic models, and Excel can build live, Fabric-connected PivotTables in preview.",
+   "date": "2026-12-07",
+   "summary": "Copilot Chat and Cowork answer business questions from Power BI reports and semantic models, Excel can build Fabric-connected PivotTables in preview, and Microsoft Copilot is replacing the standalone Power BI Copilot.",
    "why": "Queries run as the signed-in user, so item permissions and row-level security (Enforce semantic model security) still apply to AI answers.",
    "timeline": [
     {
@@ -352,6 +361,11 @@
      "date": "2026-11-17",
      "status": "GA",
      "text": "Ignite: Copilot integration and semantic models in Copilot GA; Fabric IQ in Excel (Edit with Copilot) in preview."
+    },
+    {
+     "date": "2026-12-07",
+     "status": "Preview",
+     "text": "Standalone Power BI Copilot retires on January 15, 2027 in favor of Microsoft Copilot in Power BI and Fabric (preview), which becomes the default on December 18, 2026 and is opening to users without a Copilot Premium license. Copilot inside Power BI reports is not affected."
     }
    ],
    "links": [
@@ -362,6 +376,10 @@
     {
      "t": "Ignite 2026 Book of News",
      "u": "https://news.microsoft.com/events/ignite/2026/book-of-news/"
+    },
+    {
+     "t": "Retiring standalone Power BI Copilot in favor of Microsoft Copilot (preview)",
+     "u": "https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/retiring-standalone-power-bi-copilot-in-favor-of-microsoft-copilot-preview/5454486"
     }
    ],
    "steps": [
@@ -374,8 +392,8 @@
    "title": "Fabric data agents: Copilot Studio, visuals and bigger answers",
    "cat": "Claude & agents",
    "status": "GA",
-   "date": "2026-11-17",
-   "summary": "Data agents built in Fabric now publish to Copilot Studio and return interactive visuals, with ontology grounding and larger tabular answers in preview.",
+   "date": "2026-12-09",
+   "summary": "Data agents built in Fabric publish to Copilot Studio, return interactive visuals, write smarter SQL and DAX (GA), and can reuse trusted query templates in preview.",
    "why": "A data agent is only as good as the model and ontology under it, the core of Part 4.",
    "timeline": [
     {
@@ -387,12 +405,25 @@
      "date": "2026-11-17",
      "status": "Preview",
      "text": "Answers up to 1,000 rows on the standard runtime in preview; data agents in Copilot listed as coming soon."
+    },
+    {
+     "date": "2026-12-09",
+     "status": "Preview",
+     "text": "Query templates (preview, Preview runtime) let authors save parameterized SQL, DAX or KQL examples that the agent fills in and runs for matching questions, with a reported 20-30% latency cut. Advanced NL2SQL and multi-step DAX generation became GA in November."
     }
    ],
    "links": [
     {
      "t": "Fabric Analytics at FabCon Europe",
      "u": "https://aka.ms/Analytics-EU26"
+    },
+    {
+     "t": "Query templates in Fabric data agents",
+     "u": "https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/query-templates-in-fabric-data-agents-faster-more-consistent-answers-for-sql-and/5462763"
+    },
+    {
+     "t": "Fabric November 2026 Feature Summary",
+     "u": "https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/fabric-november-2026-feature-summary/5414311"
     }
    ],
    "steps": [
@@ -547,6 +578,32 @@
    ]
   },
   {
+   "id": "notebook-powerquery",
+   "title": "Power Query inside Fabric notebooks",
+   "cat": "Data engineering",
+   "status": "Preview",
+   "date": "2026-11-17",
+   "summary": "A new notebookutils.powerquery module runs M queries from a notebook over existing connections, including on-premises sources behind a gateway. It is read-only at launch.",
+   "why": "It links two DP-600 skills, Dataflows Gen2 (Power Query) and notebooks, so a notebook can reach sources that used to need a dataflow.",
+   "timeline": [
+    {
+     "date": "2026-11-17",
+     "status": "Preview",
+     "text": "Announced in preview in the November feature summary, alongside GA of Mapping Data Flow transforms in Dataflow Gen2."
+    }
+   ],
+   "links": [
+    {
+     "t": "Fabric November 2026 Feature Summary",
+     "u": "https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/fabric-november-2026-feature-summary/5414311"
+    }
+   ],
+   "steps": [
+    "m09",
+    "m08"
+   ]
+  },
+  {
    "id": "warehouse-speed",
    "title": "Faster warehouses: result-set caching and GPU acceleration",
    "cat": "Data warehouse",
@@ -577,6 +634,37 @@
     }
    ],
    "steps": [
+    "m04",
+    "m10"
+   ]
+  },
+  {
+   "id": "sql-endpoint-metadata-sync",
+   "title": "New metadata sync for SQL analytics endpoints",
+   "cat": "Data warehouse",
+   "status": "GA",
+   "date": "2026-11-17",
+   "summary": "A rebuilt metadata sync makes lakehouse and mirrored Delta tables queryable through the SQL analytics endpoint within seconds, refreshing on demand when a query finds stale data. New workspaces get it by default; existing endpoints upgrade through new REST APIs in preview.",
+   "why": "It removes the classic 'my new lakehouse rows don't show up in SQL yet' delay that trips up people learning lakehouse and T-SQL querying.",
+   "timeline": [
+    {
+     "date": "2026-11-17",
+     "status": "GA",
+     "text": "GA in the November feature summary, on by default for new workspaces; preflight and upgrade APIs for existing endpoints in preview. Multi-part Delta checkpoints are not supported."
+    }
+   ],
+   "links": [
+    {
+     "t": "Fabric November 2026 Feature Summary",
+     "u": "https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/fabric-november-2026-feature-summary/5414311"
+    },
+    {
+     "t": "SQL analytics endpoint metadata sync",
+     "u": "https://learn.microsoft.com/en-us/fabric/data-engineering/sql-analytics-endpoint-metadata-sync"
+    }
+   ],
+   "steps": [
+    "m03",
     "m04",
     "m10"
    ]
@@ -649,7 +737,7 @@
    "title": "Capacity overage, bigger SKUs and surge protection",
    "cat": "Platform",
    "status": "GA",
-   "date": "2026-09-29",
+   "date": "2026-11-20",
    "summary": "Capacity overage bills eligible excess usage at three times the pay-as-you-go rate (it is not a spending cap), F4096 and F8192 SKUs are GA, and workspace-level surge protection is in preview.",
    "why": "Know how a busy capacity behaves before a refresh storm hits your Direct Lake models.",
    "timeline": [
@@ -657,6 +745,11 @@
      "date": "2026-09-29",
      "status": "GA",
      "text": "Overage, larger SKUs and Capacity Metrics app improvements GA; F0 on-demand billing announced in preview."
+    },
+    {
+     "date": "2026-11-20",
+     "status": "Preview",
+     "text": "On-demand billing (preview) is now documented in detail: enabled categories run outside the shared capacity on Azure meters, on an F2+ capacity or a zero-provisioned F0. Data Warehouse compute is billed at 1.3x pay-as-you-go with per-workspace CU ceilings and rolling 24-hour spend limits that are not hard caps."
     }
    ],
    "links": [
@@ -671,6 +764,14 @@
     {
      "t": "Capacity Metrics app",
      "u": "https://learn.microsoft.com/en-us/fabric/enterprise/metrics-app"
+    },
+    {
+     "t": "On-demand billing overview (preview)",
+     "u": "https://learn.microsoft.com/en-us/fabric/enterprise/on-demand-billing"
+    },
+    {
+     "t": "On-demand billing for Data Warehouse (preview)",
+     "u": "https://learn.microsoft.com/en-us/fabric/data-warehouse/on-demand-billing"
     }
    ],
    "steps": [
@@ -709,6 +810,32 @@
    "steps": [
     "m21",
     "m15"
+   ]
+  },
+  {
+   "id": "outbound-access-protection",
+   "title": "Outbound access protection reaches Real-Time Intelligence and Graph",
+   "cat": "Governance",
+   "status": "GA",
+   "date": "2026-12-08",
+   "summary": "Workspace outbound access protection, which blocks connections to destinations an admin hasn't approved, now covers Eventhouse, KQL querysets, Activator, Real-Time Dashboards, Fabric Maps and Graph. Mirrored catalogs and Snowflake databases are in preview.",
+   "why": "It is a workspace-level control against data exfiltration, part of the network security picture behind securing data access in Fabric.",
+   "timeline": [
+    {
+     "date": "2026-12-08",
+     "status": "GA",
+     "text": "OAP for Real-Time Intelligence items and Graph generally available; mirrored catalogs and Snowflake databases in preview; ontology, AWS mirrored Databricks and dbt jobs planned."
+    }
+   ],
+   "links": [
+    {
+     "t": "Outbound Access Protection expands to more workloads",
+     "u": "https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/strengthening-security-in-microsoft-fabric-outbound-access-protection-expands-to/5454801"
+    }
+   ],
+   "steps": [
+    "m19",
+    "m21"
    ]
   }
  ]
