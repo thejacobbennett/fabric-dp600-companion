@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "rules": "One post per feature (id). New news about an existing feature is added to that post's timeline and the post's date moves up; it is never posted twice. Multifaceted topics (Claude integration, Fabric apps) are split into separate features. Sources: Microsoft (news.microsoft.com, Fabric and Power BI blogs, Microsoft Learn) are authoritative for status and dates. Community blogs and public LinkedIn posts can surface news and add detail, are tagged k='community', and never set status alone.",
  "posts": [
   {
@@ -392,8 +392,8 @@
    "title": "Fabric data agents: Copilot Studio, visuals and bigger answers",
    "cat": "Claude & agents",
    "status": "GA",
-   "date": "2026-12-09",
-   "summary": "Data agents built in Fabric publish to Copilot Studio, return interactive visuals, write smarter SQL and DAX (GA), and can reuse trusted query templates in preview.",
+   "date": "2026-12-10",
+   "summary": "Data agents built in Fabric publish to Copilot Studio, return interactive visuals, write smarter SQL and DAX, and accept topic-based instructions and schema descriptions (GA), and can reuse trusted query templates in preview.",
    "why": "A data agent is only as good as the model and ontology under it, the core of Part 4.",
    "timeline": [
     {
@@ -410,6 +410,11 @@
      "date": "2026-12-09",
      "status": "Preview",
      "text": "Query templates (preview, Preview runtime) let authors save parameterized SQL, DAX or KQL examples that the agent fills in and runs for matching questions, with a reported 20-30% latency cut. Advanced NL2SQL and multi-step DAX generation became GA in November."
+    },
+    {
+     "date": "2026-12-10",
+     "status": "GA",
+     "text": "Topics (large instruction sets split by subject, with only the relevant sections passed to SQL generation) and schema object descriptions (plain-language business context for tables and columns) are listed as generally available on the standard runtime in Microsoft Learn's December what's-new; until now they needed the preview runtime."
     }
    ],
    "links": [
@@ -424,6 +429,14 @@
     {
      "t": "Fabric November 2026 Feature Summary",
      "u": "https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/fabric-november-2026-feature-summary/5414311"
+    },
+    {
+     "t": "Data agent topics (Microsoft Learn)",
+     "u": "https://learn.microsoft.com/en-us/fabric/data-science/data-agent-topics"
+    },
+    {
+     "t": "What's new in Microsoft Fabric",
+     "u": "https://learn.microsoft.com/en-us/fabric/fundamentals/whats-new"
     }
    ],
    "steps": [
