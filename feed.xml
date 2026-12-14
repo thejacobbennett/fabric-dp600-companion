@@ -4,7 +4,7 @@
   <title>Fabric Learning Hub: Latest</title>
   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#latest</link>
   <description>Microsoft Fabric feature news, one item per feature; updates to a feature appear as a new item marked (updated).</description>
-  <lastBuildDate>Sun, 13 Dec 2026 12:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 14 Dec 2026 12:00:00 GMT</lastBuildDate>
   <item>
    <title>[Preview] Fabric IQ ontology: still preview, getting richer (updated)</title>
    <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-fabric-iq-ontology</link>
@@ -16,10 +16,10 @@
   <item>
    <title>[GA] Fabric data agents: Copilot Studio, visuals and bigger answers (updated)</title>
    <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-fabric-data-agents</link>
-   <guid isPermaLink="false">fabric-data-agents@2026-12-09</guid>
-   <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
+   <guid isPermaLink="false">fabric-data-agents@2026-12-10</guid>
+   <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
    <category>Claude &amp; agents</category>
-   <description>Data agents built in Fabric publish to Copilot Studio, return interactive visuals, write smarter SQL and DAX (GA), and can reuse trusted query templates in preview. Latest: Query templates (preview, Preview runtime) let authors save parameterized SQL, DAX or KQL examples that the agent fills in and runs for matching questions, with a reported 20-30% latency cut. Advanced NL2SQL and multi-step DAX generation became GA in November. For learners: A data agent is only as good as the model and ontology under it, the core of Part 4.</description>
+   <description>Data agents built in Fabric publish to Copilot Studio, return interactive visuals, write smarter SQL and DAX, and accept topic-based instructions and schema descriptions (GA), and can reuse trusted query templates in preview. Latest: Topics (large instruction sets split by subject, with only the relevant sections passed to SQL generation) and schema object descriptions (plain-language business context for tables and columns) are listed as generally available on the standard runtime in Microsoft Learn's December what's-new; until now they needed the preview runtime. For learners: A data agent is only as good as the model and ontology under it, the core of Part 4.</description>
   </item>
   <item>
    <title>[GA] Outbound access protection reaches Real-Time Intelligence and Graph</title>
