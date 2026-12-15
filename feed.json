@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "rules": "One post per feature (id). New news about an existing feature is added to that post's timeline and the post's date moves up; it is never posted twice. Multifaceted topics (Claude integration, Fabric apps) are split into separate features. Sources: Microsoft (news.microsoft.com, Fabric and Power BI blogs, Microsoft Learn) are authoritative for status and dates. Community blogs and public LinkedIn posts can surface news and add detail, are tagged k='community', and never set status alone.",
  "posts": [
   {
@@ -72,8 +72,8 @@
    "title": "Build and edit semantic models with Claude: Power BI Authoring MCP and Skills for Fabric",
    "cat": "Claude & agents",
    "status": "GA",
-   "date": "2026-09-29",
-   "summary": "Agents such as Claude Code can now create and change tables, measures, relationships and roles in semantic models, using Microsoft's Power BI Authoring MCP server and the powerbi-authoring plugin from the Skills for Fabric marketplace.",
+   "date": "2026-12-10",
+   "summary": "Agents such as Claude Code can now create and change tables, measures, relationships and roles in semantic models, using Microsoft's Power BI Authoring MCP server and the powerbi-authoring plugin from the Skills for Fabric marketplace. Power BI Desktop can now open a PBIP project straight in VS Code with that plugin installed.",
    "why": "Pairs naturally with PBIP and Git (Manage the semantic model lifecycle): let the agent edit TMDL, then review the diff. Microsoft's own advice is to back up a model before giving an agent write access.",
    "timeline": [
     {
@@ -85,6 +85,11 @@
      "date": "2026-09-29",
      "status": "GA",
      "text": "Local Authoring MCP server (Power BI Desktop, PBIP and TMDL files; Windows only) generally available; hosted server for Fabric workspaces in preview."
+    },
+    {
+     "date": "2026-12-10",
+     "status": "GA",
+     "text": "Power BI Desktop gains an Open in VS Code launcher for PBIP projects: it installs the Power BI Authoring plugin from Skills for Fabric on first use and passes the report and model context to GitHub Copilot. Desktop also now detects and reloads PBIP files changed outside it (GA)."
     }
    ],
    "links": [
@@ -103,6 +108,10 @@
     {
      "t": "powerbi-modeling-mcp on GitHub",
      "u": "https://github.com/microsoft/powerbi-modeling-mcp"
+    },
+    {
+     "t": "Agentic Analytics Launcher in Power BI Desktop",
+     "u": "https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/agentic-analytics-launcher-from-power-bi-desktop-with-vs-code/5438369"
     }
    ],
    "steps": [
@@ -721,7 +730,7 @@
    "title": "Real-Time Intelligence: business events and an Eventhouse MCP server",
    "cat": "Real-Time",
    "status": "GA",
-   "date": "2026-09-29",
+   "date": "2026-12-14",
    "summary": "Business events in Real-Time hub, faster eventhouse shortcuts and self-tuning are GA; a hosted Eventhouse MCP server and Copilot in RTI are in preview.",
    "why": "Agents can now query eventhouse data in natural language, which makes clean KQL tables (Real-Time Intelligence) matter more.",
    "timeline": [
@@ -729,6 +738,11 @@
      "date": "2026-09-29",
      "status": "GA",
      "text": "Announced at FabCon Europe with mixed GA and preview components."
+    },
+    {
+     "date": "2026-12-14",
+     "status": "GA",
+     "text": "Publishing business events from a User Data Function is generally available: from Real-Time hub, Fabric creates and deploys a UDF tied to the event schema set, with a generated publish function and sample payload, so code can raise events for Activator, Eventstream or Eventhouse without an eventing SDK."
     }
    ],
    "links": [
@@ -739,6 +753,10 @@
     {
      "t": "RTI and IQ at FabCon",
      "u": "https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/trusted-ai-starts-with-microsoft-fabric-real-time-intelligence-and-iq/5369528"
+    },
+    {
+     "t": "Publish business events from a UDF (GA)",
+     "u": "https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/create-a-user-data-function-to-publish-business-events-from-real-time-hub-genera/5410769"
     }
    ],
    "steps": [
@@ -849,6 +867,68 @@
    "steps": [
     "m19",
     "m21"
+   ]
+  },
+  {
+   "id": "onelake-iceberg-interop",
+   "title": "OneLake and Apache Iceberg: path rewriting for shortcuts is GA",
+   "cat": "Platform",
+   "status": "GA",
+   "date": "2026-12-14",
+   "summary": "Iceberg readers such as Snowflake or PyIceberg can now read Iceberg tables through OneLake shortcuts, because OneLake rewrites the absolute file paths in Iceberg metadata at read time without copying or changing the source. Microsoft also outlined its open-lakehouse roadmap: Iceberg and Delta virtualization, catalog federation and Ossie-based semantic views in Fabric IQ.",
+   "why": "Shortcuts and open table formats are core OneLake ideas; this shows one copy of data serving Fabric and non-Fabric engines alike.",
+   "timeline": [
+    {
+     "date": "2026-12-14",
+     "status": "GA",
+     "text": "Iceberg path rewriting for OneLake table shortcuts generally available; needs a valid connection to the source and OneLake permissions. Published alongside an open-lakehouse roadmap post covering Iceberg, Apache Polaris and Ossie."
+    }
+   ],
+   "links": [
+    {
+     "t": "Iceberg path rewriting for OneLake shortcuts (GA)",
+     "u": "https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/iceberg-path-rewriting-for-onelake-shortcuts-generally-available/5464414"
+    },
+    {
+     "t": "OneLake and the open lakehouse",
+     "u": "https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/onelake-and-the-open-lakehouse-celebrating-progress-and-whats-next-for-apache-ic/5465560"
+    }
+   ],
+   "steps": [
+    "m02",
+    "m03",
+    "m06"
+   ]
+  },
+  {
+   "id": "powerbi-r-python-visuals-retirement",
+   "title": "R and Python visuals retire from Power BI in May 2027",
+   "cat": "Power BI",
+   "status": "Coming soon",
+   "date": "2026-11-09",
+   "summary": "R and Python visuals, including R-powered custom visuals, stop working in published reports in May 2027 and will be removed from future Power BI Desktop versions. Python scripts in Power Query are not affected; Microsoft suggests built-in or custom visuals, Fabric notebooks or Fabric apps instead.",
+   "why": "If a report relies on script visuals, plan the rebuild now; moving the logic into the model or a notebook fits the DP-600 approach anyway.",
+   "timeline": [
+    {
+     "date": "2026-11-09",
+     "status": "Coming soon",
+     "text": "Retirement announced for May 2027; there is no automatic migration. Reported by ProBI: these visuals already show blank in Embed for your customers and Publish to web."
+    }
+   ],
+   "links": [
+    {
+     "t": "Script visuals overview (Learn)",
+     "u": "https://learn.microsoft.com/en-us/power-bi/create-reports/script-visuals-overview"
+    },
+    {
+     "t": "ProBI: finding and replacing R and Python visuals",
+     "u": "https://probi.dk/blog/r-and-python-visuals-retirement-power-bi",
+     "k": "community"
+    }
+   ],
+   "steps": [
+    "m09",
+    "m13"
    ]
   }
  ]
