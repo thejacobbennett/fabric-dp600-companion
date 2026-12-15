@@ -4,7 +4,31 @@
   <title>Fabric Learning Hub: Latest</title>
   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#latest</link>
   <description>Microsoft Fabric feature news, one item per feature; updates to a feature appear as a new item marked (updated).</description>
-  <lastBuildDate>Mon, 14 Dec 2026 12:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Tue, 15 Dec 2026 12:00:00 GMT</lastBuildDate>
+  <item>
+   <title>[GA] Real-Time Intelligence: business events and an Eventhouse MCP server (updated)</title>
+   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-rti-fabcon</link>
+   <guid isPermaLink="false">rti-fabcon@2026-12-14</guid>
+   <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+   <category>Real-Time</category>
+   <description>Business events in Real-Time hub, faster eventhouse shortcuts and self-tuning are GA; a hosted Eventhouse MCP server and Copilot in RTI are in preview. Latest: Publishing business events from a User Data Function is generally available: from Real-Time hub, Fabric creates and deploys a UDF tied to the event schema set, with a generated publish function and sample payload, so code can raise events for Activator, Eventstream or Eventhouse without an eventing SDK. For learners: Agents can now query eventhouse data in natural language, which makes clean KQL tables (Real-Time Intelligence) matter more.</description>
+  </item>
+  <item>
+   <title>[GA] OneLake and Apache Iceberg: path rewriting for shortcuts is GA</title>
+   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-onelake-iceberg-interop</link>
+   <guid isPermaLink="false">onelake-iceberg-interop@2026-12-14</guid>
+   <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+   <category>Platform</category>
+   <description>Iceberg readers such as Snowflake or PyIceberg can now read Iceberg tables through OneLake shortcuts, because OneLake rewrites the absolute file paths in Iceberg metadata at read time without copying or changing the source. Microsoft also outlined its open-lakehouse roadmap: Iceberg and Delta virtualization, catalog federation and Ossie-based semantic views in Fabric IQ. Latest: Iceberg path rewriting for OneLake table shortcuts generally available; needs a valid connection to the source and OneLake permissions. Published alongside an open-lakehouse roadmap post covering Iceberg, Apache Polaris and Ossie. For learners: Shortcuts and open table formats are core OneLake ideas; this shows one copy of data serving Fabric and non-Fabric engines alike.</description>
+  </item>
+  <item>
+   <title>[GA] Build and edit semantic models with Claude: Power BI Authoring MCP and Skills for Fabric (updated)</title>
+   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-claude-powerbi-authoring</link>
+   <guid isPermaLink="false">claude-powerbi-authoring@2026-12-10</guid>
+   <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+   <category>Claude &amp; agents</category>
+   <description>Agents such as Claude Code can now create and change tables, measures, relationships and roles in semantic models, using Microsoft's Power BI Authoring MCP server and the powerbi-authoring plugin from the Skills for Fabric marketplace. Power BI Desktop can now open a PBIP project straight in VS Code with that plugin installed. Latest: Power BI Desktop gains an Open in VS Code launcher for PBIP projects: it installs the Power BI Authoring plugin from Skills for Fabric on first use and passes the report and model context to GitHub Copilot. Desktop also now detects and reloads PBIP files changed outside it (GA). For learners: Pairs naturally with PBIP and Git (Manage the semantic model lifecycle): let the agent edit TMDL, then review the diff. Microsoft's own advice is to back up a model before giving an agent write access.</description>
+  </item>
   <item>
    <title>[Preview] Fabric IQ ontology: still preview, getting richer (updated)</title>
    <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-fabric-iq-ontology</link>
@@ -110,20 +134,20 @@
    <description>A rebuilt metadata sync makes lakehouse and mirrored Delta tables queryable through the SQL analytics endpoint within seconds, refreshing on demand when a query finds stale data. New workspaces get it by default; existing endpoints upgrade through new REST APIs in preview. Latest: GA in the November feature summary, on by default for new workspaces; preflight and upgrade APIs for existing endpoints in preview. Multi-part Delta checkpoints are not supported. For learners: It removes the classic 'my new lakehouse rows don't show up in SQL yet' delay that trips up people learning lakehouse and T-SQL querying.</description>
   </item>
   <item>
+   <title>[Coming soon] R and Python visuals retire from Power BI in May 2027</title>
+   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-powerbi-r-python-visuals-retirement</link>
+   <guid isPermaLink="false">powerbi-r-python-visuals-retirement@2026-11-09</guid>
+   <pubDate>Mon, 09 Nov 2026 12:00:00 GMT</pubDate>
+   <category>Power BI</category>
+   <description>R and Python visuals, including R-powered custom visuals, stop working in published reports in May 2027 and will be removed from future Power BI Desktop versions. Python scripts in Power Query are not affected; Microsoft suggests built-in or custom visuals, Fabric notebooks or Fabric apps instead. Latest: Retirement announced for May 2027; there is no automatic migration. Reported by ProBI: these visuals already show blank in Embed for your customers and Publish to web. For learners: If a report relies on script visuals, plan the rebuild now; moving the logic into the model or a notebook fits the DP-600 approach anyway.</description>
+  </item>
+  <item>
    <title>[GA] Chat with semantic models from Claude today: Fabric IQ MCP server</title>
    <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-claude-fabric-iq-mcp</link>
    <guid isPermaLink="false">claude-fabric-iq-mcp@2026-09-29</guid>
    <pubDate>Tue, 29 Sep 2026 12:00:00 GMT</pubDate>
    <category>Claude &amp; agents</category>
    <description>Microsoft's hosted Fabric IQ MCP server lets Claude find reports and models, read schemas, search values and run DAX, read-only. You add it to Claude as a custom connector. Latest: Fabric IQ MCP endpoint generally available, announced at FabCon Europe in Barcelona. For learners: This is the route that works now, before the one-click connector ships. Microsoft recommends Fabric IQ MCP for asking questions and the Authoring server only for changing models. Setup needs an admin to register a Microsoft Entra app, because Claude can't register itself.</description>
-  </item>
-  <item>
-   <title>[GA] Build and edit semantic models with Claude: Power BI Authoring MCP and Skills for Fabric (updated)</title>
-   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-claude-powerbi-authoring</link>
-   <guid isPermaLink="false">claude-powerbi-authoring@2026-09-29</guid>
-   <pubDate>Tue, 29 Sep 2026 12:00:00 GMT</pubDate>
-   <category>Claude &amp; agents</category>
-   <description>Agents such as Claude Code can now create and change tables, measures, relationships and roles in semantic models, using Microsoft's Power BI Authoring MCP server and the powerbi-authoring plugin from the Skills for Fabric marketplace. Latest: Local Authoring MCP server (Power BI Desktop, PBIP and TMDL files; Windows only) generally available; hosted server for Fabric workspaces in preview. For learners: Pairs naturally with PBIP and Git (Manage the semantic model lifecycle): let the agent edit TMDL, then review the diff. Microsoft's own advice is to back up a model before giving an agent write access.</description>
   </item>
   <item>
    <title>[GA] Planning in Fabric (updated)</title>
@@ -164,14 +188,6 @@
    <pubDate>Tue, 29 Sep 2026 12:00:00 GMT</pubDate>
    <category>Data integration</category>
    <description>Run dbt inside Fabric, mirror Google BigQuery into OneLake, and try a new Power Query editor and a one-way Dataflow Gen1-to-Gen2 upgrade wizard in preview. Latest: dbt jobs, BigQuery mirroring, change data feeds and Copy job enhancements GA; modern Power Query editor and upgrade wizard in preview. For learners: More ingestion choices to weigh when choosing between shortcuts, mirroring and copies (Discover and connect to data in OneLake).</description>
-  </item>
-  <item>
-   <title>[GA] Real-Time Intelligence: business events and an Eventhouse MCP server</title>
-   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-rti-fabcon</link>
-   <guid isPermaLink="false">rti-fabcon@2026-09-29</guid>
-   <pubDate>Tue, 29 Sep 2026 12:00:00 GMT</pubDate>
-   <category>Real-Time</category>
-   <description>Business events in Real-Time hub, faster eventhouse shortcuts and self-tuning are GA; a hosted Eventhouse MCP server and Copilot in RTI are in preview. Latest: Announced at FabCon Europe with mixed GA and preview components. For learners: Agents can now query eventhouse data in natural language, which makes clean KQL tables (Real-Time Intelligence) matter more.</description>
   </item>
   <item>
    <title>[Preview] Governance: Fabric policies, expanded OneLake catalog and deployment plans</title>
