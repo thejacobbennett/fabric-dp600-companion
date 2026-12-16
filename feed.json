@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "rules": "One post per feature (id). New news about an existing feature is added to that post's timeline and the post's date moves up; it is never posted twice. Multifaceted topics (Claude integration, Fabric apps) are split into separate features. Sources: Microsoft (news.microsoft.com, Fabric and Power BI blogs, Microsoft Learn) are authoritative for status and dates. Community blogs and public LinkedIn posts can surface news and add detail, are tagged k='community', and never set status alone.",
  "posts": [
   {
@@ -38,7 +38,7 @@
    "title": "Chat with semantic models from Claude today: Fabric IQ MCP server",
    "cat": "Claude & agents",
    "status": "GA",
-   "date": "2026-09-29",
+   "date": "2026-12-15",
    "summary": "Microsoft's hosted Fabric IQ MCP server lets Claude find reports and models, read schemas, search values and run DAX, read-only. You add it to Claude as a custom connector.",
    "why": "This is the route that works now, before the one-click connector ships. Microsoft recommends Fabric IQ MCP for asking questions and the Authoring server only for changing models. Setup needs an admin to register a Microsoft Entra app, because Claude can't register itself.",
    "timeline": [
@@ -46,6 +46,11 @@
      "date": "2026-09-29",
      "status": "GA",
      "text": "Fabric IQ MCP endpoint generally available, announced at FabCon Europe in Barcelona."
+    },
+    {
+     "date": "2026-12-15",
+     "status": "GA",
+     "text": "Coming later in December: a REST API setting lets model owners decide per semantic model whether read-only users can reach it through Copilot and Microsoft's remote MCP tools. A tenant-wide default follows; models without their own setting inherit it, so owners should switch access on explicitly for models they want to keep reachable."
     }
    ],
    "links": [
@@ -60,6 +65,10 @@
     {
      "t": "Use with external clients",
      "u": "https://learn.microsoft.com/en-us/power-bi/developer/mcp/remote-mcp-server-external-clients"
+    },
+    {
+     "t": "Power BI December 2026 feature summary",
+     "u": "https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/power-bi-december-2026-feature-summary/5452242"
     }
    ],
    "steps": [
@@ -357,7 +366,7 @@
    "title": "Fabric IQ in Microsoft Copilot, Cowork and Excel",
    "cat": "Fabric IQ",
    "status": "GA",
-   "date": "2026-12-07",
+   "date": "2026-12-15",
    "summary": "Copilot Chat and Cowork answer business questions from Power BI reports and semantic models, Excel can build Fabric-connected PivotTables in preview, and Microsoft Copilot is replacing the standalone Power BI Copilot.",
    "why": "Queries run as the signed-in user, so item permissions and row-level security (Enforce semantic model security) still apply to AI answers.",
    "timeline": [
@@ -375,6 +384,11 @@
      "date": "2026-12-07",
      "status": "Preview",
      "text": "Standalone Power BI Copilot retires on January 15, 2027 in favor of Microsoft Copilot in Power BI and Fabric (preview), which becomes the default on December 18, 2026 and is opening to users without a Copilot Premium license. Copilot inside Power BI reports is not affected."
+    },
+    {
+     "date": "2026-12-15",
+     "status": "GA",
+     "text": "Power BI December update: Fabric IQ is now GA in the report Copilot pane, and later in December it becomes the default experience there (with an option to switch back), the pane reopens when users return to a report, and the Copilot button gets a new icon and ribbon spot."
     }
    ],
    "links": [
@@ -389,6 +403,10 @@
     {
      "t": "Retiring standalone Power BI Copilot in favor of Microsoft Copilot (preview)",
      "u": "https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/retiring-standalone-power-bi-copilot-in-favor-of-microsoft-copilot-preview/5454486"
+    },
+    {
+     "t": "Power BI December 2026 feature summary",
+     "u": "https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/power-bi-december-2026-feature-summary/5452242"
     }
    ],
    "steps": [
@@ -523,7 +541,7 @@
    "title": "PBIR is the default report format; developer mode GA",
    "cat": "Power BI",
    "status": "GA",
-   "date": "2026-09-29",
+   "date": "2026-12-15",
    "summary": "Reports are saved in the source-control-friendly PBIR format by default, and Power BI developer mode and project formats are generally available.",
    "why": "The lifecycle step relies on this: PBIP plus PBIR and TMDL give clean Git diffs for both reports and models.",
    "timeline": [
@@ -536,12 +554,21 @@
      "date": "2026-09-29",
      "status": "GA",
      "text": "Developer mode, the authoring plugin and project formats announced GA at FabCon Europe."
+    },
+    {
+     "date": "2026-12-15",
+     "status": "GA",
+     "text": "December update lists TMDL view on the web (edit published semantic models in the browser) and CI/CD for reports through Git integration and deployment pipelines as generally available, and Desktop now detects and reloads PBIP changes made outside it."
     }
    ],
    "links": [
     {
      "t": "Power BI project reports (PBIR)",
      "u": "https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-report"
+    },
+    {
+     "t": "Power BI December 2026 feature summary",
+     "u": "https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/power-bi-december-2026-feature-summary/5452242"
     }
    ],
    "steps": [
@@ -929,6 +956,84 @@
    "steps": [
     "m09",
     "m13"
+   ]
+  },
+  {
+   "id": "onelake-catalog-federation",
+   "title": "OneLake catalog federation (mirrored catalogs) is GA",
+   "cat": "Platform",
+   "status": "GA",
+   "date": "2026-12-15",
+   "summary": "A Mirrored Catalog item connects an external catalog such as AWS Glue, Dremio, Google's lakehouse catalog, Azure Monitor or AVEVA CONNECT to OneLake, turning each chosen table into a shortcut without copying data. Iceberg tables appear as Delta, so the SQL analytics endpoint, Spark, semantic models and data agents can query them.",
+   "why": "It extends the OneLake shortcut idea from storage paths to whole catalogs, a useful pattern when choosing how to bring external data into Fabric.",
+   "timeline": [
+    {
+     "date": "2026-12-15",
+     "status": "GA",
+     "text": "Generally available. Sync runs on a schedule or on demand rather than on events, credentials are vended per read by the source catalog, and OneLake caching is available for S3, ADLS and GCS locations."
+    }
+   ],
+   "links": [
+    {
+     "t": "How we designed Catalog Federation in OneLake (GA)",
+     "u": "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Bring-your-catalog-not-your-data-How-we-designed-Catalog/ba-p/5464636"
+    }
+   ],
+   "steps": [
+    "m02",
+    "m06"
+   ]
+  },
+  {
+   "id": "eventstream-event-classification",
+   "title": "Schema-aware eventstreams route mixed events to separate tables",
+   "cat": "Real-Time",
+   "status": "Preview",
+   "date": "2026-12-15",
+   "summary": "Event classification lets one schema-aware eventstream group incoming events by a classifier field such as eventType, infer a schema for each type, and send each type to its own Eventhouse or Lakehouse table with the SQL operator.",
+   "why": "Mixed-event streams no longer need splitting upstream, which simplifies the ingestion designs covered in Real-Time Intelligence.",
+   "timeline": [
+    {
+     "date": "2026-12-15",
+     "status": "Preview",
+     "text": "Released in preview. Pick a low-cardinality classifier; events missing it stay untyped, new types still need their own routing and table, and inferred schemas complement rather than replace registered event schema sets."
+    }
+   ],
+   "links": [
+    {
+     "t": "One stream to many tables: schema-aware eventstreams (Preview)",
+     "u": "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/One-stream-to-many-tables-Simplifying-event-routing-with-Schema/ba-p/5466591"
+    }
+   ],
+   "steps": [
+    "m05"
+   ]
+  },
+  {
+   "id": "directlake-calculated-columns",
+   "title": "Calculated columns in Direct Lake models, including per-user columns",
+   "cat": "Power BI",
+   "status": "GA",
+   "date": "2026-12-15",
+   "summary": "Direct Lake on OneLake models can now have calculated columns using the user context expression type, which are worked out at query time with functions like USERPRINCIPALNAME() or USERCULTURE() instead of being stored.",
+   "why": "Calculated columns used to be a reason to avoid Direct Lake; these per-user columns respect row- and object-level security and are set in model properties or TMDL.",
+   "timeline": [
+    {
+     "date": "2026-12-15",
+     "status": "GA",
+     "text": "Generally available in the Power BI December update; standard (stored) calculated column expressions are still not supported in Direct Lake on OneLake."
+    }
+   ],
+   "links": [
+    {
+     "t": "Power BI December 2026 feature summary",
+     "u": "https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/power-bi-december-2026-feature-summary/5452242"
+    }
+   ],
+   "steps": [
+    "m11",
+    "m12",
+    "m14"
    ]
   }
  ]
