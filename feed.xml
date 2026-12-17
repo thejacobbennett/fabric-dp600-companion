@@ -4,7 +4,7 @@
   <title>Fabric Learning Hub: Latest</title>
   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#latest</link>
   <description>Microsoft Fabric feature news, one item per feature; updates to a feature appear as a new item marked (updated).</description>
-  <lastBuildDate>Wed, 16 Dec 2026 12:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 17 Dec 2026 12:00:00 GMT</lastBuildDate>
   <item>
    <title>[GA] Chat with semantic models from Claude today: Fabric IQ MCP server (updated)</title>
    <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-claude-fabric-iq-mcp</link>
@@ -100,6 +100,14 @@
    <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
    <category>Governance</category>
    <description>Workspace outbound access protection, which blocks connections to destinations an admin hasn't approved, now covers Eventhouse, KQL querysets, Activator, Real-Time Dashboards, Fabric Maps and Graph. Mirrored catalogs and Snowflake databases are in preview. Latest: OAP for Real-Time Intelligence items and Graph generally available; mirrored catalogs and Snowflake databases in preview; ontology, AWS mirrored Databricks and dbt jobs planned. For learners: It is a workspace-level control against data exfiltration, part of the network security picture behind securing data access in Fabric.</description>
+  </item>
+  <item>
+   <title>[Preview] Azure Event Hubs shortcuts for eventstreams</title>
+   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-eventhubs-shortcuts</link>
+   <guid isPermaLink="false">eventhubs-shortcuts@2026-12-08</guid>
+   <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
+   <category>Real-Time</category>
+   <description>A shortcut makes an event hub you already own the default stream of a Fabric eventstream, so events are not copied a second time as they are with the Event Hubs source connector. The event hub stays in Azure under your own access controls. Latest: Released in preview. Needs the event hub and the workspace in the same Entra tenant, a namespace with public network access, one namespace per workspace and one approved shortcut per event hub; no other source can be added while the shortcut exists, and Custom app and Spark notebook destinations aren't supported yet. For learners: It shows how OneLake-style shortcuts are spreading to streaming data, an option to weigh when designing Real-Time Intelligence ingestion.</description>
   </item>
   <item>
    <title>[GA] Capacity overage, bigger SKUs and surge protection (updated)</title>
