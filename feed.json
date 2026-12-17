@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "rules": "One post per feature (id). New news about an existing feature is added to that post's timeline and the post's date moves up; it is never posted twice. Multifaceted topics (Claude integration, Fabric apps) are split into separate features. Sources: Microsoft (news.microsoft.com, Fabric and Power BI blogs, Microsoft Learn) are authoritative for status and dates. Community blogs and public LinkedIn posts can surface news and add detail, are tagged k='community', and never set status alone.",
  "posts": [
   {
@@ -96,6 +96,11 @@
      "text": "Local Authoring MCP server (Power BI Desktop, PBIP and TMDL files; Windows only) generally available; hosted server for Fabric workspaces in preview."
     },
     {
+     "date": "2026-12-04",
+     "status": "GA",
+     "text": "A Message Center notice (MC1579699, Dec 4) says the tenant setting 'Users can use the Power BI Model Context Protocol server endpoint', which lets AI clients reach semantic models through the Authoring MCP server, becomes on by default for tenants that never set it, rolling out early to mid-January 2027. Admins who want to block or scope it should set it now."
+    },
+    {
      "date": "2026-12-10",
      "status": "GA",
      "text": "Power BI Desktop gains an Open in VS Code launcher for PBIP projects: it installs the Power BI Authoring plugin from Skills for Fabric on first use and passes the report and model context to GitHub Copilot. Desktop also now detects and reloads PBIP files changed outside it (GA)."
@@ -121,6 +126,11 @@
     {
      "t": "Agentic Analytics Launcher in Power BI Desktop",
      "u": "https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/agentic-analytics-launcher-from-power-bi-desktop-with-vs-code/5438369"
+    },
+    {
+     "t": "MC1579699: Power BI MCP server endpoint tenant setting enabled by default (Message Center mirror)",
+     "u": "https://mc.merill.net/message/MC1579699",
+     "k": "community"
     }
    ],
    "steps": [
@@ -1034,6 +1044,32 @@
     "m11",
     "m12",
     "m14"
+   ]
+  },
+  {
+   "id": "eventhubs-shortcuts",
+   "title": "Azure Event Hubs shortcuts for eventstreams",
+   "cat": "Real-Time",
+   "status": "Preview",
+   "date": "2026-12-08",
+   "summary": "A shortcut makes an event hub you already own the default stream of a Fabric eventstream, so events are not copied a second time as they are with the Event Hubs source connector. The event hub stays in Azure under your own access controls.",
+   "why": "It shows how OneLake-style shortcuts are spreading to streaming data, an option to weigh when designing Real-Time Intelligence ingestion.",
+   "timeline": [
+    {
+     "date": "2026-12-08",
+     "status": "Preview",
+     "text": "Released in preview. Needs the event hub and the workspace in the same Entra tenant, a namespace with public network access, one namespace per workspace and one approved shortcut per event hub; no other source can be added while the shortcut exists, and Custom app and Spark notebook destinations aren't supported yet."
+    }
+   ],
+   "links": [
+    {
+     "t": "Azure Event Hubs shortcuts to Fabric eventstreams (Preview)",
+     "u": "https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/azure-event-hubs-shortcuts-to-fabric-eventstreams-preview/5436803"
+    }
+   ],
+   "steps": [
+    "m05",
+    "m02"
    ]
   }
  ]
