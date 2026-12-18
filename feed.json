@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "rules": "One post per feature (id). New news about an existing feature is added to that post's timeline and the post's date moves up; it is never posted twice. Multifaceted topics (Claude integration, Fabric apps) are split into separate features. Sources: Microsoft (news.microsoft.com, Fabric and Power BI blogs, Microsoft Learn) are authoritative for status and dates. Community blogs and public LinkedIn posts can surface news and add detail, are tagged k='community', and never set status alone.",
  "posts": [
   {
@@ -188,8 +188,8 @@
    "title": "Power BI data apps (the “Modern Report Builder”)",
    "cat": "Power BI",
    "status": "Preview",
-   "date": "2026-11-17",
-   "summary": "Describe an app in natural language in Power BI Desktop and get an interactive app on a semantic model that can take input, update records and write back to the source.",
+   "date": "2026-12-15",
+   "summary": "Describe an app in natural language in Power BI Desktop and an agent builds an interactive Fabric app on your semantic models that can take input and write back. The December preview ships it as Power BI Desktop for Apps.",
    "why": "Reports start to become applications. Not to be confused with Power BI Report Builder for paginated reports.",
    "timeline": [
     {
@@ -201,6 +201,11 @@
      "date": "2026-11-17",
      "status": "Preview",
      "text": "Ignite announced Power BI custom data apps in preview for Pro customers in Power BI Desktop. This appears to be the same capability under its product name."
+    },
+    {
+     "date": "2026-12-15",
+     "status": "Preview",
+     "text": "Power BI Desktop for Apps (preview, turn on under Options › Preview features): describe an app in chat, connect a semantic model hosted in the Power BI service, and an agent builds a Fabric app next to the chat for you to refine and publish to a Pro or Fabric-capacity workspace. Builders need Build permission on each model; viewers need app access plus Read on each model."
     }
    ],
    "links": [
@@ -211,6 +216,10 @@
     {
      "t": "Ignite 2026 Book of News",
      "u": "https://news.microsoft.com/events/ignite/2026/book-of-news/"
+    },
+    {
+     "t": "Build apps from your semantic models with Power BI Desktop for Apps (Preview)",
+     "u": "https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/build-apps-from-your-semantic-models-with-power-bi-desktop-for-apps-preview/5464415"
     }
    ],
    "steps": [
@@ -851,7 +860,7 @@
    "title": "Governance: Fabric policies, expanded OneLake catalog and deployment plans",
    "cat": "Governance",
    "status": "Preview",
-   "date": "2026-09-29",
+   "date": "2026-12-17",
    "summary": "Attribute-based policies, a wider Govern experience in the OneLake catalog, YAML-backed deployment plans and more Git integration options.",
    "why": "Extends the lifecycle and governance steps: governance and release management are getting more automated.",
    "timeline": [
@@ -859,6 +868,11 @@
      "date": "2026-09-29",
      "status": "Preview",
      "text": "Policies and deployment plans in preview; expanded Govern discovery and Git integration enhancements GA."
+    },
+    {
+     "date": "2026-12-17",
+     "status": "Preview",
+     "text": "A planning guide for Fabric policies (preview) shows capacity-scoped policy sets with an 'Allow item creation' policy (Allow all, Blocked or Advanced allow-lists), deployment through the policies REST API, and limits of 50 rules per policy and 50 workspace IDs per condition. Policies only restrict item creation; they never grant workspace access."
     }
    ],
    "links": [
@@ -873,6 +887,10 @@
     {
      "t": "Build, deploy and govern at scale",
      "u": "https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/build-deploy-and-govern-microsoft-fabric-at-scale/5369145"
+    },
+    {
+     "t": "Plan your Fabric governance architecture with policies (Preview)",
+     "u": "https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/plan-your-fabric-governance-architecture-with-policies-preview/5467448"
     }
    ],
    "steps": [
@@ -1070,6 +1088,32 @@
    "steps": [
     "m05",
     "m02"
+   ]
+  },
+  {
+   "id": "project-osmos",
+   "title": "Project Osmos: a data engineering agent for Fabric",
+   "cat": "Data engineering",
+   "status": "Preview",
+   "date": "2026-12-17",
+   "summary": "Project Osmos is an agent in preview that carries out data engineering tasks in Fabric, such as consolidating and reconciling data with Spark. Microsoft published benchmark trials showing where its output was accepted and where it fell short.",
+   "why": "Agents can now write pipelines for you, so checking their output (relationships, exceptions, not just row counts) becomes a core data engineering skill.",
+   "timeline": [
+    {
+     "date": "2026-12-17",
+     "status": "Preview",
+     "text": "Microsoft benchmarked three internal trials on an F64 capacity with Runtime 2.0: one accepted (customer consolidation passed all 25 checks), one rejected (a finance close left far too many exceptions), one excluded. Capacity use was about 30 CU-hours, with language model usage metered separately; Microsoft stresses these are selected trials, not a success rate."
+    }
+   ],
+   "links": [
+    {
+     "t": "Beyond row counts: Benchmarking Project Osmos (Preview)",
+     "u": "https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/beyond-row-counts-benchmarking-project-osmos-preview/5465905"
+    }
+   ],
+   "steps": [
+    "m03",
+    "m09"
    ]
   }
  ]
