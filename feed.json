@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "rules": "One post per feature (id). New news about an existing feature is added to that post's timeline and the post's date moves up; it is never posted twice. Multifaceted topics (Claude integration, Fabric apps) are split into separate features. Sources: Microsoft (news.microsoft.com, Fabric and Power BI blogs, Microsoft Learn) are authoritative for status and dates. Community blogs and public LinkedIn posts can surface news and add detail, are tagged k='community', and never set status alone.",
  "posts": [
   {
@@ -742,7 +742,7 @@
    "title": "Data Factory: dbt jobs, BigQuery mirroring and a modern Power Query editor",
    "cat": "Data integration",
    "status": "GA",
-   "date": "2026-09-29",
+   "date": "2026-12-16",
    "summary": "Run dbt inside Fabric, mirror Google BigQuery into OneLake, and try a new Power Query editor and a one-way Dataflow Gen1-to-Gen2 upgrade wizard in preview.",
    "why": "More ingestion choices to weigh when choosing between shortcuts, mirroring and copies (Discover and connect to data in OneLake).",
    "timeline": [
@@ -750,6 +750,11 @@
      "date": "2026-09-29",
      "status": "GA",
      "text": "dbt jobs, BigQuery mirroring, change data feeds and Copy job enhancements GA; modern Power Query editor and upgrade wizard in preview."
+    },
+    {
+     "date": "2026-12-16",
+     "status": "Preview",
+     "text": "The new Power Query editor preview in Power BI Desktop opens much faster after the December update (a Microsoft test with 30 queries went from about 70 to 32 seconds), and the Applied steps gear icon can reopen supported connector dialogs. Folding indicators and the query plan remain Power Query Online features."
     }
    ],
    "links": [
@@ -764,6 +769,10 @@
     {
      "t": "Dataflow Gen2 upgrade wizard",
      "u": "https://learn.microsoft.com/en-us/fabric/data-factory/migrate-to-dataflow-gen2-using-upgrade-wizard"
+    },
+    {
+     "t": "Power Query Corner: how your query runs",
+     "u": "https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/power-query-corner-understand-how-your-power-query-query-runs/5446785"
     }
    ],
    "steps": [
