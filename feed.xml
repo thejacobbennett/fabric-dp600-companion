@@ -4,7 +4,7 @@
   <title>Fabric Learning Hub: Latest</title>
   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#latest</link>
   <description>Microsoft Fabric feature news, one item per feature; updates to a feature appear as a new item marked (updated).</description>
-  <lastBuildDate>Sat, 19 Dec 2026 12:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Sun, 20 Dec 2026 12:00:00 GMT</lastBuildDate>
   <item>
    <title>[Preview] Governance: Fabric policies, expanded OneLake catalog and deployment plans (updated)</title>
    <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-governance-fabcon</link>
@@ -20,6 +20,14 @@
    <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
    <category>Data engineering</category>
    <description>Project Osmos is an agent in preview that carries out data engineering tasks in Fabric, such as consolidating and reconciling data with Spark. Microsoft published benchmark trials showing where its output was accepted and where it fell short. Latest: Microsoft benchmarked three internal trials on an F64 capacity with Runtime 2.0: one accepted (customer consolidation passed all 25 checks), one rejected (a finance close left far too many exceptions), one excluded. Capacity use was about 30 CU-hours, with language model usage metered separately; Microsoft stresses these are selected trials, not a success rate. For learners: Agents can now write pipelines for you, so checking their output (relationships, exceptions, not just row counts) becomes a core data engineering skill.</description>
+  </item>
+  <item>
+   <title>[GA] Data Factory: dbt jobs, BigQuery mirroring and a modern Power Query editor (updated)</title>
+   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-data-factory-fabcon</link>
+   <guid isPermaLink="false">data-factory-fabcon@2026-12-16</guid>
+   <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
+   <category>Data integration</category>
+   <description>Run dbt inside Fabric, mirror Google BigQuery into OneLake, and try a new Power Query editor and a one-way Dataflow Gen1-to-Gen2 upgrade wizard in preview. Latest: The new Power Query editor preview in Power BI Desktop opens much faster after the December update (a Microsoft test with 30 queries went from about 70 to 32 seconds), and the Applied steps gear icon can reopen supported connector dialogs. Folding indicators and the query plan remain Power Query Online features. For learners: More ingestion choices to weigh when choosing between shortcuts, mirroring and copies (Discover and connect to data in OneLake).</description>
   </item>
   <item>
    <title>[GA] Chat with semantic models from Claude today: Fabric IQ MCP server (updated)</title>
@@ -228,14 +236,6 @@
    <pubDate>Tue, 29 Sep 2026 12:00:00 GMT</pubDate>
    <category>Data warehouse</category>
    <description>Repeated eligible SELECT queries reuse cached results automatically, and a one-click GPU-accelerated warehouse is in preview for high-concurrency workloads. Latest: Result-set caching GA; GPU acceleration moved to public preview; SQL query editor productivity improvements GA. For learners: Caching is on by default and invalidates when data changes, so dashboards on a warehouse get faster with no code change.</description>
-  </item>
-  <item>
-   <title>[GA] Data Factory: dbt jobs, BigQuery mirroring and a modern Power Query editor</title>
-   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-data-factory-fabcon</link>
-   <guid isPermaLink="false">data-factory-fabcon@2026-09-29</guid>
-   <pubDate>Tue, 29 Sep 2026 12:00:00 GMT</pubDate>
-   <category>Data integration</category>
-   <description>Run dbt inside Fabric, mirror Google BigQuery into OneLake, and try a new Power Query editor and a one-way Dataflow Gen1-to-Gen2 upgrade wizard in preview. Latest: dbt jobs, BigQuery mirroring, change data feeds and Copy job enhancements GA; modern Power Query editor and upgrade wizard in preview. For learners: More ingestion choices to weigh when choosing between shortcuts, mirroring and copies (Discover and connect to data in OneLake).</description>
   </item>
   <item>
    <title>[Preview] Modern visual defaults for Power BI reports (updated)</title>
