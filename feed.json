@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "rules": "One post per feature (id). New news about an existing feature is added to that post's timeline and the post's date moves up; it is never posted twice. Multifaceted topics (Claude integration, Fabric apps) are split into separate features. Sources: Microsoft (news.microsoft.com, Fabric and Power BI blogs, Microsoft Learn) are authoritative for status and dates. Community blogs and public LinkedIn posts can surface news and add detail, are tagged k='community', and never set status alone.",
  "posts": [
   {
@@ -1123,6 +1123,32 @@
    "steps": [
     "m03",
     "m09"
+   ]
+  },
+  {
+   "id": "on-premises-data-gateway",
+   "title": "On-premises data gateway: December 2026 release",
+   "cat": "Data integration",
+   "status": "GA",
+   "date": "2026-12-18",
+   "summary": "Gateway version 3000.346 is out with security, reliability, diagnostics and dependency updates, and it lines up with the December 2026 Power BI Desktop release.",
+   "why": "Refreshes of on-premises sources (for semantic models and Dataflows Gen2) go through the gateway, and keeping it matched to Desktop means a refresh in the service runs the same query logic you tested locally.",
+   "timeline": [
+    {
+     "date": "2026-12-18",
+     "status": "GA",
+     "text": "December release (3000.346) for standard and personal mode; Microsoft recommends upgrading. No individually named new features; the post says gateway refreshes now use the same query engine version as December Power BI Desktop."
+    }
+   ],
+   "links": [
+    {
+     "t": "On-premises data gateway December 2026 release",
+     "u": "https://community.fabric.microsoft.com/blog/fbc_fabricupdatesblogs/on-premises-data-gateway-december-2026-release/5468677"
+    }
+   ],
+   "steps": [
+    "m08",
+    "m19"
    ]
   }
  ]
