@@ -4,7 +4,15 @@
   <title>Fabric Learning Hub: Latest</title>
   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#latest</link>
   <description>Microsoft Fabric feature news, one item per feature; updates to a feature appear as a new item marked (updated).</description>
-  <lastBuildDate>Mon, 21 Dec 2026 12:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Tue, 22 Dec 2026 12:00:00 GMT</lastBuildDate>
+  <item>
+   <title>[GA] On-premises data gateway: December 2026 release</title>
+   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-on-premises-data-gateway</link>
+   <guid isPermaLink="false">on-premises-data-gateway@2026-12-18</guid>
+   <pubDate>Fri, 18 Dec 2026 12:00:00 GMT</pubDate>
+   <category>Data integration</category>
+   <description>Gateway version 3000.346 is out with security, reliability, diagnostics and dependency updates, and it lines up with the December 2026 Power BI Desktop release. Latest: December release (3000.346) for standard and personal mode; Microsoft recommends upgrading. No individually named new features; the post says gateway refreshes now use the same query engine version as December Power BI Desktop. For learners: Refreshes of on-premises sources (for semantic models and Dataflows Gen2) go through the gateway, and keeping it matched to Desktop means a refresh in the service runs the same query logic you tested locally.</description>
+  </item>
   <item>
    <title>[Preview] Governance: Fabric policies, expanded OneLake catalog and deployment plans (updated)</title>
    <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-governance-fabcon</link>
