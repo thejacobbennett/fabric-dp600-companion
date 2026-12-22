@@ -306,7 +306,7 @@ const ITEMS = [
   ['Fact table','Holds measurable events (a sale, a click) with numeric measures and foreign keys to dimensions. Usually tall and narrow.'],
   ['Dimension table','Holds descriptive attributes used to filter and group (customer, product, date). Usually short and wide.'],
   ['Grain','What one row of a fact table represents, such as one line on one order. Decide it first.'],
-  ['Star schema','A fact table in the middle, related directly to each dimension. Simple, fast, and what Power BI prefers.'],
+  ['Star schema','A fact table related directly to each dimension. The logical star does not require a radial drawing; for diagrams, use facts on the left, business dimensions above, dates below, and right-angle relationship lines.'],
   ['SELECT … JOIN','Combine a fact with its dimensions on matching keys to bring descriptions next to numbers.'],
   ['GROUP BY','Collapse rows into one per group and aggregate with SUM, COUNT, AVG, MIN or MAX.']],
  code:{lang:'T-SQL', text:'SELECT p.Category, SUM(f.SalesAmount) AS Sales\nFROM FactSales AS f\nJOIN DimProduct AS p ON f.ProductKey = p.ProductKey\nWHERE f.OrderDate >= \'2026-01-01\'\nGROUP BY p.Category\nORDER BY Sales DESC;'},
@@ -380,7 +380,7 @@ const ITEMS = [
   {q:'Data scientists need Python on images and JSON files plus Delta tables. Which store?',a:['Lakehouse','Warehouse','Eventhouse','SQL database'],c:0,why:'Lakehouses hold any file type and are written with Spark.'}]},
 
 {id:'m07', path:'p2', title:'Design dimensional models for analytics in Microsoft Fabric', short:'Dimensional', icon:'cube', slug:'design-dimensional-models-fabric', level:'Intermediate', mins:63,
- point:'Good analytics starts with a star: a fact table at a declared grain, surrounded by dimensions, with a plan for how dimension history changes.',
+ point:'Good analytics starts with a star: a fact table at a declared grain, related to dimensions, with a plan for how dimension history changes.',
  why:'Star schema, denormalization and slowly changing dimensions appear in both the "Transform data" and "semantic models" exam domains.',
  objectives:['Describe dimensional schema types for analytics','Design fact tables for business processes','Design dimension tables for descriptive attributes','Implement slowly changing dimension patterns'],
  units:['Introduction','Describe dimensional schema types','Design fact tables','Design dimension tables','Implement slowly changing dimensions','Exercise: Design and implement a dimensional model','Knowledge check','Summary'],
