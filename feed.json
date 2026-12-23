@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "rules": "One post per feature (id). New news about an existing feature is added to that post's timeline and the post's date moves up; it is never posted twice. Multifaceted topics (Claude integration, Fabric apps) are split into separate features. Sources: Microsoft (news.microsoft.com, Fabric and Power BI blogs, Microsoft Learn) are authoritative for status and dates. Community blogs and public LinkedIn posts can surface news and add detail, are tagged k='community', and never set status alone.",
  "posts": [
   {
