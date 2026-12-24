@@ -79,6 +79,10 @@ A deliberately simple stack: **static files, no server, no database, no framewor
 - **Accessible by default:** 44 px touch targets, real buttons with `aria-pressed` and `aria-current`, visible focus, color never the only signal, and motion turned off for people who ask for reduced motion.
 - **Small, descriptive commits.** See [CHANGELOG.md](CHANGELOG.md).
 
+### Sources and reproducibility
+
+Use each feature's dated source links and the official Microsoft Learn skills outline to verify release status and learning coverage. The ordering and bridge primers are editorial decisions, and time estimates are explicitly distinguished from published durations. News may lag official announcements; the checked-in `feed.json` and `feed.xml` are reproducible snapshots, not proof of uninterrupted daily collection. The scheduled research task is external to this repository, so its full collection process cannot be independently rerun here. This is not an official certification resource or a guarantee of exam readiness.
+
 ### Content principles
 
 Plain language, the point first. Study notes, primers, quiz questions and news summaries are written for this hub in its own words; objectives and unit titles come from Microsoft Learn. Preview features are labelled as preview, and anything reported only by the community says so.
