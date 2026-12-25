@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "rules": "One post per feature (id). New news about an existing feature is added to that post's timeline and the post's date moves up; it is never posted twice. Multifaceted topics (Claude integration, Fabric apps) are split into separate features. Sources: Microsoft (news.microsoft.com, Fabric and Power BI blogs, Microsoft Learn) are authoritative for status and dates. Community blogs and public LinkedIn posts can surface news and add detail, are tagged k='community', and never set status alone.",
  "posts": [
   {
@@ -970,7 +970,7 @@
    "cat": "Power BI",
    "status": "Coming soon",
    "date": "2026-11-09",
-   "summary": "R and Python visuals, including R-powered custom visuals, stop working in published reports in May 2027 and will be removed from future Power BI Desktop versions. Python scripts in Power Query are not affected; Microsoft suggests built-in or custom visuals, Fabric notebooks or Fabric apps instead.",
+   "summary": "R and Python visuals, including R-powered custom visuals, stop working in published reports in May 2027 and will be removed from future Power BI Desktop versions. Python scripts in Power Query are not affected; Microsoft's announcement suggests built-in or SDK-built custom visuals, Fabric notebooks or Fabric apps instead, and PBIP users can find affected visuals by searching report definitions for the pythonVisual and scriptVisual types.",
    "why": "If a report relies on script visuals, plan the rebuild now; moving the logic into the model or a notebook fits the DP-600 approach anyway.",
    "timeline": [
     {
@@ -980,6 +980,10 @@
     }
    ],
    "links": [
+    {
+     "t": "Announcing the retirement of R and Python visuals in Power BI",
+     "u": "https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/announcing-the-retirement-of-r-and-python-visuals-in-power-bi/5400748"
+    },
     {
      "t": "Script visuals overview (Learn)",
      "u": "https://learn.microsoft.com/en-us/power-bi/create-reports/script-visuals-overview"

@@ -4,7 +4,7 @@
   <title>Fabric Learning Hub: Latest</title>
   <link>https://thejacobbennett.github.io/fabric-dp600-companion/#latest</link>
   <description>Microsoft Fabric feature news, one item per feature; updates to a feature appear as a new item marked (updated).</description>
-  <lastBuildDate>Thu, 24 Dec 2026 12:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 25 Dec 2026 12:00:00 GMT</lastBuildDate>
   <item>
    <title>[GA] On-premises data gateway: December 2026 release</title>
    <link>https://thejacobbennett.github.io/fabric-dp600-companion/#news-on-premises-data-gateway</link>
@@ -219,7 +219,7 @@
    <guid isPermaLink="false">powerbi-r-python-visuals-retirement@2026-11-09</guid>
    <pubDate>Mon, 09 Nov 2026 12:00:00 GMT</pubDate>
    <category>Power BI</category>
-   <description>R and Python visuals, including R-powered custom visuals, stop working in published reports in May 2027 and will be removed from future Power BI Desktop versions. Python scripts in Power Query are not affected; Microsoft suggests built-in or custom visuals, Fabric notebooks or Fabric apps instead. Latest: Retirement announced for May 2027; there is no automatic migration. Reported by ProBI: these visuals already show blank in Embed for your customers and Publish to web. For learners: If a report relies on script visuals, plan the rebuild now; moving the logic into the model or a notebook fits the DP-600 approach anyway.</description>
+   <description>R and Python visuals, including R-powered custom visuals, stop working in published reports in May 2027 and will be removed from future Power BI Desktop versions. Python scripts in Power Query are not affected; Microsoft's announcement suggests built-in or SDK-built custom visuals, Fabric notebooks or Fabric apps instead, and PBIP users can find affected visuals by searching report definitions for the pythonVisual and scriptVisual types. Latest: Retirement announced for May 2027; there is no automatic migration. Reported by ProBI: these visuals already show blank in Embed for your customers and Publish to web. For learners: If a report relies on script visuals, plan the rebuild now; moving the logic into the model or a notebook fits the DP-600 approach anyway.</description>
   </item>
   <item>
    <title>[GA] Planning in Fabric (updated)</title>
