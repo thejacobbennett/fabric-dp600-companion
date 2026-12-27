@@ -2,7 +2,7 @@
 
 **A mobile-first hub for keeping up with Microsoft Fabric and learning it properly: a daily feed of feature news, a guided DP-600 study track in prerequisite order, and a searchable reference, all linked back to Microsoft Learn.**
 
-[**Live site → thejacobbennett.github.io/fabric-dp600-companion**](https://thejacobbennett.github.io/fabric-dp600-companion/) · Updated daily · No sign-up · No cookies · [RSS feed](https://thejacobbennett.github.io/fabric-dp600-companion/feed.xml)
+[**Live site → thejacobbennett.github.io/fabric-dp600-companion**](https://thejacobbennett.github.io/fabric-dp600-companion/) · Reviewed daily · No sign-up · No cookies · [RSS feed](https://thejacobbennett.github.io/fabric-dp600-companion/feed.xml)
 
 ![The Latest page: Fabric feature news with topic and status filters, and a post with its timeline, sources and related study steps](docs/screenshots/home.png)
 
@@ -16,7 +16,7 @@ Fabric Learning Hub fixes both. The news feed keeps **one post per feature** and
 
 | Area | What you can do |
 | --- | --- |
-| **Latest** (home page) | Read Fabric feature news, one post per feature, with a dated timeline of every development (sneak peek → preview → GA), sources, and a "For learners" note on why it matters. Filter by topic (Claude & agents, Apps, Power BI, Fabric IQ, Databases and more) and by status. Refreshed every morning. |
+| **Latest** (home page) | Read Fabric feature news, one post per feature, with a dated timeline of every development (sneak peek → preview → GA), sources, and a "For learners" note on why it matters. Filter by topic (Claude & agents, Apps, Power BI, Fabric IQ, Databases and more) and by status. Reviewed every morning for verified developments. |
 | **Fabric at a glance** | Ten areas of Fabric (OneLake, Data Factory, Data Engineering, Data Warehouse, Real-Time Intelligence, Power BI, Fabric IQ, AI and Claude, Apps and databases, Security and governance), each linked to the step that teaches it and to its news. |
 | **DP-600 track** | All 5 learning paths and 21 modules of Microsoft Learn course DP-600T00, plus 5 bridge primers, as one 26-step journey of about 25 hours, with time estimates per step and per part. |
 | **Study steps** | Each step has the point, why it matters, objectives, every unit linked on Microsoft Learn, key concepts with docs links, copyable SQL, KQL, DAX, PySpark or M code, a "Try this" exercise, a 2–4 question quick check, the exam skills it covers, and related news. |
@@ -44,7 +44,7 @@ More: [DP-600 track](docs/screenshots/track.png) · [Key concepts](docs/screensh
 
 ## How the news feed works
 
-The feed lives in [`feed.json`](feed.json) and is rebuilt every morning at about 5:40 am Central by a scheduled [Claude](https://claude.ai) task, which commits the new `feed.json` and `feed.xml` here. GitHub Pages publishes them a minute or two later.
+The feed lives in [`feed.json`](feed.json). A scheduled research task in Jacob's personal ChatGPT account reviews official announcements every morning at 5:40 am Central. When substantive developments are verified, it updates `feed.json` and `feed.xml` together in this repository using the personal GitHub account. GitHub Pages then publishes the changes. If nothing has changed, no new commit is needed.
 
 - **One post per feature.** Every post has a stable id (for example `fabric-apps` or `claude-fabric-iq-mcp`). News about a feature that is already in the feed becomes a new timeline entry on that post, and the post moves to the top. It is never posted twice.
 - **Multifaceted topics get separate posts** when the facets are different features: Claude integration has three (the Fabric IQ connector, the Fabric IQ MCP server, and model authoring with the Power BI Authoring MCP), and Fabric apps and Power BI data apps are separate.
@@ -92,7 +92,7 @@ Plain language, the point first. Study notes, primers, quiz questions and news s
 | Path | What it is |
 | --- | --- |
 | `index.html` | The whole app: page shell, styles, DP-600 course data, comparison guides, exam skills and logic |
-| `feed.json` | News feed data, one post per feature, updated daily |
+| `feed.json` | News feed data, one post per feature, reviewed daily |
 | `feed.xml` | RSS 2.0 version of the feed, regenerated with each update |
 | `manifest.webmanifest`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `favicon-32.png` | Home Screen icon, web app manifest and favicon |
 | `docs/screenshots/` | Images used in this README |
@@ -122,7 +122,7 @@ GitHub Pages publishes the `main` branch root. A push to `main` goes live in a m
 
 ## Credits and licenses
 
-- **Design, content and development:** [Jacob Bennett](https://github.com/thejacobbennett), with [Claude](https://claude.ai) (Anthropic) as a coding and research assistant.
+- **Design, content and development:** [Jacob Bennett](https://github.com/thejacobbennett), with historical coding and research assistance from [Claude](https://claude.ai) (Anthropic). Ongoing news-feed maintenance is scheduled through ChatGPT.
 - **Course structure, objectives and unit titles:** [Microsoft Learn course DP-600T00](https://learn.microsoft.com/en-us/training/courses/dp-600t00) and the [DP-600 study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-600). This is an independent learning aid, not affiliated with or endorsed by Microsoft.
 - **Fonts:** Sora, Inter and JetBrains Mono, SIL Open Font License, served by Google Fonts.
 
