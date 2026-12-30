@@ -9,6 +9,14 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Fabric Hub">
 <meta name="theme-color" content="#0B7A66">
+<script>
+(function(){
+ try{
+  const theme=localStorage.getItem('fabric-hub-theme');
+  if(theme==='light'||theme==='dark')document.documentElement.dataset.theme=theme;
+ }catch(e){}
+})();
+</script>
 
 <link rel="alternate" type="application/rss+xml" title="Fabric Learning Hub: Latest" href="feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,7 +62,10 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
 .sbox{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--ctl);border-radius:999px;padding:0 14px;min-height:44px}
 .sbox input{flex:1;border:0;background:none;font:16px var(--ui);color:var(--ink);outline:none;min-height:42px;width:100%}
-header .sbox{margin-left:auto;flex:0 1 380px}
+header .sbox{margin-left:auto;flex:0 1 380px;min-width:140px}
+.theme-select{flex:none;min-height:44px;border:1px solid var(--ctl);border-radius:999px;padding:0 10px;background:var(--card);color:var(--ink);font:600 13px var(--ui);cursor:pointer}
+.theme-select:hover{border-color:var(--acc)}
+@media(min-width:720px) and (max-width:899px){header .sbox{display:none}.tabs{margin-left:auto}}
 @media(max-width:719px){header .sbox{display:none}.tabs{margin-left:auto}.logo b{font-size:15px}}
 /* shared */
 main{padding:24px 0 60px}
@@ -76,7 +87,7 @@ main{padding:24px 0 60px}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .bar{height:6px;background:var(--track);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .4s}
 .icirc{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
-.icirc.sm{width:32px;height:32px}
+.icirc.sm{width:32px;height:32px}.icirc[style*="background:var(--acc)"]{color:var(--accInk)}
 svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .icirc.sm svg.i{width:17px;height:17px}
 /* learn */
@@ -128,7 +139,7 @@ pre.code{background:var(--codebg);border:1px solid var(--line);border-radius:14p
 details summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
 .stepnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}
 .stepnav .btn{flex:1 1 200px}
-.donebtn[aria-pressed=true]{background:var(--ok);color:#fff}
+.donebtn[aria-pressed=true]{background:var(--ok);color:light-dark(#fff,#0D1513)}
 .q{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg)}
 .q+.q{margin-top:12px}.q p{font-weight:600}
 .opts{display:grid;gap:8px}
@@ -149,7 +160,7 @@ details summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;alig
 .skill{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .skill:last-child{border-bottom:0}
 .tick{width:22px;height:22px;border-radius:50%;border:2px solid var(--ctl);display:grid;place-items:center;margin-top:2px}
-.tick.on{background:var(--ok);border-color:var(--ok);color:#fff}.tick svg{width:12px;height:12px;stroke-width:3}
+.tick.on{background:var(--ok);border-color:var(--ok);color:light-dark(#fff,#0D1513)}.tick svg{width:12px;height:12px;stroke-width:3}
 .guide{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit}
 .az{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 8px}
 .az a{width:32px;height:32px;display:grid;place-items:center;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px;color:var(--ink2);background:var(--soft)}
@@ -160,7 +171,8 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:center}
 footer button{border:0;background:none;color:var(--acc);font-weight:600;padding:0;min-height:44px}
 /* hub */
-@media(max-width:719px){.logo b{display:none}.tabs a{padding:8px 11px;font-size:14px}}
+@media(max-width:719px){.logo b{display:none}.tabs a{padding:8px 11px;font-size:14px}.hrow{gap:6px}.theme-select{padding:0 6px}}
+@media(max-width:359px){.tabs a{padding:8px 6px}.hrow{gap:4px}.theme-select{font-size:12px;padding:0 4px}}
 .hero{padding:6px 0 22px}.hero p.lead{font-size:18px;color:var(--ink2);max-width:60ch;margin-top:12px}
 .map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
 .wl{border-radius:16px;padding:14px;color:#fff;display:flex;flex-direction:column;gap:6px;min-height:150px}
@@ -195,10 +207,32 @@ footer button{border:0;background:none;color:var(--acc);font-weight:600;padding:
  <a class="logo" href="#latest"><span class="mark"><svg class="i" viewBox="0 0 24 24"><path d="M4 7l8-4 8 4-8 4-8-4zM4 12l8 4 8-4M4 17l8 4 8-4"/></svg></span><b>Fabric Learning Hub</b></a>
  <label class="sbox"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="hsearch" type="search" placeholder="Search concepts, guides, news" aria-label="Search everything"></label>
  <nav class="tabs" aria-label="Sections"><a href="#latest" data-tab="latest">Latest</a><a href="#learn" data-tab="learn">Learn</a><a href="#browse" data-tab="browse">Browse</a></nav>
+ <select id="themeSelect" class="theme-select" aria-label="Color theme" title="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
 </div></div></header>
 <main><div class="wrap" id="app"></div></main>
 <footer><div class="wrap"><span>Independent learning companion for Microsoft Fabric, linked to Microsoft Learn. Not affiliated with Microsoft.</span><span><a href="#about">About and sources</a> · <button id="copyLink">Copy link to this page</button></span></div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+ const root=document.documentElement;
+ const select=document.getElementById('themeSelect');
+ const key='fabric-hub-theme';
+ select.value=root.dataset.theme||'system';
+ select.addEventListener('change',()=>{
+  const theme=select.value;
+  if(theme==='system')delete root.dataset.theme;
+  else root.dataset.theme=theme;
+  try{localStorage.setItem(key,theme)}catch(e){}
+ });
+ window.addEventListener('storage',e=>{
+  if(e.key!==key&&e.key!==null)return;
+  const theme=e.newValue;
+  if(theme==='light'||theme==='dark')root.dataset.theme=theme;
+  else delete root.dataset.theme;
+  select.value=root.dataset.theme||'system';
+ });
+})();
+</script>
 <script>
 const LEARN = 'https://learn.microsoft.com/en-us/training/';
 const COURSE_URL = LEARN + 'courses/dp-600t00';
@@ -1638,7 +1672,7 @@ try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw)
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const pct=(a,b)=>b?Math.round(a/b*100):0;
 let toastT;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1800)};
-const numBadge=it=>{const c=colorOf(it);return S.done[it.id]?`<span class="num" style="background:${c}">${ic('check')}</span>`:`<span class="num todo" style="border-color:${c};color:${c}">${num(it)}</span>`};
+const numBadge=it=>{const c=colorOf(it);return S.done[it.id]?`<span class="num" style="background:${c}">${ic('check')}</span>`:`<span class="num todo" style="border-color:light-dark(${c},color-mix(in srgb,${c} 45%,white));color:light-dark(${c},color-mix(in srgb,${c} 45%,white))">${num(it)}</span>`};
 const stepChip=x=>`<a class="chip sm ${S.done[x]?'ok':''}" href="#${x}"><span class="dot" style="background:${colorOf(IMAP[x])}"></span>${num(IMAP[x])}. ${h(IMAP[x].short)}</a>`;
 const ORDER_OK=(()=>{const pos=Object.fromEntries(ITEMS.map((it,i)=>[it.id,i]));return ITEMS.every(it=>(it.needs||[]).every(n=>pos[n]<pos[it.id]))})();
 const badge=s=>`<span class="badge b-${s.split(' ')[0]}">${h(s)}</span>`;
@@ -1760,7 +1794,7 @@ function guideTable(c,mk){
 }
 function skillsBlock(mk,filter){
  return DOMAINS.map(d=>{const all=d.groups.flatMap(g=>g.skills).filter(([id,t])=>!filter||filter(t));if(!all.length)return '';const c=all.filter(([id])=>covered(id)).length;
-  return `<div class="card"><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:baseline"><h3 style="color:${d.color}">${h(d.title)}</h3><b style="margin-left:auto">${d.weight}</b></div>
+  return `<div class="card"><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:baseline"><h3 style="color:light-dark(${d.color},color-mix(in srgb,${d.color} 45%,white))">${h(d.title)}</h3><b style="margin-left:auto">${d.weight}</b></div>
   ${filter?'':`<div class="meta" style="margin:4px 0 6px">${c} of ${all.length} covered by steps you've done</div><div class="bar"><i style="width:${pct(c,all.length)}%;background:${d.color}"></i></div>`}
   ${d.groups.map(g=>{const sk=g.skills.filter(([id,t])=>!filter||filter(t));return sk.length?`<div class="lbl" style="margin:16px 0 0">${h(g.title)}</div>${sk.map(([id,t])=>`<div class="skill"><span class="tick ${covered(id)?'on':''}">${covered(id)?ic('check'):''}</span><div><div>${mk(t)}</div><div class="chips" style="margin-top:6px">${(SKILL_ITEMS[id]||[]).map(stepChip).join('')}</div></div></div>`).join('')}`:''}).join('')}</div>`}).join('');
 }
