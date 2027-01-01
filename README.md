@@ -4,7 +4,7 @@
 
 [**Live site → thejacobbennett.github.io/fabric-dp600-companion**](https://thejacobbennett.github.io/fabric-dp600-companion/) · Reviewed daily · No sign-up · No cookies · [RSS feed](https://thejacobbennett.github.io/fabric-dp600-companion/feed.xml)
 
-![The Latest page: Fabric feature news with topic and status filters, and a post with its timeline, sources and related study steps](docs/screenshots/home.png)
+![The Latest page: Fabric feature news with topic and status filters, and a post with its timeline, sources and related study steps](https://raw.githubusercontent.com/thejacobbennett/fabric-dp600-companion/main/docs/screenshots/home.png)
 
 ## Why it exists
 
@@ -26,15 +26,15 @@ Fabric Learning Hub fixes both. The news feed keeps **one post per feature** and
 
 <table>
 <tr>
-<td width="33%"><img src="docs/screenshots/mobile-latest.png" alt="Latest on a phone: topic filters, a Continue learning card and a Fabric IQ news post"></td>
-<td width="33%"><img src="docs/screenshots/mobile-track.png" alt="The DP-600 track on a phone: Part 3 with completed steps, news counts and time estimates"></td>
-<td width="33%"><img src="docs/screenshots/mobile-browse.png" alt="The query languages guide on a phone: the same question in SQL, KQL and DAX"></td>
+<td width="33%"><img src="https://raw.githubusercontent.com/thejacobbennett/fabric-dp600-companion/main/docs/screenshots/mobile-latest.png" alt="Latest on a phone: topic filters, a Continue learning card and a Fabric IQ news post"></td>
+<td width="33%"><img src="https://raw.githubusercontent.com/thejacobbennett/fabric-dp600-companion/main/docs/screenshots/mobile-track.png" alt="The DP-600 track on a phone: Part 3 with completed steps, news counts and time estimates"></td>
+<td width="33%"><img src="https://raw.githubusercontent.com/thejacobbennett/fabric-dp600-companion/main/docs/screenshots/mobile-browse.png" alt="The query languages guide on a phone: the same question in SQL, KQL and DAX"></td>
 </tr>
 <tr>
-<td colspan="3"><img src="docs/screenshots/step.png" alt="Desktop study step: colored header, the point, why it matters, objectives, unit links to Microsoft Learn and the track contents panel"></td>
+<td colspan="3"><img src="https://raw.githubusercontent.com/thejacobbennett/fabric-dp600-companion/main/docs/screenshots/step.png" alt="Desktop study step: colored header, the point, why it matters, objectives, unit links to Microsoft Learn and the track contents panel"></td>
 </tr>
 <tr>
-<td colspan="3"><img src="docs/screenshots/learn.png" alt="The Learn page: Fabric at a glance, ten colored areas each linked to a step and its news"></td>
+<td colspan="3"><img src="https://raw.githubusercontent.com/thejacobbennett/fabric-dp600-companion/main/docs/screenshots/learn.png" alt="The Learn page: Fabric at a glance, ten colored areas each linked to a step and its news"></td>
 </tr>
 </table>
 
